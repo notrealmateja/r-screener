@@ -92,12 +92,34 @@ test_that("the score keeps the order the four components produced", {
     expect_true(all(ds[dr > 1e-9] > 0),
                 info = sprintf("distinct raws collapsed to one score at bonus %s", b))
   }
-  # UPST had the highest raw of the nine and CAVA the lowest, so the fix has
-  # to put them at opposite ends rather than side by side at 100.
+  # UPST and CAVA were the extremes of the nine on 2026-11-04 -- raw 112.13 down
+  # to 100.21 -- and the clip put them side by side at exactly 100.00. What has
+  # to hold forever is that they are no longer TIED and that their order follows
+  # their raws. That UPST is on top is a fact about the market on one day, not a
+  # property of this code.
+  #
+  # Asserting the snapshot broke the nightly for four nights from 2026-11-26.
+  # UPST's raw fell to 81.53 against CAVA's 84.53, so UPST correctly scored
+  # below CAVA (85.22 vs 87.62) and `expect_gt(UPST, CAVA)` failed over a
+  # ranking that was working exactly as designed. The ceiling fix was still
+  # holding the whole time: nothing at 100, all nine distinct, one name at the
+  # maximum. The skip_if below only ever guarded against the two symbols being
+  # ABSENT, which is not the way a snapshot of live data goes stale.
   g <- live[live$symbol %in% c("UPST", "CAVA"), ]
   skip_if(nrow(g) < 2, "the 2026-11-04 book is not the current one")
-  expect_gt(g$squeeze_score[g$symbol == "UPST"],
-            g$squeeze_score[g$symbol == "CAVA"])
+  u  <- g[g$symbol == "UPST", ]
+  cv <- g[g$symbol == "CAVA", ]
+
+  # Neither may sit on the ceiling, and they may not share a score.
+  expect_lt(max(u$squeeze_score, cv$squeeze_score), 100 - 1e-9)
+  expect_gt(abs(u$squeeze_score - cv$squeeze_score), 1e-9)
+
+  # Same bonus line => the score order IS the raw order, whichever way round
+  # the market has put them. Different lines are not comparable, and the
+  # per-group monotonicity loop above already covers each line on its own.
+  if (isTRUE(all.equal(u$squeeze_bonus, cv$squeeze_bonus)))
+    expect_identical(sign(u$squeeze_score     - cv$squeeze_score),
+                     sign(u$squeeze_score_raw - cv$squeeze_score_raw))
 })
 
 test_that("the bonus is still worth having", {
