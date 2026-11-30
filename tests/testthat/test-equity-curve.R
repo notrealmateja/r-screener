@@ -78,17 +78,89 @@ test_that("backtest_equity.csv is internally consistent", {
   expect_true(all(d$model_dd >= -1))
 })
 
-test_that("the split guard kept corporate actions out of the curve", {
+test_that("the split guard was actually applied to the shipped curve", {
   skip_if_not(pkgs_ok, pkgs_why)
-  p <- repo_path("data", "backtest_equity.csv")
-  skip_if_not(file.exists(p), "equity curve not generated yet")
-  d <- read_csv(p, show_col_types = FALSE)
+  pp <- repo_path("data", "price_history.csv")
+  ps <- repo_path("data", "backtest_equity_stats.csv")
+  skip_if_not(file.exists(pp) && file.exists(ps), "inputs not generated yet")
+  if (!exists("corporate_action"))
+    suppressMessages(try(source(repo_path("R", "00_utils.R"), local = TRUE), silent = TRUE))
+  skip_if_not(exists("corporate_action"), "00_utils.R not sourced")
+  px <- read_csv(pp, show_col_types = FALSE)
+  st <- read_csv(ps, show_col_types = FALSE)
+  skip_if_not(all(c("symbol", "date", "daily_ret", "volume") %in% names(px)),
+              "price_history lacks the detector's inputs")
+  skip_if_not("corporate_actions_neutralised" %in% names(st),
+              "stats file predates the published count")
+
+  # Re-run the detector exactly as R/05_backtest.R does and require the count to
+  # match what the stats file published. This replaces a bound of 0.25 on
+  # max|model_ret|, which was unsalvageable in both directions: the leak it
+  # named (PRPL's +2010%, worth about +9.8% in a ~39-name equal-weight book)
+  # sits BELOW the 12.1% this book has genuinely moved on a 10.5% SPY day, so
+  # no single threshold can both catch the artifact and survive the market.
+  # At 0.25 it caught nothing -- 48.5% of its allowance was spent by ordinary
+  # market data -- while a SPY day near -19.7% (beta 1.27) would have failed it.
+  # And because unit tests run BEFORE the pipeline, that bar would be committed
+  # first and then fail every later nightly until it aged out of the window.
+  # Count equality is arithmetic on a deterministic function, so it cannot go
+  # stale, and it tests the one thing nothing else did: that the detector was
+  # applied to the published curve at all. The detector's own logic is covered
+  # by test-corporate-actions.R, which never touches the shipped file.
+  #
+  # Stated plainly: on the current book this is 0 == 0, because Yahoo withdrew
+  # the PRPL and BRCC bars and corporate_actions_neutralised is 0. A true but
+  # uninformative equality is worth recording as such rather than counted as
+  # coverage. It is not inert, though -- injecting a reverse split into
+  # price_history makes the reproduction 1 against a published 0 and fails
+  # here, so it arms itself the moment the vendor restates one back in.
+  reproduced <- px %>%
+    select(symbol, date, daily_ret, volume) %>%
+    arrange(symbol, date) %>%
+    group_by(symbol) %>%
+    mutate(vol_ratio = volume / lag(volume)) %>%
+    ungroup()
+  n_ca <- sum(corporate_action(reproduced$daily_ret, reproduced$vol_ratio), na.rm = TRUE)
+  expect_equal(n_ca, unique(st$corporate_actions_neutralised)[[1]],
+               label = "corporate-action bars reproduced from price_history")
+
+  # Magnitude still gets a net, but in the dimension where a leak separates
+  # from the market. A leaked split is purely idiosyncratic, so it lands whole
+  # in the residual, while a crash is a BETA move the residual removes. Both
+  # directions were measured by mutating the shipped book:
+  #
+  #                        max|ret| vs 0.25      max|resid| vs 0.085
+  #   SPY -21% crash day   0.2661  FAILS         0.0408  passes (48%)
+  #   leaked +9.8% bar     0.1212  passes        0.0855  FAILS
+  #
+  # The old bound was wrong in both directions at once -- it failed on a crash
+  # that broke nothing and passed the artifact it was written for, because the
+  # +9.8% PRPL signature in a ~39-name book sits BELOW the 12.1% this book has
+  # genuinely moved on a 10.5% SPY day. No threshold on the raw return can
+  # separate those two, which is why this one is on the residual instead.
+  #
+  # Detection here is partial and the margin is deliberately lopsided. 0.085 is
+  # 1.47x the worst idiosyncratic day over 54 shipped books (0.0578 on q5,
+  # 0.0408 on model), and a +9.8% leak clears it only when the day's own
+  # residual is not strongly adverse -- the mutation above landed at 0.0855
+  # against 0.085 because that day was already -0.0125. A leak coinciding with
+  # a bad idiosyncratic day would be missed. That trade is on purpose: because
+  # unit tests run BEFORE the pipeline, a false failure commits the data and
+  # then blocks every later nightly until a human edits this line, while a
+  # missed leak is caught by the count check above as soon as the vendor
+  # restates. Headroom is worth more than the last of the detection.
+  pc <- repo_path("data", "backtest_equity.csv")
+  skip_if_not(file.exists(pc), "equity curve not generated yet")
+  d <- read_csv(pc, show_col_types = FALSE)
   skip_if(nrow(d) < 2, "too few rows")
-  # PRPL's +2010% and BRCC's +872% are unadjusted reverse splits. A ~39-name
-  # equal-weight book would show roughly +9.8% and +4.4% on those days if they
-  # leaked through; no genuine daily move for this portfolio approaches that.
-  expect_true(max(abs(d$model_ret), na.rm = TRUE) < 0.25)
-  expect_true(max(abs(d$q5_ret),    na.rm = TRUE) < 0.25)
+  skip_if_not(all(c("model_ret", "q5_ret", "spy_ret") %in% names(d)), "curve columns absent")
+  for (ser in c("model", "q5")) {
+    b <- st$beta[st$series == ser]
+    skip_if(length(b) != 1 || is.na(b), paste("no published beta for", ser))
+    resid <- d[[paste0(ser, "_ret")]] - b * d$spy_ret
+    expect_lt(max(abs(resid), na.rm = TRUE), 0.085,
+              label = paste(ser, "worst market-neutral daily move"))
+  }
 })
 
 test_that("stats file carries all three series and agrees with the curve", {
@@ -329,11 +401,30 @@ test_that("the headline is the average of the calendars, not one of them", {
     # inside their range, and close to their centre.
     expect_gte(got, min(w[[col]]), label = paste(ser, "below every calendar"))
     expect_lte(got, max(w[[col]]), label = paste(ser, "above every calendar"))
-    # Absolute, and tight. A relative tolerance of 0.03 on a figure near 0.41
-    # permits a 1.2pp error while the thing it guards is 0.03pp — it would
-    # have passed through the annualisation mismatch it was written to catch.
-    expect_lt(abs(got - mean(w[[col]])), 0.006,
-              label = paste(ser, "composite far from the calendar mean"))
+    # Scaled to the calendars' own spread, not absolute. The gap between a
+    # composite built by averaging daily returns and the mean of the
+    # per-calendar CAGRs is a Jensen term: it exists because compounding and
+    # averaging do not commute, and its size is set by how far the calendars
+    # disagree — a market quantity. One absolute bound therefore cannot serve
+    # all three series. 0.006 was reasoned about the model series, whose gap is
+    # 0.0020 (34% of it), and then inherited by q5, whose gap is 0.0041 (69%)
+    # because its calendars are spread five times wider. Over the 54 shipped
+    # books from 2026-10-01 the q5 gap ran 59%-81.5% of 0.006, peaking at
+    # 0.004893 on 2026-10-17 — 1.23x from a hard failure. And the trip needs no
+    # change of regime: that peak happened at calendar sd 0.1047, BELOW today's
+    # 0.1085, so the gap moves on its own at constant dispersion. Dividing by
+    # sd makes the bound track the thing that drives it: |gap|/sd ran
+    # 0.0006-0.0617 across all three series over those 54 books, so 0.25 keeps
+    # 4.1x on the worst observed instead of 1.23x. It still catches what the
+    # absolute bound was written for, because an annualisation or compounding
+    # mismatch is an error proportional to the CAGR (tenths) rather than to the
+    # calendar spread (hundredths) — the mutation tests in this file's history
+    # confirm it fails on exactly those. The range check above stays as the
+    # coarse net; this is the tight one.
+    sdc <- sd(w[[col]])
+    skip_if(!is.finite(sdc) || sdc <= 0, paste(ser, "calendars carry no spread"))
+    expect_lt(abs(got - mean(w[[col]])) / sdc, 0.25,
+              label = paste(ser, "composite far from the calendar mean, in sd units"))
   }
 })
 

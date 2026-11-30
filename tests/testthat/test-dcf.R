@@ -185,7 +185,16 @@ test_that("SEC financials supply the DCF inputs that were empty", {
   skip_if(sum(!is.na(d$fcf_sec)) < 100,
           paste0("free-cash-flow coverage is ", sum(!is.na(d$fcf_sec)),
                  "/", nrow(d), " — see the pipeline health check"))
-  expect_gt(sum(!is.na(d$fcf_sec)), 100)
+  # expect_gte, not expect_gt. The skip above and the health check it defers to
+  # (tools/verify_pipeline.R, `if (cov < 100)`) both treat coverage of exactly
+  # 100 as acceptable, so the pass band is `>= 100`. With expect_gt the single
+  # value 100 fell through the skip (100 < 100 is FALSE) and then failed the
+  # assertion — the one input the guard exists to turn into a skip was the one
+  # input that halted the run, and the health check was silent about it because
+  # it uses the same threshold. Unit tests run BEFORE the pipeline, so that
+  # night's degraded file is committed and every later nightly fails on it:
+  # an alarm that cannot clear itself without a human editing this line.
+  expect_gte(sum(!is.na(d$fcf_sec)), 100)
   expect_gt(sum(!is.na(d$rev_cagr_sec)), 0)
 })
 
@@ -212,7 +221,7 @@ test_that("master_scored carries the joined DCF inputs", {
     expect_true(col %in% names(m))
   }
   skip_if(sum(!is.na(m$fcf)) < 100, "fcf coverage thin — health check reports it")
-  expect_gt(sum(!is.na(m$fcf)), 100)
+  expect_gte(sum(!is.na(m$fcf)), 100)   # same boundary as above: the band is >= 100
 })
 
 test_that("revenue_growth is no longer a copy of earningsGrowth", {
