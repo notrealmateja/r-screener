@@ -13,6 +13,15 @@ permissions:
   contents: write
   issues: write      # a failed run opens/updates a tracking issue
 
+# Two copies of this job cannot share a branch. Both commit the same CSVs, so
+# the second one to finish is rejected and then conflicts on rebase. A manual
+# dispatch beside the 21:30 schedule is the ordinary way that happens.
+# cancel-in-progress is deliberately false -- see the note on runs-on below:
+# cancellation mid-pipeline is the worst ending for this job, not its safe one.
+concurrency:
+  group: daily-update-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-and-deploy:
     # PINNED deliberately. GitHub rolled ubuntu-latest from 24.04 to 26.04
@@ -409,7 +418,47 @@ jobs:
           # Not "|| true". A push that fails leaves the run green while main
           # never receives the data, so the live site goes on serving yesterday
           # and nothing anywhere says so.
-          git push
+          #
+          # But a bare `git push` threw the data away on 2026-11-30. The
+          # pipeline takes about 21 minutes; main moved during that window, and
+          # the push was rejected as a non-fast-forward. Every earlier step had
+          # passed, commit 62f78a0 with 42 files of fresh data existed in the
+          # runner, and it died with the runner. Rejection is not an error
+          # condition here -- it is the expected outcome whenever anything else
+          # lands on main inside the pipeline window, which is most days that
+          # anyone touches the repo.
+          #
+          # So: rebase the data commit onto whatever arrived and push again.
+          # Rebase, never merge and never --force. A conflict means two
+          # producers wrote the same data file, which no retry can resolve, so
+          # that path aborts and fails the step with the remote untouched.
+          #
+          # Verified in a scratch repo over four cases: a non-overlapping race
+          # recovers and keeps both commits; a conflicting race aborts cleanly,
+          # leaves the remote at the commit from the other side and exits 1; an
+          # unstaged residue outside data/ and app/ is autostashed and restored
+          # rather than blocking the rebase; and a run with nothing to commit
+          # but a stale local main still needs the rebase, because git rejects
+          # that push too rather than reporting it up to date.
+          #
+          # Do NOT pipe `git push` into tee or anything else. The pipeline exit
+          # status is that of the last command, so the rejection reads as success and
+          # the retry never fires -- that mistake passed this test suite once.
+          pushed=""
+          for attempt in 1 2 3; do
+            if git push; then pushed="yes"; break; fi
+            echo "push rejected (attempt $attempt) -- rebasing onto the new origin/main"
+            git fetch --quiet origin main
+            if ! git rebase --autostash origin/main; then
+              git rebase --abort 2>/dev/null || true
+              echo "::error::Data commit conflicts with what landed on main. Two producers wrote the same file; this needs a human. Nothing was pushed."
+              exit 1
+            fi
+          done
+          if [ -z "$pushed" ]; then
+            echo "::error::Rejected on three consecutive attempts. main is being written faster than this job can rebase onto it."
+            exit 1
+          fi
 
       - name: Strip Bioconductor packages before deploy
         id: strip
