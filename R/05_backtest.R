@@ -122,13 +122,19 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
   message(glue("History: {nrow(hist)} rows, {n_distinct(hist$symbol)} symbols, ",
                "{length(dates)} trading days ({min(dates)} to {max(dates)})"))
 
-  # Rebalance points need a full formation window behind and a hold window ahead
-  starts <- seq(FORMATION_DAYS + 1, length(dates) - HOLD_DAYS, by = REBAL_DAYS)
-  if (length(starts) == 0) {
+  # Rebalance points need a full formation window behind and a hold window ahead.
+  # The short-history check has to come BEFORE the seq(), not after it. With a
+  # positive `by` and `to` below `from`, seq.default raises "wrong sign in 'by'
+  # argument" rather than returning a zero-length vector, so `length(starts) ==
+  # 0` was unreachable and the message below could never print: a short history
+  # died on an opaque R error instead of the explanation it was written to give.
+  # The same dead guard stood in all three walk-forward functions.
+  if (length(dates) < FORMATION_DAYS + HOLD_DAYS + 1) {
     message("Not enough history for a walk-forward test — need at least ",
-            FORMATION_DAYS + HOLD_DAYS + 1, " trading days.")
+            FORMATION_DAYS + HOLD_DAYS + 1, " trading days, have ", length(dates), ".")
     return(NULL)
   }
+  starts <- seq(FORMATION_DAYS + 1, length(dates) - HOLD_DAYS, by = REBAL_DAYS)
   message(glue("Formation {FORMATION_DAYS}d, hold {HOLD_DAYS}d, ",
                "{length(starts)} rebalances, {N_BUCKETS} buckets\n"))
 
@@ -300,11 +306,13 @@ run_component_diagnostic <- function(history_path = "data/alpha_history.csv") {
     select(date, symbol, daily_alpha)
 
   dates  <- sort(unique(hist$date))
-  starts <- seq(FORMATION_DAYS + 1, length(dates) - HOLD_DAYS, by = REBAL_DAYS)
-  if (length(starts) == 0) {
-    message("Not enough history for the component diagnostic.")
+  # Before the seq(), for the reason given in run_backtest.
+  if (length(dates) < FORMATION_DAYS + HOLD_DAYS + 1) {
+    message("Not enough history for the component diagnostic — need ",
+            FORMATION_DAYS + HOLD_DAYS + 1, " trading days, have ", length(dates), ".")
     return(NULL)
   }
+  starts <- seq(FORMATION_DAYS + 1, length(dates) - HOLD_DAYS, by = REBAL_DAYS)
 
   rows <- list()
   for (ix in starts) {
@@ -422,11 +430,14 @@ run_reversal_test <- function(history_path = "data/alpha_history.csv") {
 
   dates  <- sort(unique(hist$date))
   longest <- max(REVERSAL_FORMATIONS)
-  starts <- seq(longest + 1, length(dates) - HOLD_DAYS, by = REBAL_DAYS)
-  if (length(starts) == 0) {
-    message("Not enough history for the reversal test.")
+  # Before the seq(), for the reason given in run_backtest. This leg starts at
+  # `longest + 1` rather than FORMATION_DAYS + 1, so its requirement is its own.
+  if (length(dates) < longest + HOLD_DAYS + 1) {
+    message("Not enough history for the reversal test — need ",
+            longest + HOLD_DAYS + 1, " trading days, have ", length(dates), ".")
     return(NULL)
   }
+  starts <- seq(longest + 1, length(dates) - HOLD_DAYS, by = REBAL_DAYS)
 
   rows <- list()
   for (fdays in REVERSAL_FORMATIONS) {
