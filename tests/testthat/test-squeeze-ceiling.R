@@ -67,12 +67,41 @@ test_that("no name is clipped to the ceiling any more", {
   # The symptom: a pile of names sharing one value because the scale ran out.
   expect_lt(sum(live$squeeze_score >= 100 - 1e-9), 2)
   top <- max(live$squeeze_score, na.rm = TRUE)
-  expect_equal(sum(live$squeeze_score >= top - 1e-9), 1L)
-  # The nine that used to tie are now all distinct from one another.
+  # The clip put NINE names on one value. A two-way tie is not that symptom:
+  # the score is rounded to 0.01, and the 2026-11-27 book carries seven tied
+  # values among 195 names -- RTX/AAPL, HON/SPGI, WTS/ATI, XOM/HUBS, WBS/ROKU,
+  # ONON/AMKR, VITL/CELH -- with the ranking working exactly as designed.
+  # `sum(... >= top) == 1L` asserted that the market had not tied the top two,
+  # which is not a property of this code. Assert instead that the top is off
+  # the ceiling and that the PILE is gone.
+  expect_lt(top, 100 - 1e-9)
+  expect_lt(sum(live$squeeze_score >= top - 1e-9), 5)
+
+  # The nine that used to tie. What the clip destroyed was the FORMULA: nine
+  # different raws all became exactly 100.00. So assert the formula, which is
+  # arithmetic and cannot go stale, rather than the distinctness it happened to
+  # produce on one book. n_distinct == 9 was a snapshot -- the smallest gap
+  # among the nine on 2026-11-27 is 0.05 (OLLI 90.67 against PTGX 90.72), five
+  # ticks on the 0.01 grid -- so one short-interest refresh could tie two of
+  # them and stop the nightly over a ranking that is working correctly. That is
+  # the same mistake as the UPST/CAVA ordering documented below, eleven lines
+  # from where it was diagnosed.
   nine <- c("CAVA", "HALO", "LOVE", "OLLI", "PTGX", "TROW", "UPST", "WING", "WLDN")
   got <- live[live$symbol %in% nine, ]
   skip_if(nrow(got) < length(nine), "the 2026-11-04 book is not the current one")
-  expect_equal(dplyr::n_distinct(got$squeeze_score), length(nine))
+  expect_lt(max(got$squeeze_score), 100 - 1e-9)
+  # squeeze_score is computed from the UNROUNDED raw and rounded afterwards,
+  # while squeeze_score_raw is rounded on its own, so reproducing the formula
+  # from the stored raw carries up to one tick of slack: 0.005 from the raw's
+  # rounding scaled by (1 - bonus), plus 0.005 from the score's own rounding.
+  # Two of the nine sit exactly one tick out on the 2026-11-27 book. A clip is
+  # wrong by POINTS, not by a tick -- the 2026-11-04 book had UPST at raw
+  # 112.13 against a clipped 100.00, which this bound misses by 9.70 -- so
+  # allowing one tick costs nothing and keeps the check deterministic.
+  expect_lt(max(abs(got$squeeze_score -
+                      (got$squeeze_score_raw +
+                         (100 - got$squeeze_score_raw) * got$squeeze_bonus))),
+            0.011)
 })
 
 test_that("the score keeps the order the four components produced", {
@@ -89,7 +118,14 @@ test_that("the score keeps the order the four components produced", {
                  info = sprintf("score not monotone in raw at bonus %s", b))
     ds <- diff(g$squeeze_score)
     dr <- diff(g$squeeze_score_raw)
-    expect_true(all(ds[dr > 1e-9] > 0),
+    # Both columns are rounded to 0.01, and inside a bonus line the score moves
+    # (1 - b) for every 1 of raw. So two raws one tick apart legitimately round
+    # to the SAME score once b > 0 (at b = 0.2, 0.01 of raw is 0.008 of score),
+    # and reading that as a collapse would fail the nightly over rounding. Only
+    # a gap wide enough to survive the grid is evidence of a clip. At b = 0 the
+    # score IS the raw, so every tick still has to show up.
+    wide <- dr * (1 - b) >= 0.01 - 1e-9
+    expect_true(all(ds[wide] > 0),
                 info = sprintf("distinct raws collapsed to one score at bonus %s", b))
   }
   # UPST and CAVA were the extremes of the nine on 2026-11-04 -- raw 112.13 down
@@ -110,14 +146,20 @@ test_that("the score keeps the order the four components produced", {
   u  <- g[g$symbol == "UPST", ]
   cv <- g[g$symbol == "CAVA", ]
 
-  # Neither may sit on the ceiling, and they may not share a score.
+  # Neither may sit on the ceiling. Whether the two happen to SHARE a score is
+  # another fact about the market on the 0.01 grid, not a property of the fix,
+  # so it is not asserted here -- `expect_gt(abs(u - cv), 1e-9)` was the same
+  # snapshot mistake in a less likely form, and the monotonicity loop above is
+  # what guarantees that distinct raws never collapse onto one score.
   expect_lt(max(u$squeeze_score, cv$squeeze_score), 100 - 1e-9)
-  expect_gt(abs(u$squeeze_score - cv$squeeze_score), 1e-9)
 
   # Same bonus line => the score order IS the raw order, whichever way round
   # the market has put them. Different lines are not comparable, and the
   # per-group monotonicity loop above already covers each line on its own.
-  if (isTRUE(all.equal(u$squeeze_bonus, cv$squeeze_bonus)))
+  # Gated on a raw gap wide enough to survive rounding, for the reason given
+  # in that loop: a tie produced by the 0.01 grid is not a broken ordering.
+  if (isTRUE(all.equal(u$squeeze_bonus, cv$squeeze_bonus)) &&
+      abs(u$squeeze_score_raw - cv$squeeze_score_raw) * (1 - u$squeeze_bonus) >= 0.01)
     expect_identical(sign(u$squeeze_score     - cv$squeeze_score),
                      sign(u$squeeze_score_raw - cv$squeeze_score_raw))
 })
