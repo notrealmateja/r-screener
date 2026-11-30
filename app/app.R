@@ -928,10 +928,38 @@ ui <- fluidPage(
         # So the numbers move and the caution does not.
         local({
           h <- if (!is.null(bt_headline) && nrow(bt_headline) > 0) bt_headline[1, ] else NULL
+          # The period covered, from the rebalance dates themselves.
+          #
+          # This used to print `h$formation_days + h$hold_days` as "N trading
+          # days of history" — 126 + 63 = 189. That sum is the window ONE
+          # rebalance needs, not the history the test covers: 28 rebalances
+          # spaced 21 trading days apart span 126 + 27*21 + 63 = 756, so the
+          # figure understated the sample fourfold, in the paragraph written to
+          # be legally careful, under a comment promising these numbers were
+          # derived so they could not be wrong.
+          #
+          # Rather than rescale a wrong quantity, say what the data states
+          # directly. backtest_ic.csv carries one rebalance_date per rebalance,
+          # so the range is exact and needs no estimate of the spacing. A
+          # trading-day count would need REBAL_DAYS, which this file does not
+          # publish; the date range is both honest and more legible.
+          span <- local({
+            if (is.null(bt_ic) || !nrow(bt_ic) || !"rebalance_date" %in% names(bt_ic))
+              return("")
+            d <- suppressWarnings(as.Date(bt_ic$rebalance_date))
+            d <- d[!is.na(d)]
+            if (!length(d)) return("")
+            sprintf(" between %s and %s", format(min(d), "%B %Y"), format(max(d), "%B %Y"))
+          })
+          # The overlap-corrected t where the book carries it, matching the
+          # verdict on the Methodology tab. A disclaimer quoting the inflated
+          # figure would be quoting a number the page no longer stands behind.
+          t_show <- if (!is.null(h) && "ic_t_stat_nw" %in% names(h) &&
+                        is.finite(suppressWarnings(as.numeric(h$ic_t_stat_nw))))
+                      as.numeric(h$ic_t_stat_nw) else if (is.null(h)) NA_real_ else h$ic_t_stat
           measured <- if (is.null(h)) "" else sprintf(
-            "In out-of-sample testing across %s rebalances, the rank information coefficient was %+.3f (t = %.2f) — measured over %s trading days of history on a universe chosen after the fact. ",
-            h$rebalances, h$mean_rank_ic, h$ic_t_stat,
-            h$formation_days + h$hold_days)
+            "In out-of-sample testing across %s rebalances%s, the rank information coefficient was %+.3f (t = %.2f), on a universe chosen after the fact. ",
+            h$rebalances, span, h$mean_rank_ic, t_show)
           tags$p(tags$strong("Rankings carry no demonstrated predictive power. "),
                  measured,
                  "That is far too small a sample, over far too short a period, to establish ",
@@ -4895,7 +4923,30 @@ server <- function(input, output, session) {
                # question with the second, and so denied that the control's
                # 7 points were market exposure while the page concedes exactly
                # that for the universe sixty lines further down.
-               if (!is.na(q5_lev_sh) && q5_lev_sh > 0.5)
+               # Three bands, because the share is a ratio with the excess in
+               # its denominator and genuinely exceeds 1 on this data.
+               #
+               # The "X of those Y points, leaving Z" wording presupposes X <= Y.
+               # It does not hold: the shipped book has (beta - 1) * mkt_cagr =
+               # 3.7 points against an excess of 1.7, so the sentence read
+               # "accounts for 3.7 of those 1.7 points, leaving about -2.0" --
+               # a part larger than the whole and a negative remainder, on the
+               # live page. The arithmetic was never wrong; the decomposition is
+               # exact and -2.0 is a real number, the amount the ranking gave
+               # back against what the leverage alone would have earned. Only
+               # the template was wrong, so capping the share at 1 would have
+               # deleted a true and unflattering result rather than fixed it.
+               # The share > 1 band states that result instead.
+               if (!is.na(q5_lev_sh) && q5_lev_sh > 1)
+                 paste0("That margin is less than its market exposure alone would have earned: ",
+                        "at a beta of ", sprintf("%.2f", q5_beta), " in a market that returned ",
+                        sprintf("%.1f%%", b_cagr * 100), " a year, carrying more market than the ",
+                        "index is worth ", sprintf("%.1f", q5_lev * 100), " points on its own, ",
+                        "against the ", sprintf("%.1f", q5x * 100), " it actually beat the index ",
+                        "by — so the ranking itself cost about ",
+                        sprintf("%.1f", abs(q5x - q5_lev) * 100),
+                        " points. None of this margin is evidence of skill. ")
+               else if (!is.na(q5_lev_sh) && q5_lev_sh > 0.5)
                  paste0("Most of that is the market rather than the ranking: at a beta of ",
                         sprintf("%.2f", q5_beta), " in a market that returned ",
                         sprintf("%.1f%%", b_cagr * 100), " a year, carrying more market than the ",
@@ -4906,6 +4957,14 @@ server <- function(input, output, session) {
                  paste0("Its beta of ", sprintf("%.2f", q5_beta), " accounts for ",
                         sprintf("%.0f%%", q5_lev_sh * 100), " of that, so most of it is not ",
                         "market exposure. ")
+               # A share at or below zero means beta < 1: the market exposure
+               # worked AGAINST the control, so the margin is understated rather
+               # than inflated. Previously silent, which read as "no comment on
+               # leverage" in the one case where leverage favours the ranking.
+               else if (!is.na(q5_lev_sh))
+                 paste0("Its beta of ", sprintf("%.2f", q5_beta), " is below the index, so ",
+                        "market exposure worked against it rather than for it: none of this ",
+                        "margin is leverage. ")
                else "",
                if (!is.na(beta) && !is.na(q5_beta) && abs(beta - q5_beta) < 0.15)
                  paste0("The ranking is not sorting on beta — top and bottom run ",
