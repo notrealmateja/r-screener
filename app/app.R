@@ -3510,6 +3510,54 @@ server <- function(input, output, session) {
                "190 trading days of alpha history."))
     } else {
       h <- bt_headline[1, ]
+
+      # The statistic the verdict is taken on.
+      #
+      # ic_t_stat divides by sqrt(rebalances) as if each were an independent
+      # draw, but a HOLD_DAYS forward window rebalanced every REBAL_DAYS shares
+      # two thirds of its days with the next, so 28 rebalances carry about 9 or
+      # 10 effective observations. The backtest now publishes the overlap
+      # correction next to the raw figure (ic_t_stat_nw, ic_nw_vif) the way the
+      # equity path has always published nw_vif_vs_univ next to its own t. The
+      # verdict below branches at a hard |t| > 2, so taking it on the inflated
+      # number meant the strongest sentence this page can print rested on the
+      # weakest version of the test: on the 2026-11-17 book the raw t was 2.59
+      # and the corrected 1.78, and the page asserted the result "clears the
+      # conventional |t| > 2 bar".
+      #
+      # Fallback: a book written before those columns existed has neither, so
+      # the raw figure is used and said to be uncorrected rather than passed off
+      # as corrected. Both arms are exercised by test-overlap-correction.R --
+      # an untested fallback is how a page ends up reporting a number nobody
+      # computed.
+      num_or_na <- function(x) {
+        v <- suppressWarnings(as.numeric(x))
+        if (length(v) != 1L || !is.finite(v)) NA_real_ else v
+      }
+      ic_t_nw   <- if ("ic_t_stat_nw" %in% names(h)) num_or_na(h$ic_t_stat_nw) else NA_real_
+      ic_vif    <- if ("ic_nw_vif"    %in% names(h)) num_or_na(h$ic_nw_vif)    else NA_real_
+      ic_corr   <- !is.na(ic_t_nw)
+      ic_t_used <- if (ic_corr) ic_t_nw else num_or_na(h$ic_t_stat)
+      # One sentence, rendered on BOTH sides of the verdict. A caveat that
+      # appears only when the answer is unflattering is not a caveat.
+      # Overlap depth, as published by the backtest: a forward window overlaps
+      # this many of the windows that follow it, so a run of lag + 1 rebalances
+      # spans the days one window covers and the effective sample size is about
+      # rebalances / (lag + 1).
+      ic_lag <- if ("ic_overlap_lag" %in% names(h)) num_or_na(h$ic_overlap_lag) else NA_real_
+      overlap_note <- if (ic_corr)
+        tags$p(tags$strong("Overlapping windows. "),
+               sprintf("Each %d-day forward window overlaps the next%s, so the %d rebalances are worth roughly %s independent observations, not %d. The uncorrected t-statistic is %.2f; the Newey-West figure divides it by the square root of a %.2fx variance inflation, and that corrected figure is the one this verdict uses.",
+                       h$hold_days,
+                       if (is.na(ic_lag)) "" else sprintf(" %d of them", as.integer(ic_lag)),
+                       h$rebalances,
+                       if (is.na(ic_lag)) "fewer" else format(round(h$rebalances / (ic_lag + 1))),
+                       h$rebalances, num_or_na(h$ic_t_stat), ic_vif))
+      else
+        tags$p(tags$strong("Overlapping windows, not corrected here. "),
+               sprintf("The %.2f figure divides by the square root of %d rebalances as though each were independent, but the forward windows overlap, so it is an upper bound on the true significance. This book predates the published correction.",
+                       num_or_na(h$ic_t_stat), h$rebalances))
+
       stats <- div(class="statrow",
         div(class="statcell", div(class="k","Q1 ann. alpha"),
             div(class="v", pct(h$q1_ann_alpha, 1)),
@@ -3519,7 +3567,11 @@ server <- function(input, output, session) {
             div(class="s","annualised")),
         div(class="statcell", div(class="k","Mean rank IC"),
             div(class="v", sprintf("%+.3f", h$mean_rank_ic)),
-            div(class="s", sprintf("t = %.2f", h$ic_t_stat))),
+            # Both figures, with the corrected one labelled, so the tile cannot
+            # imply a significance the verdict below does not take.
+            div(class="s", if (ic_corr)
+                  sprintf("t = %.2f (%.2f uncorrected)", ic_t_nw, num_or_na(h$ic_t_stat))
+                else sprintf("t = %.2f, overlap uncorrected", num_or_na(h$ic_t_stat)))),
         div(class="statcell", div(class="k","Rebalances"),
             div(class="v", h$rebalances),
             div(class="s", sprintf("%dd hold", h$hold_days)))
@@ -3543,15 +3595,16 @@ server <- function(input, output, session) {
           tags$tbody(do.call(tagList, rows)))
       } else NULL
 
-      honest <- if (is.na(h$ic_t_stat) || abs(h$ic_t_stat) < 2) {
+      honest <- if (is.na(ic_t_used) || abs(ic_t_used) < 2) {
         div(class="callout",
           div(class="ct","How to read this"),
           tags$p(tags$strong("The spread is encouraging; the significance is not. "),
             sprintf("Top-quintile names returned %s annualised excess return against %s for the bottom quintile, but the mean rank information coefficient is %+.3f with a t-statistic of %.2f.",
-                    pct(h$q1_ann_alpha,1), pct(h$q5_ann_alpha,1), h$mean_rank_ic, h$ic_t_stat)),
+                    pct(h$q1_ann_alpha,1), pct(h$q5_ann_alpha,1), h$mean_rank_ic, ic_t_used)),
           tags$p("A t-statistic below 2 means that relationship is not statistically ",
                  "distinguishable from zero. With ", h$rebalances, " rebalances there is not ",
                  "enough independent evidence to claim the score has genuine predictive skill."),
+          overlap_note,
           if (!isTRUE(h$monotonic)) tags$p(tags$strong("Bucket ordering is not monotonic. "),
             "Alpha does not decline cleanly from Q1 to Q5, which is what you would expect ",
             "from a signal with consistent power. Q1 separating from the rest, with the ",
@@ -3560,7 +3613,15 @@ server <- function(input, output, session) {
         div(class="callout",
           div(class="ct","How to read this"),
           tags$p(sprintf("Mean rank IC of %+.3f with t = %.2f clears the conventional |t| > 2 bar, so the relationship between score and forward alpha is statistically distinguishable from zero over this sample.",
-                         h$mean_rank_ic, h$ic_t_stat)))
+                         h$mean_rank_ic, ic_t_used)),
+          # Carried into this branch deliberately. Crossing the threshold is
+          # exactly when a reader most needs to know how the threshold was
+          # measured, and the previous version of this branch was a single
+          # unqualified sentence -- the caveats existed only on the other side.
+          overlap_note,
+          if (!isTRUE(h$monotonic)) tags$p(tags$strong("Bucket ordering is still not monotonic. "),
+            "Alpha does not decline cleanly from Q1 to Q5. A significant mean IC with a ",
+            "non-monotonic ordering is a weaker result than the t-statistic alone suggests.") else NULL)
       }
 
       tagList(stats, tbl, honest)
@@ -3664,13 +3725,23 @@ server <- function(input, output, session) {
 
       # ── Per-component diagnostic ────────────────────────────────────────
       if (!is.null(bt_components) && nrow(bt_components) > 0) {
+        # Whether this book carries the overlap correction at all. A book
+        # written before the backtest published it does not, and the prose
+        # below has to say which of the two it is describing rather than
+        # assert a correction that is not in the file.
+        comp_corr <- "t_stat_nw" %in% names(bt_components) &&
+                     any(is.finite(suppressWarnings(as.numeric(bt_components$t_stat_nw))))
         rows <- lapply(seq_len(nrow(bt_components)), function(i) {
           r <- bt_components[i, ]
           sig <- isTRUE(r$significant)
+          # Show the t the flag is actually taken on, with the raw one beside
+          # it, so the column and the flag cannot disagree silently.
+          tnw <- if (comp_corr) suppressWarnings(as.numeric(r$t_stat_nw)) else NA_real_
           tags$tr(
             tags$td(r$label),
             tags$td(class="num", sprintf("%+.4f", r$mean_ic)),
-            tags$td(class="num", sprintf("%.2f", r$t_stat)),
+            tags$td(class="num", if (is.finite(tnw))
+                      sprintf("%.2f (%.2f)", tnw, r$t_stat) else sprintf("%.2f", r$t_stat)),
             tags$td(class="num", sprintf("%.0f%%", r$pct_positive * 100)),
             tags$td(style = if (sig) "color:#00C853;font-weight:600;" else "color:#666;",
                     if (sig) "significant" else "no")
@@ -3684,14 +3755,34 @@ server <- function(input, output, session) {
                  "separately against forward alpha rules that out — or finds it."),
           tags$table(class="dtable",
             tags$thead(tags$tr(tags$th("Component"), tags$th("Mean IC"),
-                               tags$th("t"), tags$th("Correct sign"), tags$th("|t| > 2"))),
+                               tags$th(if (comp_corr) "t (raw)" else "t"),
+                               tags$th("Correct sign"), tags$th("|t| > 2"))),
             tags$tbody(do.call(tagList, rows))),
           div(class="callout",
             div(class="ct","What this settles"),
             if (any_sig)
-              tags$p("At least one component clears the significance bar on its own, ",
-                     "which means the blend is diluting real signal and the weights ",
-                     "are worth revisiting.")
+              tagList(
+                tags$p("At least one component clears the significance bar on its own, ",
+                       "which means the blend may be diluting real signal and the weights ",
+                       "are worth revisiting."),
+                # The same asymmetry the IC verdict had: this branch was one
+                # unqualified sentence while the other carried four paragraphs
+                # of qualification. A component's t is computed over the same
+                # overlapping forward windows as the headline IC, and these are
+                # six tests on one dataset, so both corrections belong here --
+                # and they belong on the side that makes the stronger claim.
+                tags$p(tags$strong("Read that narrowly. "),
+                       if (comp_corr)
+                         "The flag is set on the overlap-corrected t-statistic, but it is still an uncorrected "
+                       else
+                         "The flag is set on a t-statistic that treats the overlapping forward windows as independent, so it is an upper bound — and it is an uncorrected ",
+                       tags$strong("|t| > 2 per component"),
+                       " across ", nrow(bt_components), " components tested on one sample. ",
+                       sprintf("At %d tests, one crossing 2 by chance is ordinary; a Bonferroni bar would sit near %.1f.",
+                               nrow(bt_components),
+                               stats::qnorm(1 - 0.025 / nrow(bt_components))),
+                       " Treat a single flagged component as a lead to investigate, not as ",
+                       "evidence the weights are wrong."))
             else tagList(
               tags$p(tags$strong("No component carries signal either. "),
                 "Every measure sits within noise of zero, so the flat composite is not ",

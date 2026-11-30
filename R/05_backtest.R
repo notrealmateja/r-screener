@@ -35,6 +35,49 @@ REBAL_DAYS     <- 21    # rebalance monthly
 N_BUCKETS      <- 5     # quintiles: ~39 names each at a 195-stock universe
 MIN_OBS        <- 40    # skip a symbol with too little formation history
 
+# Newey-West Bartlett variance inflation. This lived inside run_equity_curve,
+# which is the only reason the correction never reached the other three paths:
+# the machinery existed, scoped where they could not see it, while run_backtest,
+# run_component_diagnostic and run_reversal_test each divided by sqrt(n) as if
+# their overlapping windows were independent draws. Same body, same default, so
+# every number the equity curve publishes is unchanged by the move.
+nw_vif <- function(x, q = HOLD_DAYS - 1L) {
+  x <- x[is.finite(x)]; n <- length(x)
+  if (n < q + 2) return(NA_real_)
+  x <- x - mean(x); g0 <- sum(x^2) / n
+  if (g0 == 0) return(NA_real_)
+  s <- g0
+  for (l in seq_len(q)) {
+    s <- s + 2 * (1 - l / (q + 1)) * sum(x[-(1:l)] * x[1:(n - l)]) / n
+  }
+  s / g0
+}
+
+# The lag for a per-rebalance series, which is a structural fact rather than a
+# fitted choice: a HOLD_DAYS forward window rebalanced every REBAL_DAYS shares
+# days with the next ceiling(HOLD_DAYS/REBAL_DAYS) - 1 windows and with none
+# after that. At 63/21 that is 2, and the shipped IC series agrees -- its
+# autocorrelations run 0.40, 0.25, then -0.07, -0.02, i.e. the overlap is
+# visible at exactly the two lags the geometry predicts. The equity path keeps
+# its own default because it works on a daily series, not on rebalances.
+OVERLAP_LAG <- max(1L, as.integer(ceiling(HOLD_DAYS / REBAL_DAYS)) - 1L)
+
+# Overlap-corrected t for a per-rebalance series: the iid t divided by the
+# square root of the variance inflation the overlap creates. Returns the
+# uncorrected t unchanged when the series is too short to estimate the
+# inflation, and reports which happened so a caller can publish both.
+overlap_t <- function(x, q = OVERLAP_LAG) {
+  x <- x[is.finite(x)]
+  if (length(x) < 3) return(list(t = NA_real_, t_nw = NA_real_, vif = NA_real_))
+  sdx <- stats::sd(x)
+  if (!is.finite(sdx) || sdx == 0) return(list(t = NA_real_, t_nw = NA_real_, vif = NA_real_))
+  t_iid <- mean(x) / (sdx / sqrt(length(x)))
+  v <- nw_vif(x, q)
+  list(t   = t_iid,
+       t_nw = if (is.na(v) || v <= 0) NA_real_ else t_iid / sqrt(v),
+       vif  = v)
+}
+
 # Reproduce the live alpha_score_raw blend (04_master_score.R) on a formation
 # window.  Percentile ranks are computed cross-sectionally, as in production.
 score_formation <- function(fm) {
@@ -221,6 +264,15 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
   # t-stat of the IC series: is the mean IC distinguishable from zero?
   ic_t <- if (nrow(ics) > 1 && sd(ics$rank_ic, na.rm = TRUE) > 0)
     mean_ic / (sd(ics$rank_ic, na.rm = TRUE) / sqrt(nrow(ics))) else NA_real_
+  # The same figure with the overlap taken out. Dividing by sqrt(n) treats the
+  # rebalances as independent draws, and at hold 63 / rebalance 21 each forward
+  # window shares two thirds of its days with the next, so n = 28 is closer to
+  # 9 or 10 effective observations. The app branches on this statistic at a hard
+  # |t| > 2, which is why the correction has to be published and not just
+  # mentioned: on the 2026-11-17 book the uncorrected t was 2.59 and the
+  # corrected 1.78, i.e. the page asserted the result "clears the conventional
+  # |t| > 2 bar" on a number that does not clear it.
+  ic_ov <- overlap_t(ics$rank_ic)
 
   headline <- tibble(
     formation_days = FORMATION_DAYS,
@@ -232,6 +284,12 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
     spread_ann     = spread,
     mean_rank_ic   = mean_ic,
     ic_t_stat      = ic_t,
+    # Published alongside, never instead of: a reader can see how large the
+    # correction is, which is the same reason the equity path publishes
+    # nw_vif_vs_univ next to edge_vs_univ_t.
+    ic_t_stat_nw   = ic_ov$t_nw,
+    ic_nw_vif      = ic_ov$vif,
+    ic_overlap_lag = OVERLAP_LAG,
     monotonic      = all(diff(summary_tbl$ann_alpha) <= 0),
     # Stamped by the run that produced these numbers, so the page can say when
     # they were measured. Every backtest call in the nightly is wrapped in a
@@ -356,12 +414,25 @@ run_component_diagnostic <- function(history_path = "data/alpha_history.csv") {
         s <- sd(ic, na.rm = TRUE)
         if (is.na(s) || s == 0) NA_real_ else mean(ic, na.rm = TRUE) / (s / sqrt(n()))
       },
+      # Overlap-corrected, for the reason given on the IC path in run_backtest.
+      # These windows overlap identically, so every component t carried the same
+      # inflation: on the 2026-11-17 book ann_alpha 2.47 -> 1.67, score 2.59 ->
+      # 1.78, ir 2.34 -> 1.60, which moved all three from flagged to not.
+      t_stat_nw    = overlap_t(ic)$t_nw,
+      nw_vif       = overlap_t(ic)$vif,
       pct_positive = mean(ic > 0, na.rm = TRUE),
       .groups = "drop"
     ) %>%
     mutate(
       label       = unname(COMPONENTS[component]),
-      significant = !is.na(t_stat) & abs(t_stat) > 2
+      # The flag is set from the corrected statistic. It drives an unqualified
+      # claim on the page ("At least one component clears the significance bar
+      # on its own"), so flagging on the inflated figure meant the strongest
+      # sentence the app can print rested on the weakest version of the test.
+      # Where the correction is unavailable the uncorrected t is used and the
+      # published t_stat_nw is NA, so the substitution is visible in the file.
+      significant = !is.na(dplyr::coalesce(t_stat_nw, t_stat)) &
+                    abs(dplyr::coalesce(t_stat_nw, t_stat)) > 2
     ) %>%
     arrange(desc(abs(mean_ic)))
 
@@ -492,19 +563,32 @@ run_reversal_test <- function(history_path = "data/alpha_history.csv") {
       rebalances     = n(),
       mean_ic        = mean(ic, na.rm = TRUE),
       ic_t           = tstat(ic),
+      # Overlap-corrected companions. Each reversal row's forward window is
+      # HOLD_DAYS regardless of its formation length, so they all overlap to the
+      # same depth and all four rows carried the same inflation.
+      ic_t_nw        = overlap_t(ic)$t_nw,
+      ic_nw_vif      = overlap_t(ic)$vif,
       pct_negative   = mean(ic < 0, na.rm = TRUE),     # how often reversal held
       ls_spread_ann  = mean(ls_spread, na.rm = TRUE) * 252,
       ls_t           = tstat(ls_spread),
+      ls_t_nw        = overlap_t(ls_spread)$t_nw,
       .groups = "drop"
     ) %>%
     mutate(
+      # REVERSAL_T_BAR is already Bonferroni-adjusted for the four windows, but
+      # multiplicity and overlap are different problems: the bar handles testing
+      # four hypotheses, not the fact that each window's own observations share
+      # two thirds of their forward days. Both corrections apply, so the bar is
+      # kept and the statistic it is compared against is the corrected one.
+      ic_t_cmp    = dplyr::coalesce(ic_t_nw, ic_t),
       effect      = dplyr::case_when(
-        is.na(ic_t)                      ~ "undetermined",
-        abs(ic_t) <= REVERSAL_T_BAR      ~ "none",
+        is.na(ic_t_cmp)                  ~ "undetermined",
+        abs(ic_t_cmp) <= REVERSAL_T_BAR  ~ "none",
         mean_ic < 0                      ~ "reversal",
         TRUE                             ~ "momentum"),
-      significant = !is.na(ic_t) & abs(ic_t) > REVERSAL_T_BAR
+      significant = !is.na(ic_t_cmp) & abs(ic_t_cmp) > REVERSAL_T_BAR
     ) %>%
+    select(-ic_t_cmp) %>%
     arrange(formation_days)
 
   if (!dir.exists("data")) dir.create("data", recursive = TRUE)
@@ -923,17 +1007,7 @@ run_equity_curve <- function(price_path = "data/price_history.csv",
   # themselves how large the overlap correction is. It is about 1.0 — which is
   # why the "daily t is inflated eightfold" claim this file used to make was
   # wrong.
-  nw_vif <- function(x, q = HOLD_DAYS - 1L) {
-    x <- x[is.finite(x)]; n <- length(x)
-    if (n < q + 2) return(NA_real_)
-    x <- x - mean(x); g0 <- sum(x^2) / n
-    if (g0 == 0) return(NA_real_)
-    s <- g0
-    for (l in seq_len(q)) {
-      s <- s + 2 * (1 - l / (q + 1)) * sum(x[-(1:l)] * x[1:(n - l)]) / n
-    }
-    s / g0
-  }
+  # nw_vif() is now defined at file scope; see the note beside the constants.
   ex_u  <- curve$model_ret - curve$univ_ret
   vif_u <- nw_vif(ex_u)
   # Beta-adjusted: the long-model / short-universe spread still carries net
