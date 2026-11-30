@@ -464,9 +464,27 @@ run_module2 <- function(tickers = NULL) {
       # A bounded window gives a new day 0.79% weight instead. The length is
       # not chosen because it backtested best — that would be fitting to this
       # sample. Long-horizon cross-sectional momentum is where the published
-      # effect lives, and the walk-forward sweep independently reproduced its
-      # signature: negative rank IC at short formation windows (reversal),
-      # turning positive by 126 days.
+      # effect lives, and that prior is the whole justification for 126.
+      #
+      # What this comment used to add was: "and the walk-forward sweep
+      # independently reproduced its signature: negative rank IC at short
+      # formation windows (reversal), turning positive by 126 days." That
+      # confirmation does not exist. Replayed over the 86 books shipped between
+      # 2026-08-25 and 2026-11-30, the 5-day rank IC was negative in 21 of them
+      # — positive three times out of four — ranged [-0.0279, +0.0732], and
+      # changed sign between consecutive books 15 times. Every one of the nine
+      # books where it reached |t| > 2 was POSITIVE, i.e. momentum, the opposite
+      # of the claimed sign; the negative side has never got past t = -1.28.
+      #
+      # So the sweep does not corroborate the window, and the reversal leg is
+      # not evidence for anything at this sample size — which is what the app's
+      # own reversal section already says in as many words ("not four
+      # independent confirmations — the windows overlap heavily and read the
+      # same underlying returns"). Citing it here was the one place in the
+      # project that treated it as support. The a-priori reason above stands on
+      # its own and does not need it; a window justified by a statistic that
+      # flips sign every other week would be fitted to noise, which is the
+      # exact failure this comment set out to disclaim.
       alpha_hit_rate    = mean(utils::tail(daily_resid[!is.na(daily_resid)], ALPHA_WINDOW) > 0),
 
       # Annualised alpha & information ratio over the same window
