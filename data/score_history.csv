@@ -105,7 +105,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AAPL,67.9,Strong,41,195
 2026-11-23,AAPL,67.8,Strong,43,195
 2026-11-24,AAPL,73.5,Strong,32,195
-2026-11-27,AAPL,76.5,Strong,18,195
+2026-11-27,AAPL,76.6,Strong,18,195
 2026-05-05,ABBV,49.4,Hold,18,50
 2026-06-01,ABBV,47.7,Hold,32,50
 2026-06-02,ABBV,46.4,Hold,34,50
@@ -279,7 +279,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ACAD,36,Weak,140,195
 2026-11-23,ACAD,37.4,Weak,130,195
 2026-11-24,ACAD,42.8,Weak,122,195
-2026-11-27,ACAD,43.1,Weak,119,195
+2026-11-27,ACAD,43.2,Weak,119,195
 2026-05-05,ACN,33.9,Underperform,48,50
 2026-06-01,ACN,46.8,Hold,36,50
 2026-06-02,ACN,48.6,Hold,29,50
@@ -386,7 +386,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ACN,70.2,Strong,33,195
 2026-11-23,ACN,74.6,Strong,24,195
 2026-11-24,ACN,77.2,Strong,18,195
-2026-11-27,ACN,78.4,Very Strong,12,195
+2026-11-27,ACN,78.5,Very Strong,12,195
 2026-08-05,AFRM,54.6,Hold,75,195
 2026-08-07,AFRM,70.1,Buy,23,195
 2026-08-10,AFRM,65.2,Buy,34,195
@@ -453,7 +453,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AFRM,40.4,Weak,127,195
 2026-11-23,AFRM,31.5,Weak,150,195
 2026-11-24,AFRM,35.7,Weak,143,195
-2026-11-27,AFRM,32.1,Weak,148,195
+2026-11-27,AFRM,32.2,Weak,148,195
 2026-08-05,AI,34.5,Underperform,154,195
 2026-08-07,AI,21.1,Avoid,186,195
 2026-08-10,AI,23.1,Avoid,185,195
@@ -520,7 +520,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AI,51.4,Neutral,91,195
 2026-11-23,AI,56.4,Neutral,78,195
 2026-11-24,AI,49.2,Neutral,99,195
-2026-11-27,AI,41.5,Weak,127,195
+2026-11-27,AI,41.6,Weak,127,195
 2026-08-05,ALGM,43.6,Underperform,121,195
 2026-08-07,ALGM,31.5,Underperform,163,195
 2026-08-10,ALGM,33.3,Underperform,156,195
@@ -587,7 +587,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ALGM,37.8,Weak,136,195
 2026-11-23,ALGM,29.8,Very Weak,154,195
 2026-11-24,ALGM,27.4,Very Weak,161,195
-2026-11-27,ALGM,28.9,Very Weak,154,195
+2026-11-27,ALGM,29,Very Weak,154,195
 2026-08-05,ALNY,18.5,Avoid,192,195
 2026-08-07,ALNY,29.7,Avoid,167,195
 2026-08-10,ALNY,30.9,Underperform,170,195
@@ -654,7 +654,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ALNY,18.8,Very Weak,181,195
 2026-11-23,ALNY,24.3,Very Weak,169,195
 2026-11-24,ALNY,28.2,Very Weak,156,195
-2026-11-27,ALNY,20.9,Very Weak,174,195
+2026-11-27,ALNY,21,Very Weak,174,195
 2026-08-05,ALRM,48.5,Hold,106,195
 2026-08-07,ALRM,43.8,Underperform,124,195
 2026-08-10,ALRM,44.1,Underperform,122,195
@@ -828,7 +828,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AMD,66.6,Strong,44,195
 2026-11-23,AMD,56.7,Neutral,77,195
 2026-11-24,AMD,48.4,Neutral,103,195
-2026-11-27,AMD,46,Neutral,110,195
+2026-11-27,AMD,46.1,Neutral,110,195
 2026-05-05,AMGN,57.7,Buy,3,50
 2026-06-01,AMGN,47.2,Hold,35,50
 2026-06-02,AMGN,46.7,Hold,33,50
@@ -1002,7 +1002,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AMKR,31.3,Weak,150,195
 2026-11-23,AMKR,25.9,Very Weak,165,195
 2026-11-24,AMKR,22.1,Very Weak,170,195
-2026-11-27,AMKR,29,Very Weak,153,195
+2026-11-27,AMKR,29.1,Very Weak,153,195
 2026-08-05,AMPL,54.6,Hold,75,195
 2026-08-07,AMPL,61.5,Hold,51,195
 2026-08-10,AMPL,62.5,Hold,44,195
@@ -1176,7 +1176,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AMZN,51.2,Neutral,92,195
 2026-11-23,AMZN,49.8,Neutral,101,195
 2026-11-24,AMZN,43.4,Weak,115,195
-2026-11-27,AMZN,44.6,Weak,114,195
+2026-11-27,AMZN,44.8,Weak,114,195
 2026-08-05,ANAB,63.6,Hold,44,195
 2026-08-07,ANAB,57.5,Hold,60,195
 2026-08-10,ANAB,60.5,Hold,51,195
@@ -1243,7 +1243,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ANAB,39.8,Weak,128,195
 2026-11-23,ANAB,30.1,Weak,153,195
 2026-11-24,ANAB,42.6,Weak,124,195
-2026-11-27,ANAB,43.7,Weak,117,195
+2026-11-27,ANAB,43.9,Weak,117,195
 2026-08-05,ANET,74.4,Buy,16,195
 2026-08-07,ANET,79.4,Strong Buy,6,195
 2026-08-10,ANET,77.9,Buy,10,195
@@ -1310,7 +1310,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ANET,69,Strong,36,195
 2026-11-23,ANET,64.7,Neutral,50,195
 2026-11-24,ANET,57.8,Neutral,75,195
-2026-11-27,ANET,60.3,Neutral,66,195
+2026-11-27,ANET,60.5,Neutral,65,195
 2026-08-05,APPN,57.1,Hold,65,195
 2026-08-07,APPN,45.3,Hold,119,195
 2026-08-10,APPN,47.4,Hold,108,195
@@ -1511,7 +1511,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ARWR,12.9,Very Weak,189,195
 2026-11-23,ARWR,15.8,Very Weak,186,195
 2026-11-24,ARWR,20.9,Very Weak,173,195
-2026-11-27,ARWR,18.3,Very Weak,177,195
+2026-11-27,ARWR,18.4,Very Weak,176,195
 2026-08-05,ASAN,41.4,Underperform,132,195
 2026-08-07,ASAN,29.5,Avoid,171,195
 2026-08-10,ASAN,35.3,Underperform,150,195
@@ -1578,7 +1578,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ASAN,59.5,Neutral,69,195
 2026-11-23,ASAN,64.4,Neutral,51,195
 2026-11-24,ASAN,65.7,Strong,48,195
-2026-11-27,ASAN,63.5,Neutral,57,195
+2026-11-27,ASAN,63.7,Neutral,56,195
 2026-08-05,ATI,80.1,Strong Buy,3,195
 2026-08-07,ATI,85.3,Strong Buy,1,195
 2026-08-10,ATI,84.9,Strong Buy,1,195
@@ -1645,7 +1645,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ATI,56.9,Neutral,74,195
 2026-11-23,ATI,57.9,Neutral,72,195
 2026-11-24,ATI,46.2,Neutral,111,195
-2026-11-27,ATI,57.1,Neutral,79,195
+2026-11-27,ATI,57.3,Neutral,78,195
 2026-05-05,AVGO,46.8,Hold,19,50
 2026-06-01,AVGO,56.4,Hold,8,50
 2026-06-02,AVGO,58.7,Hold,4,50
@@ -1752,7 +1752,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AVGO,39.2,Weak,132,195
 2026-11-23,AVGO,32.7,Weak,145,195
 2026-11-24,AVGO,30.6,Weak,151,195
-2026-11-27,AVGO,30.6,Weak,150,195
+2026-11-27,AVGO,30.7,Weak,150,195
 2026-08-05,AXON,50,Hold,96,195
 2026-08-07,AXON,66.4,Buy,32,195
 2026-08-10,AXON,71.4,Buy,23,195
@@ -1819,7 +1819,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,AXON,28.6,Very Weak,157,195
 2026-11-23,AXON,23.8,Very Weak,170,195
 2026-11-24,AXON,27.6,Very Weak,160,195
-2026-11-27,AXON,33.1,Weak,146,195
+2026-11-27,AXON,33.2,Weak,146,195
 2026-05-05,BAC,35.8,Underperform,42,50
 2026-06-01,BAC,51.4,Hold,22,50
 2026-06-02,BAC,52.2,Hold,21,50
@@ -1926,7 +1926,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,BAC,34.3,Weak,144,195
 2026-11-23,BAC,34.9,Weak,140,195
 2026-11-24,BAC,40.5,Weak,130,195
-2026-11-27,BAC,44,Weak,116,195
+2026-11-27,BAC,44.1,Weak,116,195
 2026-08-05,BARK,27.1,Avoid,173,195
 2026-08-07,BARK,17,Avoid,192,195
 2026-08-10,BARK,28.3,Avoid,176,195
@@ -1993,7 +1993,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,BARK,61.4,Neutral,67,195
 2026-11-23,BARK,48.5,Neutral,107,195
 2026-11-24,BARK,44.2,Weak,113,195
-2026-11-27,BARK,34.4,Weak,142,195
+2026-11-27,BARK,34.5,Weak,142,195
 2026-08-05,BBAI,23,Avoid,180,195
 2026-08-07,BBAI,37.4,Underperform,140,195
 2026-08-10,BBAI,41.7,Underperform,128,195
@@ -2167,7 +2167,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,BLK,61.9,Neutral,64,195
 2026-11-23,BLK,60.2,Neutral,63,195
 2026-11-24,BLK,63,Neutral,58,195
-2026-11-27,BLK,67.3,Strong,44,195
+2026-11-27,BLK,67.5,Strong,44,195
 2026-08-05,BMRN,38.4,Underperform,140,195
 2026-08-07,BMRN,36,Underperform,146,195
 2026-08-10,BMRN,39.8,Underperform,133,195
@@ -2234,7 +2234,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,BMRN,57.6,Neutral,72,195
 2026-11-23,BMRN,64,Neutral,53,195
 2026-11-24,BMRN,69.1,Strong,39,195
-2026-11-27,BMRN,61.2,Neutral,63,195
+2026-11-27,BMRN,61.4,Neutral,62,195
 2026-08-05,BRCC,35.2,Underperform,150,195
 2026-08-07,BRCC,18.6,Avoid,190,195
 2026-08-10,BRCC,20.6,Avoid,189,195
@@ -2368,7 +2368,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,BRZE,85.3,Very Strong,2,195
 2026-11-23,BRZE,77.6,Strong,15,195
 2026-11-24,BRZE,80.4,Very Strong,12,195
-2026-11-27,BRZE,77.4,Strong,16,195
+2026-11-27,BRZE,77.5,Strong,16,195
 2026-08-05,CALM,33.1,Underperform,158,195
 2026-08-07,CALM,54.4,Hold,69,195
 2026-08-10,CALM,52.8,Hold,75,195
@@ -2435,7 +2435,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CALM,44.9,Weak,116,195
 2026-11-23,CALM,38.9,Weak,127,195
 2026-11-24,CALM,35.5,Weak,144,195
-2026-11-27,CALM,40,Weak,129,195
+2026-11-27,CALM,40.1,Weak,129,195
 2026-05-05,CAT,55.1,Buy,9,50
 2026-06-01,CAT,56.5,Hold,7,50
 2026-06-02,CAT,55.5,Hold,11,50
@@ -2542,7 +2542,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CAT,21.4,Very Weak,176,195
 2026-11-23,CAT,18.3,Very Weak,177,195
 2026-11-24,CAT,17,Very Weak,182,195
-2026-11-27,CAT,23.6,Very Weak,166,195
+2026-11-27,CAT,23.7,Very Weak,166,195
 2026-08-05,CAVA,23.9,Avoid,179,195
 2026-08-07,CAVA,33.5,Underperform,154,195
 2026-08-10,CAVA,32.4,Underperform,161,195
@@ -2609,7 +2609,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CAVA,18.1,Very Weak,183,195
 2026-11-23,CAVA,24.6,Very Weak,168,195
 2026-11-24,CAVA,27.8,Very Weak,159,195
-2026-11-27,CAVA,27.7,Very Weak,158,195
+2026-11-27,CAVA,27.8,Very Weak,158,195
 2026-08-05,CELH,26.9,Avoid,174,195
 2026-08-07,CELH,13.6,Avoid,194,195
 2026-08-10,CELH,19.3,Avoid,190,195
@@ -2676,7 +2676,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CELH,40.8,Weak,126,195
 2026-11-23,CELH,36.3,Weak,135,195
 2026-11-24,CELH,31.8,Weak,149,195
-2026-11-27,CELH,42.3,Weak,123,195
+2026-11-27,CELH,42.4,Weak,123,195
 2026-08-05,CFR,58.5,Hold,60,195
 2026-08-07,CFR,51.7,Hold,78,195
 2026-08-10,CFR,49.6,Hold,102,195
@@ -2743,7 +2743,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CFR,50.3,Neutral,99,195
 2026-11-23,CFR,50.3,Neutral,97,195
 2026-11-24,CFR,54.2,Neutral,85,195
-2026-11-27,CFR,54.2,Neutral,91,195
+2026-11-27,CFR,54.3,Neutral,90,195
 2026-08-05,CGEM,64.1,Hold,43,195
 2026-08-07,CGEM,65.2,Buy,35,195
 2026-08-10,CGEM,57.6,Hold,63,195
@@ -2810,7 +2810,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CGEM,25.8,Very Weak,163,195
 2026-11-23,CGEM,17.1,Very Weak,181,195
 2026-11-24,CGEM,21.7,Very Weak,171,195
-2026-11-27,CGEM,17.2,Very Weak,181,195
+2026-11-27,CGEM,17.3,Very Weak,181,195
 2026-08-05,COIN,22.2,Avoid,185,195
 2026-08-07,COIN,35.8,Underperform,147,195
 2026-08-10,COIN,38.6,Underperform,139,195
@@ -2984,7 +2984,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,COST,61.5,Neutral,66,195
 2026-11-23,COST,66.2,Strong,47,195
 2026-11-24,COST,60.5,Neutral,69,195
-2026-11-27,COST,69.5,Strong,35,195
+2026-11-27,COST,69.6,Strong,36,195
 2026-05-05,CRM,34.4,Underperform,47,50
 2026-06-01,CRM,49,Hold,27,50
 2026-06-02,CRM,50.4,Hold,26,50
@@ -3091,7 +3091,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CRM,43.8,Weak,120,195
 2026-11-23,CRM,47.8,Neutral,109,195
 2026-11-24,CRM,51.5,Neutral,90,195
-2026-11-27,CRM,37.6,Weak,136,195
+2026-11-27,CRM,37.7,Weak,136,195
 2026-08-05,CRNX,72,Buy,19,195
 2026-08-07,CRNX,75.2,Buy,11,195
 2026-08-10,CRNX,69.5,Buy,24,195
@@ -3158,7 +3158,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CRNX,47.4,Neutral,108,195
 2026-11-23,CRNX,47.4,Neutral,110,195
 2026-11-24,CRNX,47.4,Neutral,105,195
-2026-11-27,CRNX,47.5,Neutral,107,195
+2026-11-27,CRNX,47.5,Neutral,108,195
 2026-08-05,CROX,71.2,Buy,21,195
 2026-08-07,CROX,57.2,Hold,62,195
 2026-08-10,CROX,58.9,Hold,56,195
@@ -3225,7 +3225,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CROX,74.5,Strong,24,195
 2026-11-23,CROX,69.3,Strong,39,195
 2026-11-24,CROX,70.5,Strong,37,195
-2026-11-27,CROX,75.6,Strong,20,195
+2026-11-27,CROX,75.5,Strong,21,195
 2026-08-05,CRS,76.6,Buy,11,195
 2026-08-07,CRS,77.4,Buy,8,195
 2026-08-10,CRS,81.3,Strong Buy,3,195
@@ -3359,7 +3359,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CRWD,75.8,Strong,15,195
 2026-11-23,CRWD,59.4,Neutral,67,195
 2026-11-24,CRWD,62.8,Neutral,60,195
-2026-11-27,CRWD,56,Neutral,82,195
+2026-11-27,CRWD,56.2,Neutral,81,195
 2026-05-05,CVX,56.4,Buy,6,50
 2026-06-01,CVX,48.5,Hold,29,50
 2026-06-02,CVX,51,Hold,24,50
@@ -3466,7 +3466,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CVX,59.4,Neutral,70,195
 2026-11-23,CVX,63.1,Neutral,55,195
 2026-11-24,CVX,65.7,Strong,48,195
-2026-11-27,CVX,67.9,Strong,40,195
+2026-11-27,CVX,68.1,Strong,40,195
 2026-08-05,CXM,46.3,Hold,113,195
 2026-08-07,CXM,38.3,Underperform,137,195
 2026-08-10,CXM,39.3,Underperform,135,195
@@ -3533,7 +3533,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,CXM,68.5,Strong,40,195
 2026-11-23,CXM,70.9,Strong,36,195
 2026-11-24,CXM,71,Strong,34,195
-2026-11-27,CXM,67.9,Strong,40,195
+2026-11-27,CXM,68.1,Strong,40,195
 2026-08-05,DDOG,71.5,Buy,20,195
 2026-08-07,DDOG,58.1,Hold,58,195
 2026-08-10,DDOG,58.6,Hold,59,195
@@ -3600,7 +3600,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,DDOG,26.9,Very Weak,161,195
 2026-11-23,DDOG,32.4,Weak,147,195
 2026-11-24,DDOG,29.3,Very Weak,155,195
-2026-11-27,DDOG,26.5,Very Weak,161,195
+2026-11-27,DDOG,26.5,Very Weak,162,195
 2026-08-05,DECK,32,Underperform,160,195
 2026-08-07,DECK,33.5,Underperform,154,195
 2026-08-10,DECK,31.6,Underperform,164,195
@@ -3667,7 +3667,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,DECK,33,Weak,146,195
 2026-11-23,DECK,36.4,Weak,133,195
 2026-11-24,DECK,40.1,Weak,131,195
-2026-11-27,DECK,43.1,Weak,119,195
+2026-11-27,DECK,43.2,Weak,119,195
 2026-05-05,DHR,35.3,Underperform,44,50
 2026-06-01,DHR,44.6,Underperform,42,50
 2026-06-02,DHR,43.8,Underperform,42,50
@@ -3774,7 +3774,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,DHR,70.3,Strong,32,195
 2026-11-23,DHR,74.8,Strong,23,195
 2026-11-24,DHR,76.3,Strong,20,195
-2026-11-27,DHR,68.6,Strong,38,195
+2026-11-27,DHR,68.5,Strong,39,195
 2026-08-05,DKNG,20.8,Avoid,187,195
 2026-08-07,DKNG,29.1,Avoid,173,195
 2026-08-10,DKNG,32.2,Underperform,162,195
@@ -3841,7 +3841,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,DKNG,16.8,Very Weak,184,195
 2026-11-23,DKNG,16.4,Very Weak,184,195
 2026-11-24,DKNG,18.4,Very Weak,178,195
-2026-11-27,DKNG,26.5,Very Weak,161,195
+2026-11-27,DKNG,26.6,Very Weak,161,195
 2026-08-05,DKS,30.6,Underperform,165,195
 2026-08-07,DKS,37.3,Underperform,141,195
 2026-08-10,DKS,42.9,Underperform,126,195
@@ -3908,7 +3908,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,DKS,25,Very Weak,165,195
 2026-11-23,DKS,32.1,Weak,148,195
 2026-11-24,DKS,44.2,Weak,113,195
-2026-11-27,DKS,47.8,Neutral,105,195
+2026-11-27,DKS,47.9,Neutral,105,195
 2026-08-05,DOCN,63.2,Hold,46,195
 2026-08-07,DOCN,54.2,Hold,70,195
 2026-08-10,DOCN,55.7,Hold,66,195
@@ -4042,7 +4042,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,DOCU,75.3,Strong,20,195
 2026-11-23,DOCU,79.9,Very Strong,11,195
 2026-11-24,DOCU,82.3,Very Strong,8,195
-2026-11-27,DOCU,75.5,Strong,21,195
+2026-11-27,DOCU,75.4,Strong,22,195
 2026-08-05,DUOL,41.4,Underperform,132,195
 2026-08-07,DUOL,47.2,Hold,107,195
 2026-08-10,DUOL,53.1,Hold,74,195
@@ -4109,7 +4109,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,DUOL,74.6,Strong,22,195
 2026-11-23,DUOL,72.7,Strong,30,195
 2026-11-24,DUOL,74.2,Strong,28,195
-2026-11-27,DUOL,80.1,Very Strong,11,195
+2026-11-27,DUOL,80.3,Very Strong,11,195
 2026-08-05,ENTG,67.1,Buy,34,195
 2026-08-07,ENTG,46,Hold,113,195
 2026-08-10,ENTG,53.5,Hold,73,195
@@ -4176,7 +4176,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ENTG,67,Strong,42,195
 2026-11-23,ENTG,62.4,Neutral,57,195
 2026-11-24,ENTG,55.1,Neutral,83,195
-2026-11-27,ENTG,63.2,Neutral,58,195
+2026-11-27,ENTG,63.4,Neutral,57,195
 2026-08-05,ERAS,80.9,Strong Buy,2,195
 2026-08-07,ERAS,74.4,Buy,14,195
 2026-08-10,ERAS,76.3,Buy,13,195
@@ -4243,7 +4243,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ERAS,64.2,Neutral,55,195
 2026-11-23,ERAS,51.8,Neutral,93,195
 2026-11-24,ERAS,62,Neutral,65,195
-2026-11-27,ERAS,67.6,Strong,42,195
+2026-11-27,ERAS,67.7,Strong,42,195
 2026-08-05,ETSY,70.3,Buy,23,195
 2026-08-07,ETSY,48.5,Hold,100,195
 2026-08-10,ETSY,52.2,Hold,79,195
@@ -4310,7 +4310,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ETSY,63.7,Neutral,57,195
 2026-11-23,ETSY,58.1,Neutral,71,195
 2026-11-24,ETSY,61.2,Neutral,68,195
-2026-11-27,ETSY,52.9,Neutral,95,195
+2026-11-27,ETSY,53,Neutral,94,195
 2026-08-05,EXP,34.9,Underperform,153,195
 2026-08-07,EXP,32.6,Underperform,159,195
 2026-08-10,EXP,35.1,Underperform,152,195
@@ -4377,7 +4377,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,EXP,37.9,Weak,135,195
 2026-11-23,EXP,35.4,Weak,137,195
 2026-11-24,EXP,36.4,Weak,139,195
-2026-11-27,EXP,37.6,Weak,136,195
+2026-11-27,EXP,37.7,Weak,136,195
 2026-08-05,FHN,50.3,Hold,95,195
 2026-08-07,FHN,51.6,Hold,79,195
 2026-08-10,FHN,49.7,Hold,100,195
@@ -4444,7 +4444,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,FHN,34.2,Weak,145,195
 2026-11-23,FHN,33.2,Weak,144,195
 2026-11-24,FHN,36.4,Weak,139,195
-2026-11-27,FHN,40.5,Weak,128,195
+2026-11-27,FHN,40.6,Weak,128,195
 2026-08-05,FIGS,49.3,Hold,102,195
 2026-08-07,FIGS,49,Hold,97,195
 2026-08-10,FIGS,59.2,Hold,54,195
@@ -4578,7 +4578,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,FIVE,49.1,Neutral,102,195
 2026-11-23,FIVE,41.2,Weak,122,195
 2026-11-24,FIVE,50.5,Neutral,94,195
-2026-11-27,FIVE,36.6,Weak,138,195
+2026-11-27,FIVE,36.7,Weak,138,195
 2026-08-05,FIZZ,20.1,Avoid,189,195
 2026-08-07,FIZZ,19.5,Avoid,189,195
 2026-08-10,FIZZ,18.1,Avoid,191,195
@@ -4645,7 +4645,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,FIZZ,65.3,Strong,51,195
 2026-11-23,FIZZ,64.8,Neutral,49,195
 2026-11-24,FIZZ,57.3,Neutral,78,195
-2026-11-27,FIZZ,58.2,Neutral,76,195
+2026-11-27,FIZZ,58.5,Neutral,75,195
 2026-08-05,FROG,77.8,Buy,5,195
 2026-08-07,FROG,63.8,Hold,45,195
 2026-08-10,FROG,72.3,Buy,21,195
@@ -4779,7 +4779,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,FSLY,55.4,Neutral,81,195
 2026-11-23,FSLY,45.2,Neutral,115,195
 2026-11-24,FSLY,43.1,Weak,120,195
-2026-11-27,FSLY,47.6,Neutral,106,195
+2026-11-27,FSLY,47.7,Neutral,106,195
 2026-08-05,FTNT,77.6,Buy,7,195
 2026-08-07,FTNT,74.4,Buy,14,195
 2026-08-10,FTNT,72.6,Buy,20,195
@@ -4846,7 +4846,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,FTNT,49,Neutral,103,195
 2026-11-23,FTNT,51.3,Neutral,94,195
 2026-11-24,FTNT,57.2,Neutral,79,195
-2026-11-27,FTNT,54.3,Neutral,89,195
+2026-11-27,FTNT,54.4,Neutral,88,195
 2026-05-05,GE,52.5,Hold,11,50
 2026-06-01,GE,53,Hold,18,50
 2026-06-02,GE,54.3,Hold,17,50
@@ -4953,7 +4953,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,GE,62.5,Neutral,61,195
 2026-11-23,GE,58.6,Neutral,69,195
 2026-11-24,GE,54.2,Neutral,85,195
-2026-11-27,GE,55.4,Neutral,84,195
+2026-11-27,GE,55.6,Neutral,83,195
 2026-08-05,GGG,35.2,Underperform,150,195
 2026-08-07,GGG,37.9,Underperform,138,195
 2026-08-10,GGG,31.4,Underperform,168,195
@@ -5020,7 +5020,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,GGG,48,Neutral,106,195
 2026-11-23,GGG,50.3,Neutral,97,195
 2026-11-24,GGG,52.7,Neutral,89,195
-2026-11-27,GGG,44.9,Weak,112,195
+2026-11-27,GGG,45,Neutral,112,195
 2026-05-05,GOOGL,46,Hold,20,50
 2026-06-01,GOOGL,57.8,Hold,4,50
 2026-06-02,GOOGL,55.9,Hold,9,50
@@ -5127,7 +5127,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,GOOGL,31.2,Weak,152,195
 2026-11-23,GOOGL,35.8,Weak,136,195
 2026-11-24,GOOGL,30,Weak,153,195
-2026-11-27,GOOGL,27.2,Very Weak,159,195
+2026-11-27,GOOGL,27.3,Very Weak,159,195
 2026-08-05,GRMN,57.5,Hold,63,195
 2026-08-07,GRMN,71.6,Buy,21,195
 2026-08-10,GRMN,73.6,Buy,18,195
@@ -5194,7 +5194,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,GRMN,55,Neutral,82,195
 2026-11-23,GRMN,59.1,Neutral,68,195
 2026-11-24,GRMN,60.2,Neutral,70,195
-2026-11-27,GRMN,62.5,Neutral,60,195
+2026-11-27,GRMN,62.6,Neutral,59,195
 2026-08-05,HALO,59.6,Hold,55,195
 2026-08-07,HALO,69.3,Buy,26,195
 2026-08-10,HALO,77.4,Buy,11,195
@@ -5368,7 +5368,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,HD,61.8,Neutral,65,195
 2026-11-23,HD,62.6,Neutral,56,195
 2026-11-24,HD,63.2,Neutral,57,195
-2026-11-27,HD,60.2,Neutral,68,195
+2026-11-27,HD,60.4,Neutral,66,195
 2026-08-05,HNST,52.4,Hold,84,195
 2026-08-07,HNST,74.6,Buy,13,195
 2026-08-10,HNST,74.5,Buy,16,195
@@ -5435,7 +5435,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,HNST,66.5,Strong,45,195
 2026-11-23,HNST,55.4,Neutral,82,195
 2026-11-24,HNST,58.2,Neutral,74,195
-2026-11-27,HNST,61.8,Neutral,61,195
+2026-11-27,HNST,62,Neutral,60,195
 2026-05-05,HON,56.9,Buy,5,50
 2026-06-01,HON,55.5,Hold,13,50
 2026-06-02,HON,55.4,Hold,12,50
@@ -5542,7 +5542,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,HON,43.6,Weak,122,195
 2026-11-23,HON,47.3,Neutral,111,195
 2026-11-24,HON,48.7,Neutral,102,195
-2026-11-27,HON,48.1,Neutral,103,195
+2026-11-27,HON,48.2,Neutral,103,195
 2026-08-05,HOOD,45.6,Hold,116,195
 2026-08-07,HOOD,66.6,Buy,30,195
 2026-08-10,HOOD,67.9,Buy,28,195
@@ -5609,7 +5609,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,HOOD,38.7,Weak,134,195
 2026-11-23,HOOD,36.6,Weak,132,195
 2026-11-24,HOOD,32.4,Weak,148,195
-2026-11-27,HOOD,23.6,Very Weak,166,195
+2026-11-27,HOOD,23.7,Very Weak,166,195
 2026-08-05,HUBB,45.2,Hold,118,195
 2026-08-07,HUBB,51.1,Hold,80,195
 2026-08-10,HUBB,52.1,Hold,80,195
@@ -5676,7 +5676,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,HUBB,48.2,Neutral,105,195
 2026-11-23,HUBB,53.9,Neutral,88,195
 2026-11-24,HUBB,43.1,Weak,120,195
-2026-11-27,HUBB,46.4,Neutral,109,195
+2026-11-27,HUBB,46.5,Neutral,109,195
 2026-08-05,HUBS,35.3,Underperform,149,195
 2026-08-07,HUBS,20.5,Avoid,188,195
 2026-08-10,HUBS,23.8,Avoid,180,195
@@ -5743,7 +5743,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,HUBS,43.4,Weak,123,195
 2026-11-23,HUBS,41.4,Weak,121,195
 2026-11-24,HUBS,47.1,Neutral,106,195
-2026-11-27,HUBS,35.1,Weak,140,195
+2026-11-27,HUBS,35.2,Weak,140,195
 2026-08-05,IBKR,50.7,Hold,93,195
 2026-08-07,IBKR,62.3,Hold,47,195
 2026-08-10,IBKR,63.4,Hold,41,195
@@ -5810,7 +5810,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,IBKR,46.4,Neutral,111,195
 2026-11-23,IBKR,40,Weak,123,195
 2026-11-24,IBKR,39.2,Weak,134,195
-2026-11-27,IBKR,41.7,Weak,126,195
+2026-11-27,IBKR,41.8,Weak,126,195
 2026-05-05,IBM,36.8,Underperform,36,50
 2026-06-01,IBM,54.5,Hold,16,50
 2026-06-02,IBM,57,Hold,7,50
@@ -5917,7 +5917,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,IBM,44.5,Weak,117,195
 2026-11-23,IBM,49.1,Neutral,106,195
 2026-11-24,IBM,49.4,Neutral,97,195
-2026-11-27,IBM,48,Neutral,104,195
+2026-11-27,IBM,48.1,Neutral,104,195
 2026-08-05,IDYA,62.3,Hold,49,195
 2026-08-07,IDYA,64.5,Hold,40,195
 2026-08-10,IDYA,64.6,Hold,36,195
@@ -5984,7 +5984,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,IDYA,35.7,Weak,141,195
 2026-11-23,IDYA,36.8,Weak,131,195
 2026-11-24,IDYA,46.5,Neutral,109,195
-2026-11-27,IDYA,38.6,Weak,134,195
+2026-11-27,IDYA,38.9,Weak,134,195
 2026-08-05,IESC,76.5,Buy,12,195
 2026-08-07,IESC,80.7,Strong Buy,3,195
 2026-08-10,IESC,79.1,Strong Buy,5,195
@@ -6118,7 +6118,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,INCY,56.3,Neutral,75,195
 2026-11-23,INCY,60,Neutral,64,195
 2026-11-24,INCY,67.6,Strong,42,195
-2026-11-27,INCY,66.6,Strong,46,195
+2026-11-27,INCY,66.7,Strong,47,195
 2026-08-05,INTA,48,Hold,108,195
 2026-08-07,INTA,52.5,Hold,74,195
 2026-08-10,INTA,54.3,Hold,72,195
@@ -6185,7 +6185,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,INTA,78.6,Very Strong,10,195
 2026-11-23,INTA,81.7,Very Strong,7,195
 2026-11-24,INTA,83.4,Very Strong,6,195
-2026-11-27,INTA,81.3,Very Strong,9,195
+2026-11-27,INTA,81.4,Very Strong,9,195
 2026-05-05,INTU,33.4,Underperform,49,50
 2026-06-01,INTU,41.3,Underperform,49,50
 2026-06-02,INTU,43.4,Underperform,43,50
@@ -6292,7 +6292,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,INTU,31.5,Weak,149,195
 2026-11-23,INTU,32.7,Weak,145,195
 2026-11-24,INTU,36.1,Weak,141,195
-2026-11-27,INTU,26.3,Very Weak,164,195
+2026-11-27,INTU,26.5,Very Weak,162,195
 2026-08-05,IONQ,48.2,Hold,107,195
 2026-08-07,IONQ,50.7,Hold,85,195
 2026-08-10,IONQ,56.6,Hold,65,195
@@ -6533,7 +6533,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ISRG,50.4,Neutral,98,195
 2026-11-23,ISRG,55.4,Neutral,82,195
 2026-11-24,ISRG,64.8,Neutral,53,195
-2026-11-27,ISRG,54.5,Neutral,88,195
+2026-11-27,ISRG,54.7,Neutral,87,195
 2026-08-05,JAZZ,77.6,Buy,7,195
 2026-08-07,JAZZ,61.2,Hold,53,195
 2026-08-10,JAZZ,58.8,Hold,57,195
@@ -6600,7 +6600,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,JAZZ,51.2,Neutral,92,195
 2026-11-23,JAZZ,49.9,Neutral,100,195
 2026-11-24,JAZZ,57.1,Neutral,80,195
-2026-11-27,JAZZ,55.4,Neutral,84,195
+2026-11-27,JAZZ,55.6,Neutral,83,195
 2026-08-05,JBSS,50.6,Hold,94,195
 2026-08-07,JBSS,34.4,Underperform,153,195
 2026-08-10,JBSS,31.1,Underperform,169,195
@@ -6667,7 +6667,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,JBSS,39.3,Weak,131,195
 2026-11-23,JBSS,35.3,Weak,138,195
 2026-11-24,JBSS,37.2,Weak,138,195
-2026-11-27,JBSS,34.5,Weak,141,195
+2026-11-27,JBSS,34.6,Weak,141,195
 2026-05-05,JNJ,57,Buy,4,50
 2026-06-01,JNJ,47.7,Hold,32,50
 2026-06-02,JNJ,47.6,Hold,32,50
@@ -6774,7 +6774,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,JNJ,69.9,Strong,34,195
 2026-11-23,JNJ,71.7,Strong,32,195
 2026-11-24,JNJ,74,Strong,30,195
-2026-11-27,JNJ,72.9,Strong,30,195
+2026-11-27,JNJ,73.1,Strong,30,195
 2026-05-05,JPM,36.5,Underperform,38,50
 2026-06-01,JPM,47.3,Hold,34,50
 2026-06-02,JPM,48.4,Hold,31,50
@@ -6881,7 +6881,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,JPM,54.5,Neutral,85,195
 2026-11-23,JPM,53.1,Neutral,90,195
 2026-11-24,JPM,56.7,Neutral,81,195
-2026-11-27,JPM,60.5,Neutral,64,195
+2026-11-27,JPM,60.7,Neutral,63,195
 2026-08-05,KEYS,68.6,Buy,28,195
 2026-08-07,KEYS,64.1,Hold,43,195
 2026-08-10,KEYS,64.4,Hold,37,195
@@ -6948,7 +6948,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,KEYS,47,Neutral,109,195
 2026-11-23,KEYS,50.1,Neutral,99,195
 2026-11-24,KEYS,40.7,Weak,129,195
-2026-11-27,KEYS,44.9,Weak,112,195
+2026-11-27,KEYS,45,Neutral,112,195
 2026-05-05,KO,52.4,Hold,13,50
 2026-06-01,KO,52.4,Hold,20,50
 2026-06-02,KO,53,Hold,18,50
@@ -7055,7 +7055,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,KO,68.7,Strong,38,195
 2026-11-23,KO,73,Strong,29,195
 2026-11-24,KO,73.5,Strong,32,195
-2026-11-27,KO,74.2,Strong,26,195
+2026-11-27,KO,74.5,Strong,25,195
 2026-08-05,KRYS,65.6,Buy,35,195
 2026-08-07,KRYS,61.1,Hold,54,195
 2026-08-10,KRYS,60.9,Hold,50,195
@@ -7122,7 +7122,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,KRYS,57.3,Neutral,73,195
 2026-11-23,KRYS,60.5,Neutral,62,195
 2026-11-24,KRYS,67.3,Strong,44,195
-2026-11-27,KRYS,69.5,Strong,35,195
+2026-11-27,KRYS,69.8,Strong,35,195
 2026-08-05,KYMR,69.8,Buy,25,195
 2026-08-07,KYMR,73.3,Buy,18,195
 2026-08-10,KYMR,73,Buy,19,195
@@ -7296,7 +7296,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,LIN,46.4,Neutral,111,195
 2026-11-23,LIN,54.8,Neutral,86,195
 2026-11-24,LIN,56.2,Neutral,82,195
-2026-11-27,LIN,63.8,Neutral,56,195
+2026-11-27,LIN,64,Neutral,55,195
 2026-05-05,LLY,45.1,Hold,24,50
 2026-06-01,LLY,54.8,Hold,15,50
 2026-06-02,LLY,55,Hold,14,50
@@ -7403,7 +7403,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,LLY,70.6,Strong,30,195
 2026-11-23,LLY,74.6,Strong,24,195
 2026-11-24,LLY,76.1,Strong,21,195
-2026-11-27,LLY,69,Strong,37,195
+2026-11-27,LLY,69.1,Strong,37,195
 2026-08-05,LMB,30,Underperform,167,195
 2026-08-07,LMB,42.2,Underperform,129,195
 2026-08-10,LMB,43.7,Underperform,124,195
@@ -7470,7 +7470,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,LMB,55.5,Neutral,79,195
 2026-11-23,LMB,48.3,Neutral,108,195
 2026-11-24,LMB,42.7,Weak,123,195
-2026-11-27,LMB,44.5,Weak,115,195
+2026-11-27,LMB,44.7,Weak,115,195
 2026-08-05,LOVE,52.7,Hold,82,195
 2026-08-07,LOVE,38.7,Underperform,136,195
 2026-08-10,LOVE,41.5,Underperform,129,195
@@ -7537,7 +7537,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,LOVE,31.9,Weak,148,195
 2026-11-23,LOVE,26.3,Very Weak,164,195
 2026-11-24,LOVE,30.2,Weak,152,195
-2026-11-27,LOVE,39.3,Weak,131,195
+2026-11-27,LOVE,39.5,Weak,131,195
 2026-08-05,LSCC,69.7,Buy,26,195
 2026-08-07,LSCC,51.9,Hold,76,195
 2026-08-10,LSCC,52.1,Hold,80,195
@@ -7604,7 +7604,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,LSCC,48,Neutral,106,195
 2026-11-23,LSCC,49.5,Neutral,103,195
 2026-11-24,LSCC,33.6,Weak,146,195
-2026-11-27,LSCC,38.4,Weak,135,195
+2026-11-27,LSCC,38.5,Weak,135,195
 2026-05-05,MA,37.1,Underperform,35,50
 2026-06-01,MA,45.5,Hold,40,50
 2026-06-02,MA,46.4,Hold,34,50
@@ -7711,7 +7711,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MA,73.2,Strong,25,195
 2026-11-23,MA,74.9,Strong,22,195
 2026-11-24,MA,75.9,Strong,22,195
-2026-11-27,MA,80.7,Very Strong,10,195
+2026-11-27,MA,80.5,Very Strong,10,195
 2026-05-05,MCD,50.1,Hold,17,50
 2026-06-01,MCD,42.3,Underperform,44,50
 2026-06-02,MCD,41.3,Underperform,48,50
@@ -7818,7 +7818,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MCD,49.8,Neutral,100,195
 2026-11-23,MCD,52.8,Neutral,92,195
 2026-11-24,MCD,54.5,Neutral,84,195
-2026-11-27,MCD,49.7,Neutral,101,195
+2026-11-27,MCD,49.8,Neutral,100,195
 2026-08-05,MCHP,38,Underperform,142,195
 2026-08-07,MCHP,22.5,Avoid,184,195
 2026-08-10,MCHP,32.7,Underperform,159,195
@@ -7885,7 +7885,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MCHP,31,Weak,154,195
 2026-11-23,MCHP,25.6,Very Weak,167,195
 2026-11-24,MCHP,20.1,Very Weak,176,195
-2026-11-27,MCHP,28.4,Very Weak,157,195
+2026-11-27,MCHP,28.5,Very Weak,157,195
 2026-08-05,MDB,68.4,Buy,29,195
 2026-08-07,MDB,47.3,Hold,106,195
 2026-08-10,MDB,50.6,Hold,93,195
@@ -7952,7 +7952,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MDB,48.6,Neutral,104,195
 2026-11-23,MDB,49.3,Neutral,104,195
 2026-11-24,MDB,46.9,Neutral,108,195
-2026-11-27,MDB,39.2,Weak,132,195
+2026-11-27,MDB,39.4,Weak,132,195
 2026-08-05,MEDP,59.4,Hold,57,195
 2026-08-07,MEDP,66.6,Buy,30,195
 2026-08-10,MEDP,69.3,Buy,26,195
@@ -8019,7 +8019,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MEDP,65,Strong,52,195
 2026-11-23,MEDP,70.3,Strong,37,195
 2026-11-24,MEDP,65.7,Strong,48,195
-2026-11-27,MEDP,60.3,Neutral,66,195
+2026-11-27,MEDP,60.4,Neutral,66,195
 2026-05-05,META,40.6,Hold,31,50
 2026-06-01,META,51.4,Hold,22,50
 2026-06-02,META,46,Hold,36,50
@@ -8126,7 +8126,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,META,50.5,Neutral,96,195
 2026-11-23,META,55.5,Neutral,80,195
 2026-11-24,META,47.7,Neutral,104,195
-2026-11-27,META,60.1,Neutral,70,195
+2026-11-27,META,60.4,Neutral,66,195
 2026-08-05,MITK,72.3,Buy,18,195
 2026-08-07,MITK,49.1,Hold,96,195
 2026-08-10,MITK,61.8,Hold,47,195
@@ -8193,7 +8193,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MITK,55.7,Neutral,77,195
 2026-11-23,MITK,47.3,Neutral,111,195
 2026-11-24,MITK,50.8,Neutral,92,195
-2026-11-27,MITK,60.1,Neutral,70,195
+2026-11-27,MITK,60.4,Neutral,66,195
 2026-08-05,MLI,65.2,Buy,38,195
 2026-08-07,MLI,74.8,Buy,12,195
 2026-08-10,MLI,67.3,Buy,30,195
@@ -8260,7 +8260,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MLI,35.4,Weak,142,195
 2026-11-23,MLI,39.6,Weak,124,195
 2026-11-24,MLI,42.5,Weak,125,195
-2026-11-27,MLI,42.4,Weak,122,195
+2026-11-27,MLI,42.5,Weak,122,195
 2026-08-05,MPWR,51.5,Hold,86,195
 2026-08-07,MPWR,58.4,Hold,56,195
 2026-08-10,MPWR,60.2,Hold,52,195
@@ -8327,7 +8327,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MPWR,45.9,Neutral,113,195
 2026-11-23,MPWR,56,Neutral,79,195
 2026-11-24,MPWR,43.3,Weak,118,195
-2026-11-27,MPWR,53.1,Neutral,93,195
+2026-11-27,MPWR,53.2,Neutral,92,195
 2026-05-05,MRK,55.6,Buy,8,50
 2026-06-01,MRK,53.9,Hold,17,50
 2026-06-02,MRK,48.6,Hold,29,50
@@ -8434,7 +8434,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MRK,55.9,Neutral,76,195
 2026-11-23,MRK,58.3,Neutral,70,195
 2026-11-24,MRK,64.4,Neutral,54,195
-2026-11-27,MRK,62.8,Neutral,59,195
+2026-11-27,MRK,63,Neutral,58,195
 2026-05-05,MS,38.7,Underperform,33,50
 2026-06-01,MS,59.7,Hold,2,50
 2026-06-02,MS,60.4,Hold,1,50
@@ -8541,7 +8541,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MS,32.9,Weak,147,195
 2026-11-23,MS,29,Very Weak,157,195
 2026-11-24,MS,28.1,Very Weak,157,195
-2026-11-27,MS,24.8,Very Weak,165,195
+2026-11-27,MS,24.9,Very Weak,165,195
 2026-05-05,MSFT,35,Underperform,45,50
 2026-06-01,MSFT,52.8,Hold,19,50
 2026-06-02,MSFT,55.3,Hold,13,50
@@ -8648,7 +8648,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MSFT,71.9,Strong,28,195
 2026-11-23,MSFT,63.9,Neutral,54,195
 2026-11-24,MSFT,66.6,Strong,45,195
-2026-11-27,MSFT,53.5,Neutral,92,195
+2026-11-27,MSFT,53.8,Neutral,91,195
 2026-08-05,MTZ,49.6,Hold,98,195
 2026-08-07,MTZ,47.7,Hold,104,195
 2026-08-10,MTZ,50.1,Hold,97,195
@@ -8715,7 +8715,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MTZ,12.4,Very Weak,191,195
 2026-11-23,MTZ,17.4,Very Weak,180,195
 2026-11-24,MTZ,12.7,Very Weak,187,195
-2026-11-27,MTZ,13.7,Very Weak,186,195
+2026-11-27,MTZ,13.8,Very Weak,186,195
 2026-08-05,MYRG,52.8,Hold,81,195
 2026-08-07,MYRG,51.1,Hold,80,195
 2026-08-10,MYRG,52,Hold,82,195
@@ -8782,7 +8782,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,MYRG,27.1,Very Weak,160,195
 2026-11-23,MYRG,34,Weak,142,195
 2026-11-24,MYRG,24,Very Weak,164,195
-2026-11-27,MYRG,31.4,Weak,149,195
+2026-11-27,MYRG,31.5,Weak,149,195
 2026-08-05,NBIX,51.4,Hold,88,195
 2026-08-07,NBIX,46.8,Hold,108,195
 2026-08-10,NBIX,48.8,Hold,106,195
@@ -8849,7 +8849,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,NBIX,51.2,Neutral,92,195
 2026-11-23,NBIX,59.7,Neutral,65,195
 2026-11-24,NBIX,62.4,Neutral,64,195
-2026-11-27,NBIX,56.2,Neutral,80,195
+2026-11-27,NBIX,56.5,Neutral,79,195
 2026-08-05,NDSN,64.5,Hold,39,195
 2026-08-07,NDSN,41.4,Underperform,132,195
 2026-08-10,NDSN,38.9,Underperform,138,195
@@ -8916,7 +8916,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,NDSN,66.7,Strong,43,195
 2026-11-23,NDSN,71.5,Strong,33,195
 2026-11-24,NDSN,62.5,Neutral,63,195
-2026-11-27,NDSN,65,Strong,51,195
+2026-11-27,NDSN,65.2,Strong,50,195
 2026-05-05,NEE,55.7,Buy,7,50
 2026-06-01,NEE,45.6,Hold,39,50
 2026-06-02,NEE,44.1,Underperform,40,50
@@ -9023,7 +9023,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,NEE,44.4,Weak,118,195
 2026-11-23,NEE,49.8,Neutral,101,195
 2026-11-24,NEE,50,Neutral,95,195
-2026-11-27,NEE,47.3,Neutral,108,195
+2026-11-27,NEE,47.6,Neutral,107,195
 2026-08-05,NET,68,Buy,31,195
 2026-08-07,NET,73.4,Buy,17,195
 2026-08-10,NET,76.5,Buy,12,195
@@ -9090,7 +9090,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,NET,66.1,Strong,48,195
 2026-11-23,NET,64.1,Neutral,52,195
 2026-11-24,NET,62.6,Neutral,61,195
-2026-11-27,NET,58.7,Neutral,75,195
+2026-11-27,NET,58.8,Neutral,74,195
 2026-05-05,NFLX,45.4,Hold,22,50
 2026-06-01,NFLX,41.6,Underperform,48,50
 2026-06-02,NFLX,41.8,Underperform,46,50
@@ -9331,7 +9331,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,NTRA,64,Neutral,56,195
 2026-11-23,NTRA,68,Strong,41,195
 2026-11-24,NTRA,68.5,Strong,40,195
-2026-11-27,NTRA,61.5,Neutral,62,195
+2026-11-27,NTRA,61.5,Neutral,61,195
 2026-08-05,NTRS,59.8,Hold,53,195
 2026-08-07,NTRS,72.4,Buy,20,195
 2026-08-10,NTRS,72.2,Buy,22,195
@@ -9398,7 +9398,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,NTRS,55.7,Neutral,77,195
 2026-11-23,NTRS,50.4,Neutral,96,195
 2026-11-24,NTRS,49.2,Neutral,99,195
-2026-11-27,NTRS,52.1,Neutral,98,195
+2026-11-27,NTRS,52.3,Neutral,97,195
 2026-05-05,NVDA,51.8,Hold,14,50
 2026-06-01,NVDA,56.1,Hold,9,50
 2026-06-02,NVDA,60.4,Hold,1,50
@@ -9505,7 +9505,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,NVDA,18.6,Very Weak,182,195
 2026-11-23,NVDA,38.4,Weak,128,195
 2026-11-24,NVDA,31.6,Weak,150,195
-2026-11-27,NVDA,27.1,Very Weak,160,195
+2026-11-27,NVDA,27.2,Very Weak,160,195
 2026-08-05,OKTA,67.4,Buy,32,195
 2026-08-07,OKTA,62,Hold,48,195
 2026-08-10,OKTA,64.2,Hold,39,195
@@ -9572,7 +9572,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,OKTA,76.3,Strong,12,195
 2026-11-23,OKTA,77.6,Strong,15,195
 2026-11-24,OKTA,74.7,Strong,25,195
-2026-11-27,OKTA,73.9,Strong,27,195
+2026-11-27,OKTA,74,Strong,27,195
 2026-08-05,OLLI,28.6,Avoid,170,195
 2026-08-07,OLLI,33,Underperform,157,195
 2026-08-10,OLLI,35.3,Underperform,150,195
@@ -9639,7 +9639,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,OLLI,70.6,Strong,30,195
 2026-11-23,OLLI,66.6,Strong,45,195
 2026-11-24,OLLI,73.6,Strong,31,195
-2026-11-27,OLLI,66.9,Strong,45,195
+2026-11-27,OLLI,67,Strong,45,195
 2026-08-05,OLMA,47.3,Hold,112,195
 2026-08-07,OLMA,47.9,Hold,103,195
 2026-08-10,OLMA,47.8,Hold,107,195
@@ -9706,7 +9706,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,OLMA,24.4,Very Weak,170,195
 2026-11-23,OLMA,28.9,Very Weak,158,195
 2026-11-24,OLMA,33.1,Weak,147,195
-2026-11-27,OLMA,35.2,Weak,139,195
+2026-11-27,OLMA,35.3,Weak,139,195
 2026-08-05,ON,47.9,Hold,109,195
 2026-08-07,ON,30.6,Underperform,166,195
 2026-08-10,ON,31.6,Underperform,164,195
@@ -9773,7 +9773,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ON,37.8,Weak,136,195
 2026-11-23,ON,30.6,Weak,151,195
 2026-11-24,ON,25.9,Very Weak,162,195
-2026-11-27,ON,34.1,Weak,144,195
+2026-11-27,ON,34.1,Weak,145,195
 2026-08-05,ONON,30.7,Underperform,164,195
 2026-08-07,ONON,34.7,Underperform,152,195
 2026-08-10,ONON,34.4,Underperform,154,195
@@ -9840,7 +9840,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ONON,42.1,Weak,125,195
 2026-11-23,ONON,39.2,Weak,125,195
 2026-11-24,ONON,43.4,Weak,115,195
-2026-11-27,ONON,39.7,Weak,130,195
+2026-11-27,ONON,39.8,Weak,130,195
 2026-05-05,ORCL,36.4,Underperform,39,50
 2026-06-01,ORCL,57,Hold,5,50
 2026-06-02,ORCL,58.7,Hold,4,50
@@ -9947,7 +9947,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ORCL,27.6,Very Weak,158,195
 2026-11-23,ORCL,30.6,Weak,151,195
 2026-11-24,ORCL,22.3,Very Weak,169,195
-2026-11-27,ORCL,16.9,Very Weak,182,195
+2026-11-27,ORCL,17,Very Weak,182,195
 2026-08-05,ORN,42.4,Underperform,126,195
 2026-08-07,ORN,42.9,Underperform,125,195
 2026-08-10,ORN,44.5,Underperform,119,195
@@ -10014,7 +10014,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ORN,22.8,Very Weak,174,195
 2026-11-23,ORN,18.8,Very Weak,175,195
 2026-11-24,ORN,15.4,Very Weak,184,195
-2026-11-27,ORN,13.7,Very Weak,186,195
+2026-11-27,ORN,13.8,Very Weak,186,195
 2026-08-05,PANW,81.3,Strong Buy,1,195
 2026-08-07,PANW,77.8,Buy,7,195
 2026-08-10,PANW,79.1,Strong Buy,5,195
@@ -10081,7 +10081,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PANW,74.6,Strong,22,195
 2026-11-23,PANW,67.9,Strong,42,195
 2026-11-24,PANW,70.8,Strong,35,195
-2026-11-27,PANW,70.5,Strong,34,195
+2026-11-27,PANW,70.7,Strong,34,195
 2026-08-05,PD,49.6,Hold,98,195
 2026-08-07,PD,45.7,Hold,115,195
 2026-08-10,PD,47.1,Hold,109,195
@@ -10255,7 +10255,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PEP,45.1,Neutral,115,195
 2026-11-23,PEP,49.2,Neutral,105,195
 2026-11-24,PEP,49.6,Neutral,96,195
-2026-11-27,PEP,54.7,Neutral,87,195
+2026-11-27,PEP,55,Neutral,86,195
 2026-05-05,PG,45.2,Hold,23,50
 2026-06-01,PG,45.2,Hold,41,50
 2026-06-02,PG,45.5,Hold,38,50
@@ -10362,7 +10362,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PG,75.8,Strong,15,195
 2026-11-23,PG,78.8,Very Strong,14,195
 2026-11-24,PG,77.5,Strong,17,195
-2026-11-27,PG,75.1,Strong,23,195
+2026-11-27,PG,75.2,Strong,23,195
 2026-08-05,PINS,46,Hold,114,195
 2026-08-07,PINS,40,Underperform,135,195
 2026-08-10,PINS,39,Underperform,136,195
@@ -10429,7 +10429,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PINS,37.7,Weak,138,195
 2026-11-23,PINS,34,Weak,142,195
 2026-11-24,PINS,43.4,Weak,115,195
-2026-11-27,PINS,55.3,Neutral,86,195
+2026-11-27,PINS,55.5,Neutral,85,195
 2026-08-05,PLNT,21.9,Avoid,186,195
 2026-08-07,PLNT,21.5,Avoid,185,195
 2026-08-10,PLNT,23.4,Avoid,183,195
@@ -10496,7 +10496,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PLNT,63.7,Neutral,57,195
 2026-11-23,PLNT,61.9,Neutral,60,195
 2026-11-24,PLNT,58.6,Neutral,71,195
-2026-11-27,PLNT,59.9,Neutral,72,195
+2026-11-27,PLNT,60.1,Neutral,71,195
 2026-05-05,PM,41.3,Hold,29,50
 2026-06-01,PM,51,Hold,24,50
 2026-06-02,PM,50.7,Hold,25,50
@@ -10603,7 +10603,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PM,46.9,Neutral,110,195
 2026-11-23,PM,45.4,Neutral,114,195
 2026-11-24,PM,49,Neutral,101,195
-2026-11-27,PM,56.1,Neutral,81,195
+2026-11-27,PM,56.3,Neutral,80,195
 2026-08-05,PRIM,42.7,Underperform,125,195
 2026-08-07,PRIM,45.6,Hold,116,195
 2026-08-10,PRIM,46.5,Hold,111,195
@@ -10670,7 +10670,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PRIM,24.7,Very Weak,168,195
 2026-11-23,PRIM,29.5,Very Weak,156,195
 2026-11-24,PRIM,20.3,Very Weak,175,195
-2026-11-27,PRIM,23.5,Very Weak,168,195
+2026-11-27,PRIM,23.5,Very Weak,169,195
 2026-08-05,PRPL,74.5,Buy,15,195
 2026-08-07,PRPL,67.5,Buy,28,195
 2026-08-10,PRPL,69.4,Buy,25,195
@@ -10804,7 +10804,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,PTGX,60.2,Neutral,68,195
 2026-11-23,PTGX,56.9,Neutral,76,195
 2026-11-24,PTGX,65.9,Strong,46,195
-2026-11-27,PTGX,64.2,Neutral,53,195
+2026-11-27,PTGX,64.1,Neutral,54,195
 2026-08-05,QBTS,58.9,Hold,58,195
 2026-08-07,QBTS,46.4,Hold,110,195
 2026-08-10,QBTS,50.4,Hold,95,195
@@ -10978,7 +10978,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,QCOM,42.7,Weak,124,195
 2026-11-23,QCOM,38.3,Weak,129,195
 2026-11-24,QCOM,42.1,Weak,126,195
-2026-11-27,QCOM,49.4,Neutral,102,195
+2026-11-27,QCOM,49.5,Neutral,101,195
 2026-08-05,QRVO,49.7,Hold,97,195
 2026-08-07,QRVO,48,Hold,102,195
 2026-08-10,QRVO,49.1,Hold,104,195
@@ -11112,7 +11112,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,RARE,31.3,Weak,150,195
 2026-11-23,RARE,35.3,Weak,138,195
 2026-11-24,RARE,37.5,Weak,136,195
-2026-11-27,RARE,32.4,Weak,147,195
+2026-11-27,RARE,32.5,Weak,147,195
 2026-08-05,RBLX,13.3,Avoid,194,195
 2026-08-07,RBLX,29.6,Avoid,168,195
 2026-08-10,RBLX,31.8,Underperform,163,195
@@ -11313,7 +11313,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,RJF,52.8,Neutral,87,195
 2026-11-23,RJF,57.7,Neutral,73,195
 2026-11-24,RJF,61.6,Neutral,67,195
-2026-11-27,RJF,68.4,Strong,39,195
+2026-11-27,RJF,68.6,Strong,38,195
 2026-08-05,ROAD,33.2,Underperform,157,195
 2026-08-07,ROAD,46.3,Hold,111,195
 2026-08-10,ROAD,58.4,Hold,61,195
@@ -11380,7 +11380,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ROAD,24.7,Very Weak,168,195
 2026-11-23,ROAD,17.8,Very Weak,179,195
 2026-11-24,ROAD,15.6,Very Weak,183,195
-2026-11-27,ROAD,21.3,Very Weak,172,195
+2026-11-27,ROAD,21.4,Very Weak,172,195
 2026-08-05,ROKU,65.6,Buy,35,195
 2026-08-07,ROKU,64.6,Hold,38,195
 2026-08-10,ROKU,65.3,Buy,33,195
@@ -11447,7 +11447,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ROKU,66.1,Strong,48,195
 2026-11-23,ROKU,65.2,Strong,48,195
 2026-11-24,ROKU,64.3,Neutral,55,195
-2026-11-27,ROKU,64.1,Neutral,55,195
+2026-11-27,ROKU,48.5,Neutral,102,195
 2026-05-05,RTX,58.3,Buy,1,50
 2026-06-01,RTX,46.2,Hold,38,50
 2026-06-02,RTX,44,Underperform,41,50
@@ -11554,7 +11554,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,RTX,51.6,Neutral,90,195
 2026-11-23,RTX,55.4,Neutral,82,195
 2026-11-24,RTX,57.8,Neutral,75,195
-2026-11-27,RTX,57.8,Neutral,78,195
+2026-11-27,RTX,58,Neutral,77,195
 2026-08-05,RXRX,30.3,Underperform,166,195
 2026-08-07,RXRX,22.8,Avoid,182,195
 2026-08-10,RXRX,23.8,Avoid,180,195
@@ -11621,7 +11621,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,RXRX,51.7,Neutral,89,195
 2026-11-23,RXRX,41.8,Weak,119,195
 2026-11-24,RXRX,41.8,Weak,127,195
-2026-11-27,RXRX,30.6,Weak,150,195
+2026-11-27,RXRX,30.7,Weak,150,195
 2026-08-05,SANA,39.1,Underperform,138,195
 2026-08-07,SANA,41.3,Underperform,133,195
 2026-08-10,SANA,44,Underperform,123,195
@@ -11688,7 +11688,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SANA,12.4,Very Weak,191,195
 2026-11-23,SANA,17.1,Very Weak,181,195
 2026-11-24,SANA,22.4,Very Weak,168,195
-2026-11-27,SANA,14.9,Very Weak,185,195
+2026-11-27,SANA,15,Very Weak,185,195
 2026-08-05,SENEA,75,Buy,14,195
 2026-08-07,SENEA,74,Buy,16,195
 2026-08-10,SENEA,81.1,Strong Buy,4,195
@@ -11755,7 +11755,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SENEA,75.6,Strong,18,195
 2026-11-23,SENEA,75.2,Strong,21,195
 2026-11-24,SENEA,65.1,Strong,52,195
-2026-11-27,SENEA,70.9,Strong,33,195
+2026-11-27,SENEA,71.1,Strong,33,195
 2026-08-05,SG,20.8,Avoid,187,195
 2026-08-07,SG,24.4,Avoid,181,195
 2026-08-10,SG,21.1,Avoid,187,195
@@ -11822,7 +11822,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SG,76.3,Strong,12,195
 2026-11-23,SG,73.8,Strong,27,195
 2026-11-24,SG,70.8,Strong,35,195
-2026-11-27,SG,66.6,Strong,46,195
+2026-11-27,SG,66.8,Strong,46,195
 2026-08-05,SMPL,15.5,Avoid,193,195
 2026-08-07,SMPL,16.5,Avoid,193,195
 2026-08-10,SMPL,11,Avoid,195,195
@@ -11889,7 +11889,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SMPL,62.1,Neutral,62,195
 2026-11-23,SMPL,57.4,Neutral,74,195
 2026-11-24,SMPL,53.5,Neutral,87,195
-2026-11-27,SMPL,64.5,Neutral,52,195
+2026-11-27,SMPL,64.7,Neutral,52,195
 2026-08-05,SNAP,31.2,Underperform,162,195
 2026-08-07,SNAP,26,Avoid,178,195
 2026-08-10,SNAP,27.4,Avoid,177,195
@@ -11956,7 +11956,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SNAP,39.8,Weak,128,195
 2026-11-23,SNAP,36.4,Weak,133,195
 2026-11-24,SNAP,39.4,Weak,133,195
-2026-11-27,SNAP,42.2,Weak,125,195
+2026-11-27,SNAP,42.3,Weak,124,195
 2026-08-05,SOFI,43.1,Underperform,123,195
 2026-08-07,SOFI,53.3,Hold,71,195
 2026-08-10,SOFI,54.8,Hold,70,195
@@ -12023,7 +12023,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SOFI,39.7,Weak,130,195
 2026-11-23,SOFI,29.8,Very Weak,154,195
 2026-11-24,SOFI,28.1,Very Weak,157,195
-2026-11-27,SOFI,23.5,Very Weak,168,195
+2026-11-27,SOFI,23.6,Very Weak,168,195
 2026-08-05,SOUN,24.3,Avoid,178,195
 2026-08-07,SOUN,49.4,Hold,95,195
 2026-08-10,SOUN,51.3,Hold,91,195
@@ -12090,7 +12090,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SOUN,5.8,Very Weak,194,195
 2026-11-23,SOUN,9.3,Very Weak,192,195
 2026-11-24,SOUN,5.8,Very Weak,195,195
-2026-11-27,SOUN,9.2,Very Weak,193,195
+2026-11-27,SOUN,9.3,Very Weak,193,195
 2026-05-05,SPGI,35.9,Underperform,41,50
 2026-06-01,SPGI,46.8,Hold,36,50
 2026-06-02,SPGI,48.9,Hold,27,50
@@ -12197,7 +12197,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SPGI,62,Neutral,63,195
 2026-11-23,SPGI,66.7,Strong,44,195
 2026-11-24,SPGI,65.7,Strong,48,195
-2026-11-27,SPGI,58.8,Neutral,74,195
+2026-11-27,SPGI,59,Neutral,73,195
 2026-08-05,SRPT,42.2,Underperform,129,195
 2026-08-07,SRPT,22.6,Avoid,183,195
 2026-08-10,SRPT,17.6,Avoid,192,195
@@ -12264,7 +12264,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SRPT,27.6,Very Weak,158,195
 2026-11-23,SRPT,34.3,Weak,141,195
 2026-11-24,SRPT,39.8,Weak,132,195
-2026-11-27,SRPT,26.4,Very Weak,163,195
+2026-11-27,SRPT,26.4,Very Weak,164,195
 2026-08-05,STRL,57.3,Hold,64,195
 2026-08-07,STRL,64.5,Hold,40,195
 2026-08-10,STRL,64.4,Hold,37,195
@@ -12398,7 +12398,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,SWKS,55.5,Neutral,79,195
 2026-11-23,SWKS,53.8,Neutral,89,195
 2026-11-24,SWKS,62,Neutral,65,195
-2026-11-27,SWKS,72.9,Strong,30,195
+2026-11-27,SWKS,73.1,Strong,30,195
 2026-08-05,TDUP,42.2,Underperform,129,195
 2026-08-07,TDUP,36.7,Underperform,144,195
 2026-08-10,TDUP,38.3,Underperform,140,195
@@ -12465,7 +12465,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TDUP,24.4,Very Weak,170,195
 2026-11-23,TDUP,20.2,Very Weak,173,195
 2026-11-24,TDUP,23.6,Very Weak,166,195
-2026-11-27,TDUP,18.3,Very Weak,177,195
+2026-11-27,TDUP,18.4,Very Weak,176,195
 2026-08-05,TEAM,41.4,Underperform,132,195
 2026-08-07,TEAM,37.3,Underperform,141,195
 2026-08-10,TEAM,49,Hold,105,195
@@ -12532,7 +12532,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TEAM,65.6,Strong,50,195
 2026-11-23,TEAM,61.4,Neutral,61,195
 2026-11-24,TEAM,62.6,Neutral,61,195
-2026-11-27,TEAM,54.3,Neutral,89,195
+2026-11-27,TEAM,54.4,Neutral,88,195
 2026-08-05,TER,76.9,Buy,10,195
 2026-08-07,TER,69.9,Buy,24,195
 2026-08-10,TER,64.8,Hold,35,195
@@ -12599,7 +12599,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TER,31.2,Weak,152,195
 2026-11-23,TER,22.5,Very Weak,171,195
 2026-11-24,TER,20,Very Weak,177,195
-2026-11-27,TER,22.2,Very Weak,171,195
+2026-11-27,TER,22.3,Very Weak,171,195
 2026-05-05,TMO,37.8,Underperform,34,50
 2026-06-01,TMO,47.9,Hold,30,50
 2026-06-02,TMO,48.8,Hold,28,50
@@ -12706,7 +12706,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TMO,75.9,Strong,14,195
 2026-11-23,TMO,80.8,Very Strong,9,195
 2026-11-24,TMO,82.1,Very Strong,9,195
-2026-11-27,TMO,73.5,Strong,28,195
+2026-11-27,TMO,73.4,Strong,29,195
 2026-08-05,TOST,47.5,Hold,111,195
 2026-08-07,TOST,64.3,Hold,42,195
 2026-08-10,TOST,61.3,Hold,49,195
@@ -12773,7 +12773,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TOST,69.7,Strong,35,195
 2026-11-23,TOST,72.7,Strong,30,195
 2026-11-24,TOST,74.7,Strong,25,195
-2026-11-27,TOST,75.5,Strong,21,195
+2026-11-27,TOST,75.6,Strong,20,195
 2026-08-05,TROW,54.4,Hold,77,195
 2026-08-07,TROW,37.9,Underperform,138,195
 2026-08-10,TROW,36.2,Underperform,148,195
@@ -12840,7 +12840,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TROW,54.8,Neutral,83,195
 2026-11-23,TROW,54,Neutral,87,195
 2026-11-24,TROW,51.3,Neutral,91,195
-2026-11-27,TROW,60.5,Neutral,64,195
+2026-11-27,TROW,60.7,Neutral,63,195
 2026-05-05,TSLA,42.6,Hold,28,50
 2026-06-01,TSLA,49.4,Hold,26,50
 2026-06-02,TSLA,46,Hold,36,50
@@ -12947,7 +12947,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TSLA,52.8,Neutral,87,195
 2026-11-23,TSLA,59.5,Neutral,66,195
 2026-11-24,TSLA,57.8,Neutral,75,195
-2026-11-27,TSLA,58,Neutral,77,195
+2026-11-27,TSLA,58.1,Neutral,76,195
 2026-08-05,TWLO,56,Hold,68,195
 2026-08-07,TWLO,65,Buy,37,195
 2026-08-10,TWLO,78.8,Strong Buy,8,195
@@ -13014,7 +13014,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TWLO,49.3,Neutral,101,195
 2026-11-23,TWLO,47.2,Neutral,113,195
 2026-11-24,TWLO,46.2,Neutral,111,195
-2026-11-27,TWLO,45.2,Neutral,111,195
+2026-11-27,TWLO,45.3,Neutral,111,195
 2026-05-05,TXN,44.1,Hold,25,50
 2026-06-01,TXN,58.1,Hold,3,50
 2026-06-02,TXN,57.1,Hold,6,50
@@ -13121,7 +13121,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TXN,50.8,Neutral,95,195
 2026-11-23,TXN,57,Neutral,75,195
 2026-11-24,TXN,41.7,Weak,128,195
-2026-11-27,TXN,55.7,Neutral,83,195
+2026-11-27,TXN,55.8,Neutral,82,195
 2026-08-05,TXRH,52.2,Hold,85,195
 2026-08-07,TXRH,65.9,Buy,34,195
 2026-08-10,TXRH,59.2,Hold,54,195
@@ -13188,7 +13188,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,TXRH,45.7,Neutral,114,195
 2026-11-23,TXRH,43,Weak,116,195
 2026-11-24,TXRH,49.3,Neutral,98,195
-2026-11-27,TXRH,52.4,Neutral,97,195
+2026-11-27,TXRH,52.6,Neutral,96,195
 2026-08-05,U,64.4,Hold,40,195
 2026-08-07,U,61.4,Hold,52,195
 2026-08-10,U,61.8,Hold,47,195
@@ -13362,7 +13362,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,UNH,30.8,Weak,156,195
 2026-11-23,UNH,26.9,Very Weak,163,195
 2026-11-24,UNH,29.5,Very Weak,154,195
-2026-11-27,UNH,34.1,Weak,144,195
+2026-11-27,UNH,34.3,Weak,143,195
 2026-05-05,UPS,43.1,Hold,26,50
 2026-06-01,UPS,55,Hold,14,50
 2026-06-02,UPS,55.8,Hold,10,50
@@ -13469,7 +13469,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,UPS,64.6,Neutral,54,195
 2026-11-23,UPS,62,Neutral,59,195
 2026-11-24,UPS,63.5,Neutral,56,195
-2026-11-27,UPS,60.2,Neutral,68,195
+2026-11-27,UPS,60.3,Neutral,70,195
 2026-08-05,UPST,28.4,Avoid,171,195
 2026-08-07,UPST,35.5,Underperform,149,195
 2026-08-10,UPST,38,Underperform,142,195
@@ -13603,7 +13603,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,UTZ,81.7,Very Strong,5,195
 2026-11-23,UTZ,81.3,Very Strong,8,195
 2026-11-24,UTZ,79.7,Very Strong,13,195
-2026-11-27,UTZ,74.6,Strong,25,195
+2026-11-27,UTZ,74.5,Strong,25,195
 2026-05-05,V,35.6,Underperform,43,50
 2026-06-01,V,51.7,Hold,21,50
 2026-06-02,V,51.3,Hold,22,50
@@ -13710,7 +13710,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,V,74.7,Strong,21,195
 2026-11-23,V,76.9,Strong,18,195
 2026-11-24,V,77.9,Strong,16,195
-2026-11-27,V,82.1,Very Strong,8,195
+2026-11-27,V,82,Very Strong,8,195
 2026-08-05,VEEV,41.8,Underperform,131,195
 2026-08-07,VEEV,50,Hold,91,195
 2026-08-10,VEEV,52,Hold,82,195
@@ -13844,7 +13844,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,VERA,24.9,Very Weak,166,195
 2026-11-23,VERA,27.6,Very Weak,162,195
 2026-11-24,VERA,33.9,Weak,145,195
-2026-11-27,VERA,50.7,Neutral,100,195
+2026-11-27,VERA,50.9,Neutral,98,195
 2026-08-05,VERX,19.6,Avoid,191,195
 2026-08-07,VERX,25.4,Avoid,179,195
 2026-08-10,VERX,25.7,Avoid,178,195
@@ -13978,7 +13978,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,VITL,43.8,Weak,120,195
 2026-11-23,VITL,41.5,Weak,120,195
 2026-11-24,VITL,38.5,Weak,135,195
-2026-11-27,VITL,42.3,Weak,123,195
+2026-11-27,VITL,42.3,Weak,124,195
 2026-08-05,WAL,51.2,Hold,90,195
 2026-08-07,WAL,45.5,Hold,117,195
 2026-08-10,WAL,44.4,Underperform,120,195
@@ -14179,7 +14179,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,WDAY,57.8,Neutral,71,195
 2026-11-23,WDAY,55.5,Neutral,80,195
 2026-11-24,WDAY,58.5,Neutral,72,195
-2026-11-27,WDAY,52.7,Neutral,96,195
+2026-11-27,WDAY,52.9,Neutral,95,195
 2026-08-05,WING,13.1,Avoid,195,195
 2026-08-07,WING,24.7,Avoid,180,195
 2026-08-10,WING,23.8,Avoid,180,195
@@ -14246,7 +14246,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,WING,72.8,Strong,26,195
 2026-11-23,WING,62.4,Neutral,57,195
 2026-11-24,WING,65.8,Strong,47,195
-2026-11-27,WING,64.2,Neutral,53,195
+2026-11-27,WING,64.3,Neutral,53,195
 2026-08-05,WLDN,37.9,Underperform,143,195
 2026-08-07,WLDN,46.5,Hold,109,195
 2026-08-10,WLDN,56.7,Hold,64,195
@@ -14313,7 +14313,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,WLDN,30.9,Weak,155,195
 2026-11-23,WLDN,28.2,Very Weak,160,195
 2026-11-24,WLDN,23,Very Weak,167,195
-2026-11-27,WLDN,29.4,Very Weak,152,195
+2026-11-27,WLDN,29.5,Very Weak,152,195
 2026-05-05,WMT,51.3,Hold,15,50
 2026-06-01,WMT,41.7,Underperform,47,50
 2026-06-02,WMT,40.9,Underperform,49,50
@@ -14420,7 +14420,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,WMT,63.5,Neutral,59,195
 2026-11-23,WMT,66.4,Strong,46,195
 2026-11-24,WMT,67.6,Strong,42,195
-2026-11-27,WMT,67.4,Strong,43,195
+2026-11-27,WMT,67.7,Strong,42,195
 2026-08-05,WTS,59.7,Hold,54,195
 2026-08-07,WTS,66,Buy,33,195
 2026-08-10,WTS,66.2,Buy,32,195
@@ -14487,7 +14487,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,WTS,66.3,Strong,46,195
 2026-11-23,WTS,71,Strong,35,195
 2026-11-24,WTS,63,Neutral,58,195
-2026-11-27,WTS,65.5,Strong,49,195
+2026-11-27,WTS,65.7,Strong,48,195
 2026-08-05,XENE,61.5,Hold,50,195
 2026-08-07,XENE,61.9,Hold,49,195
 2026-08-10,XENE,51.9,Hold,84,195
@@ -14554,7 +14554,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,XENE,26.9,Very Weak,161,195
 2026-11-23,XENE,28.9,Very Weak,158,195
 2026-11-24,XENE,35.8,Weak,142,195
-2026-11-27,XENE,28.8,Very Weak,155,195
+2026-11-27,XENE,28.9,Very Weak,155,195
 2026-05-05,XOM,58.1,Buy,2,50
 2026-06-01,XOM,48.6,Hold,28,50
 2026-06-02,XOM,52.3,Hold,20,50
@@ -14661,7 +14661,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,XOM,54.6,Neutral,84,195
 2026-11-23,XOM,55,Neutral,85,195
 2026-11-24,XOM,58.5,Neutral,72,195
-2026-11-27,XOM,59.9,Neutral,72,195
+2026-11-27,XOM,60.1,Neutral,71,195
 2026-08-05,YETI,63.6,Hold,44,195
 2026-08-07,YETI,50.3,Hold,90,195
 2026-08-10,YETI,51.8,Hold,86,195
@@ -14728,7 +14728,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,YETI,38.8,Weak,133,195
 2026-11-23,YETI,42.6,Weak,118,195
 2026-11-24,YETI,43.2,Weak,119,195
-2026-11-27,YETI,43.7,Weak,117,195
+2026-11-27,YETI,43.8,Weak,118,195
 2026-08-05,YEXT,40.3,Underperform,136,195
 2026-08-07,YEXT,35.5,Underperform,149,195
 2026-08-10,YEXT,36.9,Underperform,145,195
@@ -14862,7 +14862,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ZION,44.1,Weak,119,195
 2026-11-23,ZION,43,Weak,116,195
 2026-11-24,ZION,47,Neutral,107,195
-2026-11-27,ZION,42.9,Weak,121,195
+2026-11-27,ZION,43.1,Weak,121,195
 2026-08-05,ZM,60.6,Hold,52,195
 2026-08-07,ZM,50.6,Hold,86,195
 2026-08-10,ZM,50,Hold,98,195
@@ -14929,7 +14929,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-11-20,ZM,35.4,Weak,142,195
 2026-11-23,ZM,39.1,Weak,126,195
 2026-11-24,ZM,46.3,Neutral,110,195
-2026-11-27,ZM,39.1,Weak,133,195
+2026-11-27,ZM,39.3,Weak,133,195
 2026-08-05,ZNTL,74.4,Buy,16,195
 2026-08-07,ZNTL,49.8,Hold,93,195
 2026-08-10,ZNTL,29,Avoid,175,195
