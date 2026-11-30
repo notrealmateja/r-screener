@@ -2169,7 +2169,7 @@
         "Package": "tinytex",
         "Type": "Package",
         "Title": "Helper Functions to Install and Maintain TeX Live, and Compile\nLaTeX Documents",
-        "Version": "0.61",
+        "Version": "0.62",
         "Authors@R": "c(\n  person(\"Yihui\", \"Xie\", role = c(\"aut\", \"cre\", \"cph\"), email = \"xie@yihui.name\", comment = c(ORCID = \"0000-0003-0645-5666\")),\n  person(given = \"Posit Software, PBC\", role = c(\"cph\", \"fnd\")),\n  person(\"Christophe\", \"Dervieux\", role = \"ctb\", comment = c(ORCID = \"0000-0003-4474-2498\")),\n  person(\"Devon\", \"Ryan\", role = \"ctb\", email = \"dpryan79@gmail.com\", comment = c(ORCID = \"0000-0002-8549-0971\")),\n  person(\"Ethan\", \"Heinzen\", role = \"ctb\"),\n  person(\"Fernando\", \"Cagua\", role = \"ctb\"),\n  person()\n  )",
         "Description": "Helper functions to install and maintain the 'LaTeX' distribution\n  named 'TinyTeX' (<https://yihui.org/tinytex/>), a lightweight, cross-platform,\n  portable, and easy-to-maintain version of 'TeX Live'. This package also\n  contains helper functions to compile 'LaTeX' documents, and install missing\n  'LaTeX' packages automatically.",
         "Imports": "xfun (>= 0.48)",
@@ -2180,12 +2180,12 @@
         "Encoding": "UTF-8",
         "RoxygenNote": "7.3.3",
         "NeedsCompilation": "no",
-        "Packaged": "2026-09-17 18:47:44 UTC; yihui",
+        "Packaged": "2026-11-25 03:20:23 UTC; yihui",
         "Author": "Yihui Xie [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0003-0645-5666>),\n  Posit Software, PBC [cph, fnd],\n  Christophe Dervieux [ctb] (ORCID:\n    <https://orcid.org/0000-0003-4474-2498>),\n  Devon Ryan [ctb] (ORCID: <https://orcid.org/0000-0002-8549-0971>),\n  Ethan Heinzen [ctb],\n  Fernando Cagua [ctb]",
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
-        "Date/Publication": "2026-09-17 20:40:02 UTC",
-        "Built": "R 4.4.0; ; 2026-09-18 03:41:43 UTC; unix"
+        "Date/Publication": "2026-11-25 04:30:02 UTC",
+        "Built": "R 4.4.0; ; 2026-11-26 03:53:30 UTC; unix"
       }
     },
     "tzdb": {
@@ -2576,85 +2576,85 @@
       "checksum": "978adf69f3a9762aa4e834da27e0a780"
     },
     "backtest_components.csv": {
-      "checksum": "294c3043c4d3c30d721ce2607d4dd8e7"
+      "checksum": "3ecf2633e8e6eaf0e61ad733a4ebe87d"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "d79a863016e135ae806a466dbe08f040"
+      "checksum": "95f619f6d96ca1a16fc0883ead1926e0"
     },
     "backtest_equity.csv": {
-      "checksum": "5c019c049981ed36eff35327a7de2b82"
+      "checksum": "73b3366c70de1ef54abfe3dc73ecc2d0"
     },
     "backtest_headline.csv": {
-      "checksum": "95fdbec50ab082ba23ae31461c2a8f16"
+      "checksum": "954102c5cbd0411927e85d8da1f64666"
     },
     "backtest_ic.csv": {
-      "checksum": "366388a9300b9da45cc30e0671210d0f"
+      "checksum": "b134953730714dbdbb8077e3cde519d4"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "42dc14a8bedb3daba5ccba8bf0a626ad"
+      "checksum": "a3dbe1209b81fa0fe0e3e8e393f47557"
     },
     "backtest_summary.csv": {
-      "checksum": "0aee9be995bac134739f83fb9d9050f8"
+      "checksum": "499cb5a094432e242df8af80c000d300"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "9e68939f37e19903e2953b0a3cbfd859"
+      "checksum": "c9d48823c754d3e2203d3b19f7d96b63"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "1a0701ac973b99a6a178f38cbde5a672"
+      "checksum": "7f59b8e77ad9b725ee222ca17604f2e6"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "997c982e0d1a2a45336795370a7fe4c4"
+      "checksum": "371f5e59f01993d44a00cabb006b173e"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "9d6be775c60cc2016b981f6154bfc37b"
+      "checksum": "02c28e15258cf8ccd977f741f57e1622"
     },
     "meta.rds": {
-      "checksum": "9e68939f37e19903e2953b0a3cbfd859"
+      "checksum": "c9d48823c754d3e2203d3b19f7d96b63"
     },
     "price_history.csv": {
-      "checksum": "c4bdad8f1d89553937f4c8b0664639d6"
+      "checksum": "b13e16731ba51b05e2869ff6beacefa7"
     },
     "reversal_results.csv": {
-      "checksum": "4952005e04c70424764bbe949ed07291"
+      "checksum": "01a49006ce851dfc71436678dab970cb"
     },
     "score_history.csv": {
-      "checksum": "09a18312d4888ab1fa7cfe174f36f990"
+      "checksum": "b2262df97da110a5a40f7c8b429e25ba"
     },
     "sec_filings.csv": {
-      "checksum": "0b40c9fad16f3c3e1fa029ba5f95c7bc"
+      "checksum": "521226c31575fe28237d78eaa4ab0523"
     },
     "sector_performance.csv": {
-      "checksum": "6629219652885441d344221c949920c3"
+      "checksum": "d8c184d4edf7df8d86bdf805d52d115a"
     },
     "stock_news.csv": {
-      "checksum": "2999562209ac51296f473a52362516a8"
+      "checksum": "a1139d92f9d629793a2553a476ddc2c3"
     },
     "stocktwits_trending.csv": {
-      "checksum": "c5a14762c23e47a7b7d39b4151cf4d81"
+      "checksum": "5c3545fd9123bb6b0c8e84ffe8a27186"
     },
     "top15_sweetspot.csv": {
-      "checksum": "e367a056666f0888794150eb3ce32503"
+      "checksum": "47d7bc2429b57cfbe31762620df88f48"
     },
     "top15_unicorns.csv": {
-      "checksum": "3c6ce6a559f0acf91385e7a48d035478"
+      "checksum": "87bb5db26494514a8f4e4d111fe91a74"
     },
     "tv_channels.csv": {
-      "checksum": "ae6f0539f77ea1415cd6a33429147254"
+      "checksum": "1d8752e1aac16ffa5dc3a96ffa43c0f6"
     },
     "wsb_trending.csv": {
-      "checksum": "224e851aabd87bbc8b64bc1d714bad43"
+      "checksum": "0f70c9ec66f018724d3d3b4f74e23b46"
     }
   },
   "users": null
