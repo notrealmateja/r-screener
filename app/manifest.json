@@ -2425,7 +2425,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "CRAN",
         "Date/Publication": "2026-11-30 04:50:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-11-30 18:58:43 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-01 10:05:27 UTC; unix"
       }
     },
     "xml2": {
@@ -2574,85 +2574,85 @@
       "checksum": "9380f9d12db9909a80f1ac9dc34f9000"
     },
     "backtest_components.csv": {
-      "checksum": "333f1794284fad5a10d9d56eeec0643f"
+      "checksum": "ebc3b050ed2b26311a5a35a475d2401e"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "528268adc91c38dcfbcfe470a13cefc0"
+      "checksum": "98aab9c8b372aa218fee640eac7e5e36"
     },
     "backtest_equity.csv": {
-      "checksum": "fc580e963448153e0a614b5c479e39af"
+      "checksum": "a454d0161cb2a5f947dd5efcde113d83"
     },
     "backtest_headline.csv": {
-      "checksum": "aba47610c66c4213a0c83ea703564fee"
+      "checksum": "de8f1814f3e19fad3ce957202b972f86"
     },
     "backtest_ic.csv": {
-      "checksum": "b134953730714dbdbb8077e3cde519d4"
+      "checksum": "88114b88943a81e86bc736d234ed8d07"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "baa80dfb1d4d2410c5b995fc0b5b45fb"
+      "checksum": "4e84d043191e3ddc59a9dee133cd69b5"
     },
     "backtest_summary.csv": {
-      "checksum": "499cb5a094432e242df8af80c000d300"
+      "checksum": "5fc149d1450ccb3bf9ebc58cd54ffacc"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "e87a226ef77e4a2d656e4a3c013007d0"
+      "checksum": "beae8593ba6d6eb33125df0660670b6f"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "7f59b8e77ad9b725ee222ca17604f2e6"
+      "checksum": "9726b1cdc9fcb03c6749a9e7a21fe2b1"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "a00db726c651fc8763e9d3928b1b5fad"
+      "checksum": "21128ee79112078545f5f43045bf8a63"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "e45753ceb4af31c2a2fd9ef04e7c796e"
+      "checksum": "43a4a814f5bce86af07d25262c07a531"
     },
     "meta.rds": {
-      "checksum": "e87a226ef77e4a2d656e4a3c013007d0"
+      "checksum": "beae8593ba6d6eb33125df0660670b6f"
     },
     "price_history.csv": {
-      "checksum": "3a8895ecb74fad56b61ad1679ab54f4b"
+      "checksum": "3ee8478c2448643d429b84bd93f17f0f"
     },
     "reversal_results.csv": {
-      "checksum": "b690937af611d8bf43f1b0cf81cb7026"
+      "checksum": "072792f20832f0ac43c3e29336ac3dec"
     },
     "score_history.csv": {
-      "checksum": "b2262df97da110a5a40f7c8b429e25ba"
+      "checksum": "9f4620e975c1e3f5f93337ec401eb219"
     },
     "sec_filings.csv": {
-      "checksum": "74f31d53d504c7871fcfc0bbfc095858"
+      "checksum": "ee2f17a1eb953a4775dc1f0811654fd8"
     },
     "sector_performance.csv": {
-      "checksum": "d8c184d4edf7df8d86bdf805d52d115a"
+      "checksum": "2bdea53451af1253470011c7cc4cd9f7"
     },
     "stock_news.csv": {
-      "checksum": "97f227c147439e171533fa24d5079599"
+      "checksum": "4f0698e204592b31ee70d95e60af2afb"
     },
     "stocktwits_trending.csv": {
-      "checksum": "f44bf6fcc0b3ddbef16a2b191c04d7f1"
+      "checksum": "13ecd11af061324535b4c7faa230946c"
     },
     "top15_sweetspot.csv": {
-      "checksum": "e095ef6c0503c56e5a52908f3d24bdfb"
+      "checksum": "03bd86bc5a096fada5d68f286b4a78e3"
     },
     "top15_unicorns.csv": {
-      "checksum": "17b066fedfe74e3bf397282639785b7d"
+      "checksum": "d357ff1a5c75c366ea1792e7b29f520a"
     },
     "tv_channels.csv": {
-      "checksum": "f2be570876bb8ab719a9b7d09e4a355e"
+      "checksum": "4c9d91c7f9e450556d54ae9ee82a0d71"
     },
     "wsb_trending.csv": {
-      "checksum": "66df8506a2e0f14ea69a4866f2af0afb"
+      "checksum": "9a169302831dd4124853cc72ed0b54e5"
     }
   },
   "users": null

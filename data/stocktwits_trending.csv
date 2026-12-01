@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-NLST,Netlist Inc,28370,1,16.1591,5,2,0,Very Bullish,2026-11-30T19:06:37Z
-SMMT,Summit Therapeutics Inc,11528,2,11.8466,1,0,0,Neutral,2026-11-30T19:06:37Z
-TSLA,Tesla Inc,1076889,3,10.9014,7,0,1,Very Bearish,2026-11-30T19:06:37Z
-GOOGL,Alphabet Inc Class A,243099,4,8.51974,1,1,0,Very Bullish,2026-11-30T19:06:37Z
-PANW,Palo Alto Networks Inc,41109,5,8.08006,1,0,0,Neutral,2026-11-30T19:06:37Z
-S,SentinelOne Inc,32396,6,7.47803,0,0,0,Neutral,2026-11-30T19:06:37Z
-RBRK,Rubrik Inc. - Class A,6537,7,7.25919,0,0,0,Neutral,2026-11-30T19:06:37Z
-BTC.X,Bitcoin,690734,8,7.24381,8,3,1,Very Bullish,2026-11-30T19:06:37Z
-LULU,Lululemon Athletica Inc,50492,9,7.08459,3,1,1,Neutral,2026-11-30T19:06:37Z
-DOGE.X,Dogecoin,355289,10,6.52259,0,0,0,Neutral,2026-11-30T19:06:37Z
-MSTR,Strategy,84167,11,5.93624,0,0,0,Neutral,2026-11-30T19:06:37Z
-SOL.X,Solana,88438,12,5.8323,0,0,0,Neutral,2026-11-30T19:06:37Z
-PHAT,Phathom Pharmaceuticals Inc,2460,13,5.63911,0,0,0,Neutral,2026-11-30T19:06:37Z
-GOOG,Alphabet Inc - Ordinary Shares - Class C,315545,14,5.37905,0,0,0,Neutral,2026-11-30T19:06:37Z
-ZS,Zscaler Inc,24068,15,4.66117,0,0,0,Neutral,2026-11-30T19:06:37Z
-LINK.X,ChainLink,38745,16,4.19035,0,0,0,Neutral,2026-11-30T19:06:37Z
-ETH.X,Ethereum,343910,17,4.11504,1,0,0,Neutral,2026-11-30T19:06:37Z
-QBTS,D-Wave Quantum Inc,55902,18,3.9044,0,0,0,Neutral,2026-11-30T19:06:37Z
-BTC,Grayscale Bitcoin Mini Trust ETF,4858,19,3.81369,0,0,0,Neutral,2026-11-30T19:06:37Z
-LOW,"Lowe's Companies, Inc.",19307,20,3.626,0,0,0,Neutral,2026-11-30T19:06:37Z
-COST,Costco Wholesale Corp,65828,21,3.42679,0,0,0,Neutral,2026-11-30T19:06:37Z
-NET,Cloudflare Inc,35758,22,3.29961,0,0,0,Neutral,2026-11-30T19:06:37Z
-SQQQ,ProShares UltraPro Short QQQ,43395,23,3.28375,0,0,0,Neutral,2026-11-30T19:06:37Z
-XLF,Financial Select Sector SPDR Fund,18593,24,3.23634,0,0,0,Neutral,2026-11-30T19:06:37Z
-RGTI,Rigetti Computing Inc,52442,25,3.16773,0,0,0,Neutral,2026-11-30T19:06:37Z
-CRMD,CorMedix Inc,23780,26,2.93947,2,1,0,Very Bullish,2026-11-30T19:06:37Z
-GLSI,Greenwich LifeSciences Inc,12743,27,2.85894,0,0,0,Neutral,2026-11-30T19:06:37Z
-EURUSD,Euro / US Dollar,29878,28,2.8204,0,0,0,Neutral,2026-11-30T19:06:37Z
-CRWD,Crowdstrike Holdings Inc,65304,29,2.80735,0,0,0,Neutral,2026-11-30T19:06:37Z
-JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,9707,30,2.76889,0,0,0,Neutral,2026-11-30T19:06:37Z
+RBRK,Rubrik Inc. - Class A,6796,1,8.03983,4,0,1,Very Bearish,2026-12-01T10:13:48Z
+NLST,Netlist Inc,28561,2,7.47916,0,0,0,Neutral,2026-12-01T10:13:48Z
+VKTX,Viking Therapeutics Inc,40271,3,5.79218,2,1,0,Very Bullish,2026-12-01T10:13:48Z
+WEN,Wendy's Co,15957,4,5.13727,0,0,0,Neutral,2026-12-01T10:13:48Z
+BB,BlackBerry Ltd,151571,5,4.84258,1,0,0,Neutral,2026-12-01T10:13:48Z
+XERS,Xeris Biopharma Holdings Inc,10963,6,4.24036,0,0,0,Neutral,2026-12-01T10:13:48Z
+LTC.X,Litecoin,114298,7,4.15283,0,0,0,Neutral,2026-12-01T10:13:48Z
+VRT,Vertiv Holdings Co,21599,8,3.9076,1,0,0,Neutral,2026-12-01T10:13:48Z
+MLTX,MoonLake Immunotherapeutics,6795,9,3.73604,0,0,0,Neutral,2026-12-01T10:13:48Z
+AMZN,Amazon.com Inc,714880,10,3.65413,1,0,0,Neutral,2026-12-01T10:13:48Z
+CBRS,Cerebras Systems Inc,16502,11,3.4878,4,4,0,Very Bullish,2026-12-01T10:13:48Z
+ANET,Arista Networks Inc,21594,12,3.48573,0,0,0,Neutral,2026-12-01T10:13:48Z
+NTSK,Netskope Inc. - Ordinary Shares - Class A,2008,13,3.28676,0,0,0,Neutral,2026-12-01T10:13:48Z
+PG,Procter & Gamble Co.,23769,14,3.2307,0,0,0,Neutral,2026-12-01T10:13:48Z
+SRPT,Sarepta Therapeutics Inc,26677,15,3.19609,1,1,0,Very Bullish,2026-12-01T10:13:48Z
+NFLX,Netflix Inc,523718,16,3.13512,1,1,0,Very Bullish,2026-12-01T10:13:48Z
+MSTZ,T-Rex 2X Inverse MSTR Daily Target ETF,2066,17,2.85644,0,0,0,Neutral,2026-12-01T10:13:48Z
+INTU,Intuit Inc,12969,18,2.82263,0,0,0,Neutral,2026-12-01T10:13:48Z
+BE,Bloom Energy Corp - Ordinary Shares - Class A,39950,19,2.59145,1,0,0,Neutral,2026-12-01T10:13:48Z
+SLS,SELLAS Life Sciences Group Inc,65359,20,2.53031,10,9,0,Very Bullish,2026-12-01T10:13:48Z
+SDGR,Schrodinger Inc,6506,21,2.35987,0,0,0,Neutral,2026-12-01T10:13:48Z
+TRUMP.X,Trump For President,12872,22,2.3249,0,0,0,Neutral,2026-12-01T10:13:48Z
+ABCL,AbCellera Biologics Inc,9880,23,2.20798,0,0,0,Neutral,2026-12-01T10:13:48Z
+KOD,Kodiak Sciences Inc,4914,24,2.15162,0,0,0,Neutral,2026-12-01T10:13:48Z
+UBER,Uber Technologies Inc,132290,25,2.07891,0,0,0,Neutral,2026-12-01T10:13:48Z
+MELANIA.X,Melania Trump,3729,26,1.95331,0,0,0,Neutral,2026-12-01T10:13:48Z
+CLSK,Cleanspark Inc,56580,27,1.74084,1,0,0,Neutral,2026-12-01T10:13:48Z
+CMPS,COMPASS Pathways,10186,28,1.64756,0,0,0,Neutral,2026-12-01T10:13:48Z
+IBIT,iShares Bitcoin Trust ETF,20625,29,1.59495,0,0,0,Neutral,2026-12-01T10:13:48Z
+WLFI.X,WorldFinancial,5279,30,1.5921400000000001,0,0,0,Neutral,2026-12-01T10:13:48Z
