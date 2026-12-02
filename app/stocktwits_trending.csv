@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-RBRK,Rubrik Inc. - Class A,6796,1,8.03983,4,0,1,Very Bearish,2026-12-01T10:13:48Z
-NLST,Netlist Inc,28561,2,7.47916,0,0,0,Neutral,2026-12-01T10:13:48Z
-VKTX,Viking Therapeutics Inc,40271,3,5.79218,2,1,0,Very Bullish,2026-12-01T10:13:48Z
-WEN,Wendy's Co,15957,4,5.13727,0,0,0,Neutral,2026-12-01T10:13:48Z
-BB,BlackBerry Ltd,151571,5,4.84258,1,0,0,Neutral,2026-12-01T10:13:48Z
-XERS,Xeris Biopharma Holdings Inc,10963,6,4.24036,0,0,0,Neutral,2026-12-01T10:13:48Z
-LTC.X,Litecoin,114298,7,4.15283,0,0,0,Neutral,2026-12-01T10:13:48Z
-VRT,Vertiv Holdings Co,21599,8,3.9076,1,0,0,Neutral,2026-12-01T10:13:48Z
-MLTX,MoonLake Immunotherapeutics,6795,9,3.73604,0,0,0,Neutral,2026-12-01T10:13:48Z
-AMZN,Amazon.com Inc,714880,10,3.65413,1,0,0,Neutral,2026-12-01T10:13:48Z
-CBRS,Cerebras Systems Inc,16502,11,3.4878,4,4,0,Very Bullish,2026-12-01T10:13:48Z
-ANET,Arista Networks Inc,21594,12,3.48573,0,0,0,Neutral,2026-12-01T10:13:48Z
-NTSK,Netskope Inc. - Ordinary Shares - Class A,2008,13,3.28676,0,0,0,Neutral,2026-12-01T10:13:48Z
-PG,Procter & Gamble Co.,23769,14,3.2307,0,0,0,Neutral,2026-12-01T10:13:48Z
-SRPT,Sarepta Therapeutics Inc,26677,15,3.19609,1,1,0,Very Bullish,2026-12-01T10:13:48Z
-NFLX,Netflix Inc,523718,16,3.13512,1,1,0,Very Bullish,2026-12-01T10:13:48Z
-MSTZ,T-Rex 2X Inverse MSTR Daily Target ETF,2066,17,2.85644,0,0,0,Neutral,2026-12-01T10:13:48Z
-INTU,Intuit Inc,12969,18,2.82263,0,0,0,Neutral,2026-12-01T10:13:48Z
-BE,Bloom Energy Corp - Ordinary Shares - Class A,39950,19,2.59145,1,0,0,Neutral,2026-12-01T10:13:48Z
-SLS,SELLAS Life Sciences Group Inc,65359,20,2.53031,10,9,0,Very Bullish,2026-12-01T10:13:48Z
-SDGR,Schrodinger Inc,6506,21,2.35987,0,0,0,Neutral,2026-12-01T10:13:48Z
-TRUMP.X,Trump For President,12872,22,2.3249,0,0,0,Neutral,2026-12-01T10:13:48Z
-ABCL,AbCellera Biologics Inc,9880,23,2.20798,0,0,0,Neutral,2026-12-01T10:13:48Z
-KOD,Kodiak Sciences Inc,4914,24,2.15162,0,0,0,Neutral,2026-12-01T10:13:48Z
-UBER,Uber Technologies Inc,132290,25,2.07891,0,0,0,Neutral,2026-12-01T10:13:48Z
-MELANIA.X,Melania Trump,3729,26,1.95331,0,0,0,Neutral,2026-12-01T10:13:48Z
-CLSK,Cleanspark Inc,56580,27,1.74084,1,0,0,Neutral,2026-12-01T10:13:48Z
-CMPS,COMPASS Pathways,10186,28,1.64756,0,0,0,Neutral,2026-12-01T10:13:48Z
-IBIT,iShares Bitcoin Trust ETF,20625,29,1.59495,0,0,0,Neutral,2026-12-01T10:13:48Z
-WLFI.X,WorldFinancial,5279,30,1.5921400000000001,0,0,0,Neutral,2026-12-01T10:13:48Z
+BB,BlackBerry Ltd,151667,1,10.869,8,6,0,Very Bullish,2026-12-02T17:06:08Z
+WEN,Wendy's Co,15954,2,10.204,2,1,0,Very Bullish,2026-12-02T17:06:08Z
+TGTX,TG Therapeutics Inc,22034,3,10.1418,0,0,0,Neutral,2026-12-02T17:06:08Z
+MDB,MongoDB Inc,22324,4,9.66214,3,1,0,Very Bullish,2026-12-02T17:06:08Z
+GTLB,Gitlab Inc,8864,5,8.876,1,0,0,Neutral,2026-12-02T17:06:08Z
+CRDO,Credo Technology Group Holding Ltd,14877,6,8.7469,0,0,0,Neutral,2026-12-02T17:06:08Z
+M,Macy's Inc,28831,7,8.45203,2,1,0,Very Bullish,2026-12-02T17:06:08Z
+BRK.B,Berkshire Hathaway Inc. - Ordinary Shares - Class B,48436,8,8.0209,0,0,0,Neutral,2026-12-02T17:06:08Z
+AMP.X,AMP Token,22152,9,8.01741,0,0,0,Neutral,2026-12-02T17:06:08Z
+SNOW,Snowflake Inc,59343,10,7.69588,1,1,0,Very Bullish,2026-12-02T17:06:08Z
+OKTA,Okta Inc,25867,11,7.56572,0,0,0,Neutral,2026-12-02T17:06:08Z
+IBB,iShares Biotechnology ETF,23806,12,6.83493,0,0,0,Neutral,2026-12-02T17:06:08Z
+LKNCY,Luckin Coffee Inc - ADR,40110,13,6.35706,0,0,0,Neutral,2026-12-02T17:06:08Z
+AMZN,Amazon.com Inc,715234,14,6.28293,0,0,0,Neutral,2026-12-02T17:06:08Z
+CRCL,Circle,23224,15,6.18989,0,0,0,Neutral,2026-12-02T17:06:08Z
+RKT,Rocket Companies Inc,58252,16,5.78444,0,0,0,Neutral,2026-12-02T17:06:08Z
+CLF,Cleveland-Cliffs Inc,32888,17,5.59333,0,0,0,Neutral,2026-12-02T17:06:08Z
+QNT.X,Quant,12310,18,5.59184,0,0,0,Neutral,2026-12-02T17:06:08Z
+MLYS,Mineralys Therapeutics Inc,907,19,5.1252,1,1,0,Very Bullish,2026-12-02T17:06:08Z
+ASAN,Asana Inc,10128,20,5.02503,0,0,0,Neutral,2026-12-02T17:06:08Z
+VICR,Vicor Corp.,2386,21,4.61716,0,0,0,Neutral,2026-12-02T17:06:08Z
+IBRX,ImmunityBio Inc,31605,22,4.5974,2,0,0,Neutral,2026-12-02T17:06:08Z
+BRK.A,Berkshire Hathaway Inc. - Ordinary Shares - Class A,12946,23,4.58823,2,1,0,Very Bullish,2026-12-02T17:06:08Z
+ABBV,Abbvie Inc,33183,24,4.35303,0,0,0,Neutral,2026-12-02T17:06:08Z
+XPEV,XPeng Inc - ADR,57115,25,4.31503,0,0,0,Neutral,2026-12-02T17:06:08Z
+ALAB,Astera Labs Inc,13821,26,4.26625,3,2,1,Bullish,2026-12-02T17:06:08Z
+TSLA,Tesla Inc,1077309,27,4.09396,1,0,0,Neutral,2026-12-02T17:06:08Z
+INFQ,Infleqtion Inc.,17276,28,4.07357,2,1,0,Very Bullish,2026-12-02T17:06:08Z
+F,Ford Motor Co,186167,29,4.02608,1,0,1,Very Bearish,2026-12-02T17:06:08Z
+RBRK,Rubrik Inc. - Class A,7013,30,3.94196,0,0,0,Neutral,2026-12-02T17:06:08Z
