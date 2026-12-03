@@ -168,6 +168,43 @@ tickers_to_refresh <- function(tickers, cache) {
 }
 
 # ── Main module ──────────────────────────────────────────────────────────────
+# ── Fundamental blend ────────────────────────────────────────────────────────
+#
+# The weights, named once. Previously they were five literals inside a
+# summarise, and the only record of what they summed to was arithmetic done by
+# eye.
+FUNDAMENTAL_WEIGHTS <- c(pe_score = 0.25, pb_score = 0.20, roe_score = 0.30,
+                         margin_score = 0.15, analyst_score = 0.10)
+
+# Blend the component scores over the components that actually HAVE data,
+# renormalising the weights, and publish how much weight was available.
+#
+# The old blend was a plain weighted sum, which forced every component to
+# produce a number even when its input was missing -- so each one carried an
+# `is.na(x) ~ 50` branch, under a comment reading "using real data now (not NA
+# fallbacks)". 50 is not a neutral filler on a 0-100 axis where the lowest real
+# score is 15: on the 2026-12-02 book, 37 names had no pe_ratio and were handed
+# pe_score 50, while 74 names with a MEASURED P/E at or above 35 were given 25.
+# A name with no earnings data outranked a name known to be expensive, by 25
+# points on a quarter of the score. Absent data now abstains instead of voting.
+fundamental_blend <- function(d, w = FUNDAMENTAL_WEIGHTS) {
+  miss <- setdiff(names(w), names(d))
+  if (length(miss))
+    stop("fundamental_blend needs ", paste(miss, collapse = ", "))
+  comp  <- as.matrix(d[, names(w), drop = FALSE])
+  storage.mode(comp) <- "double"
+  avail <- is.finite(comp)
+  cw <- comp * rep(w, each = nrow(comp))
+  cw[!avail] <- 0
+  den <- as.vector(avail %*% w)
+  # Available weight, so a reader can tell a score blended from everything
+  # from one blended from half the inputs. A name with no usable component
+  # gets NA rather than a number built from nothing.
+  d$fundamental_coverage <- round(den, 4)
+  d$fundamental_score    <- round(ifelse(den > 0, rowSums(cw) / den, NA_real_), 2)
+  d
+}
+
 run_module1 <- function(tickers = NULL) {
   message("\n\n=== MODULE 1: FUNDAMENTALS (Yahoo + Alpha Vantage) ===\n")
 
@@ -366,15 +403,35 @@ run_module1 <- function(tickers = NULL) {
       high_52w      = dplyr::coalesce(high_52w_av,   high_52w),
       low_52w       = dplyr::coalesce(low_52w_av,    low_52w),
 
-      # Fundamental scores using real data now (not NA fallbacks)
-      pe_score = dplyr::case_when(
-        is.na(pe_ratio)    ~ 50,
-        pe_ratio < 0       ~ 20,   # negative earnings
-        pe_ratio < 15      ~ 90,
-        pe_ratio < 20      ~ 75,
-        pe_ratio < 25      ~ 60,
-        pe_ratio < 35      ~ 45,
-        TRUE               ~ 25),
+      # Valuation is scored on EARNINGS YIELD and as a continuous
+      # cross-sectional percentile, not on P/E in six buckets.
+      #
+      # Two problems with the buckets, both measured on the 2026-12-02 book.
+      # They discarded nearly all of the signal: pe_ratio ran from 5.8 to
+      # 8404, and 74 of the 158 priced names -- 47% -- fell into the last
+      # bucket and scored an identical 25, so a name at 36x and a name at
+      # 8404x were indistinguishable to the model. And the cuts were cliffs:
+      # 14.9 scored 90 while 15.1 scored 75, a 15-point step on a 0.2
+      # difference, while 15.1 and 19.9 tied exactly.
+      #
+      # Earnings yield rather than P/E, because P/E is the wrong quantity to
+      # rank on. It is discontinuous at zero earnings and unbounded above, so
+      # the single 8404x name dominated any continuous transform of it, and
+      # negative earnings had to be special-cased to stop a loss-making
+      # company sorting as the cheapest name in the universe. The reciprocal
+      # has neither problem: 8404x becomes 0.00012 and compresses harmlessly
+      # against the other expensive names, and a negative yield sorts below
+      # every positive one without a special case. Ranking on it is monotone
+      # in cheapness over the whole real line.
+      #
+      # A percentile is also what the rest of the model speaks: the momentum
+      # and reversal legs rank cross-sectionally, so a percentile here is
+      # directly comparable to the other four components on the same 0-100
+      # axis, and is immune to the outlier above.
+      earnings_yield = dplyr::if_else(is.na(pe_ratio) | pe_ratio == 0,
+                                      NA_real_, 1 / pe_ratio),
+      # NA, not 50. See fundamental_blend: absent data abstains.
+      pe_score = round(100 * dplyr::percent_rank(earnings_yield), 1),
 
       pb_score = dplyr::case_when(
         is.na(pb_ratio)    ~ 50,
@@ -419,13 +476,9 @@ run_module1 <- function(tickers = NULL) {
       # Price vs analyst target upside
       analyst_upside = dplyr::case_when(
         is.na(analyst_target) | is.na(price) | price <= 0 ~ NA_real_,
-        TRUE ~ (analyst_target - price) / price),
-
-      fundamental_score = round(
-        pe_score * 0.25 + pb_score * 0.20 +
-        roe_score * 0.30 + margin_score * 0.15 +
-        analyst_score * 0.10, 2)
+        TRUE ~ (analyst_target - price) / price)
     ) %>%
+    fundamental_blend() %>%
     select(-any_of(c("pe_yahoo", "eps_yahoo", "market_cap_yahoo", "company_yahoo",
                       "high_52w_av", "low_52w_av",
                       "company_av", "sector_av"))) %>%

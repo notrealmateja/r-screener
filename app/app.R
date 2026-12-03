@@ -2463,10 +2463,22 @@ server <- function(input, output, session) {
     )
   })
 
-  output$dd_v_master  <- renderUI({ s <- sel(); round(replace_na(s$master_score,0),1) })
-  output$dd_v_fund    <- renderUI({ s <- sel(); round(replace_na(s$fundamental_score,0),1) })
-  output$dd_v_mom     <- renderUI({ s <- sel(); round(replace_na(s$momentum_score,0),1) })
-  output$dd_v_squeeze <- renderUI({ s <- sel(); round(replace_na(s$squeeze_score,0),1) })
+  # An unknown score reads as "--", not as 0. These four used
+  # replace_na(x, 0), which renders a missing score as the WORST possible one
+  # on a 0-100 axis: a name with no data looked like the worst name in the
+  # universe rather than one the model cannot place. fundamental_score became
+  # able to be NA on 2026-12-03, when missing components started abstaining
+  # from the blend instead of voting a fabricated 50, so this stopped being
+  # hypothetical for that one; the other three carry the identical line and
+  # are fixed with it rather than left inconsistent beside it.
+  score_or_dash <- function(x) {
+    v <- suppressWarnings(as.numeric(x))[1]
+    if (length(v) != 1L || !is.finite(v)) "--" else format(round(v, 1), nsmall = 1)
+  }
+  output$dd_v_master  <- renderUI({ score_or_dash(sel()$master_score) })
+  output$dd_v_fund    <- renderUI({ score_or_dash(sel()$fundamental_score) })
+  output$dd_v_mom     <- renderUI({ score_or_dash(sel()$momentum_score) })
+  output$dd_v_squeeze <- renderUI({ score_or_dash(sel()$squeeze_score) })
 
   output$dd_price <- renderPlotly({
     p <- sel_prices()

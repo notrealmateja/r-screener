@@ -579,6 +579,54 @@ if (shrink$checked < length(shrink_pairs)) {
            sprintf("**Corrections:** %d corrected/raw pair(s) checked, none enlarges its input.",
                    shrink$checked))
 }
+
+# ── Fundamental blend ────────────────────────────────────────────────────────
+#
+# Below the END PROVENANCE sentinel, where output checks belong.
+#
+# fundamental_score is a weighted mean over the components that have data, with
+# the weights renormalised, so two states are structurally impossible and both
+# mean the blend is broken rather than the data being thin: coverage outside
+# [0, 1], and a score published for a name with no usable component at all.
+# The second is worth naming -- rowSums of nothing is 0, so a broken blend
+# publishes a confident 0.00, which on this axis reads as the worst name in the
+# universe rather than an absent measurement.
+fb_path <- "data/master_scored.csv"
+if (file.exists(fb_path)) {
+  fb <- try(utils::read.csv(fb_path, stringsAsFactors = FALSE), silent = TRUE)
+  if (!inherits(fb, "try-error") &&
+      all(c("fundamental_score", "fundamental_coverage") %in% names(fb))) {
+    fcov <- suppressWarnings(as.numeric(fb$fundamental_coverage))
+    fsc  <- suppressWarnings(as.numeric(fb$fundamental_score))
+    off <- which(is.finite(fcov) & (fcov < -1e-9 | fcov > 1 + 1e-9))
+    if (length(off))
+      hard <- c(hard, sprintf(
+        "fundamental_coverage outside [0,1] on %d row(s), worst %.4f",
+        length(off), fcov[off][which.max(abs(fcov[off] - 0.5))]))
+    ghost <- which(is.finite(fcov) & fcov <= 1e-9 & is.finite(fsc))
+    if (length(ghost))
+      hard <- c(hard, sprintf(
+        "%d name(s) carry a fundamental_score with zero component coverage (e.g. %s = %.2f) -- a score blended from nothing",
+        length(ghost), fb$symbol[ghost[1]], fsc[ghost[1]]))
+    # The valuation component is a cross-sectional percentile. A handful of
+    # distinct values means it has been reverted to buckets, which put 47% of
+    # priced names on one score. Not fatal: a genuinely tiny universe would
+    # look the same, and the executing guard is test-fundamental-blend.R.
+    if ("pe_score" %in% names(fb)) {
+      ps <- suppressWarnings(as.numeric(fb$pe_score))
+      npr <- sum(is.finite(ps)); nd <- length(unique(ps[is.finite(ps)]))
+      if (npr >= 50 && nd <= 10)
+        problems <- c(problems, sprintf(
+          "pe_score has only %d distinct values across %d priced names, which is bucketing, not a percentile",
+          nd, npr))
+      else if (npr >= 50)
+        out <- c(out, "", sprintf(
+          "**Valuation:** pe_score spans %d distinct values across %d priced names; %d abstain.",
+          nd, npr, sum(!is.finite(ps))))
+    }
+  }
+}
+
 if (length(problems) > 0) {
   out <- c(out, sprintf("**%d issue(s):** %s", length(problems),
                         paste(problems, collapse = "; ")))
