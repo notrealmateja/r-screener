@@ -138,7 +138,7 @@ test_that("the component flag is set from the corrected statistic", {
 app_ic_block <- function() {
   txt <- readLines(repo_path("app", "app.R"), warn = FALSE)
   a <- grep("^      num_or_na <- function\\(x\\) \\{", txt)
-  b <- grep("^      ic_t_used <- if \\(ic_corr\\)", txt)
+  b <- grep("^      mom_ic_sig <- ", txt)
   if (length(a) != 1 || length(b) != 1 || b <= a) return(NULL)
   paste(txt[a:b], collapse = "\n")
 }
@@ -155,7 +155,7 @@ test_that("the app's verdict statistic is derived from app.R's own code, both ar
     e <- new.env(parent = globalenv()); assign("h", h, envir = e)
     eval(parse(text = blk), envir = e)
     list(corr = get("ic_corr", envir = e), used = get("ic_t_used", envir = e),
-         vif = get("ic_vif", envir = e))
+         vif = get("ic_vif", envir = e), sig = get("mom_ic_sig", envir = e))
   }
 
   # Arm 1: a current book. The verdict takes the corrected figure, and that
@@ -165,8 +165,17 @@ test_that("the app's verdict statistic is derived from app.R's own code, both ar
   expect_true(now$corr)
   expect_equal(now$used, 1.78)
   expect_equal(now$vif, 2.103)
-  expect_lt(abs(now$used), 2)      # the verdict goes the honest way
-  expect_gt(abs(2.5876), 2)        # where the uncorrected one would not have
+  # The point of this arm is that the two statistics fall on OPPOSITE sides of
+  # the bar, so the correction changes the verdict. Asserted through the block's
+  # own output: `sig` is the bar app.R applies, and re-running the same block
+  # with the corrected column absent shows what it would have decided without
+  # it. This was `expect_gt(abs(2.5876), 2)` -- two literals, which no change to
+  # app.R or the pipeline could ever fail.
+  expect_lt(abs(now$used), 2)
+  expect_false(now$sig)                       # the verdict goes the honest way
+  raw_only <- run(data.frame(ic_t_stat = 2.5876))
+  expect_equal(raw_only$used, 2.5876)
+  expect_true(raw_only$sig)                   # where the uncorrected one would not have
 
   # Arm 2: a book from before the columns existed. Falls back, and says so by
   # leaving ic_corr FALSE rather than presenting the raw figure as corrected.
@@ -186,7 +195,7 @@ test_that("both sides of the IC verdict carry the overlap caveat", {
   skip_if_not(pkgs_ok, pkgs_why)
   skip_if_not(file.exists(repo_path("app", "app.R")), "app.R absent")
   txt <- readLines(repo_path("app", "app.R"), warn = FALSE)
-  a <- grep("^      honest <- if \\(is.na\\(ic_t_used\\)", txt)
+  a <- grep("^      honest <- if \\(!mom_ic_sig\\)", txt)
   b <- grep("^      tagList\\(stats, tbl, honest\\)", txt)
   # Same reasoning as above: not finding the verdict means it no longer branches
   # on ic_t_used, which is the thing under test, so this fails rather than skips.

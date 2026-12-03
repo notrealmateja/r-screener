@@ -3528,6 +3528,22 @@ server <- function(input, output, session) {
   output$about_body <- renderUI({
     pct <- function(x, d = 1) if (is.na(x)) "n/a" else sprintf("%+.*f%%", d, x * 100)
 
+    # The two momentum verdicts, carried in names nothing else writes.
+    #
+    # The reversal section 400 lines below closes with a sentence about BOTH
+    # legs and was gated only on the reversal table, so it asserted momentum
+    # was rejected a few hundred pixels under the callout saying it cleared the
+    # bar. That was not hypothetical: over the last 40 shipped headline books
+    # the momentum channel was affirmative on 16 of them while the reversal
+    # column was all-FALSE, so the contradiction rendered on 40% of them.
+    #
+    # Declared here, before the branch, because the validation-pending arm
+    # never reaches the assignments below and FALSE is the arm that claims
+    # less. `any_sig` could not carry this: the reversal section reassigns that
+    # name for its own table.
+    mom_ic_sig   <- FALSE
+    mom_comp_sig <- FALSE
+
     # ── Validation block, driven by the live backtest output ────────────────
     validation <- if (is.null(bt_headline) || nrow(bt_headline) == 0) {
       div(class="callout",
@@ -3566,21 +3582,54 @@ server <- function(input, output, session) {
       ic_vif    <- if ("ic_nw_vif"    %in% names(h)) num_or_na(h$ic_nw_vif)    else NA_real_
       ic_corr   <- !is.na(ic_t_nw)
       ic_t_used <- if (ic_corr) ic_t_nw else num_or_na(h$ic_t_stat)
+      # The bar, written ONCE and read everywhere. Two copies of `> 2` in this
+      # file is how the closing paragraph came to assert a rejection that the
+      # callout above it contradicted.
+      mom_ic_sig <- !is.na(ic_t_used) && abs(ic_t_used) >= 2
       # One sentence, rendered on BOTH sides of the verdict. A caveat that
       # appears only when the answer is unflattering is not a caveat.
       # Overlap depth, as published by the backtest: a forward window overlaps
-      # this many of the windows that follow it, so a run of lag + 1 rebalances
-      # spans the days one window covers and the effective sample size is about
-      # rebalances / (lag + 1).
+      # this many of the windows that follow it.
       ic_lag <- if ("ic_overlap_lag" %in% names(h)) num_or_na(h$ic_overlap_lag) else NA_real_
+      # The effective sample size comes from the VARIANCE INFLATION, not from
+      # the lag. n / VIF is an identity, not an analogy: Newey-West gives
+      # var(mean) = (sd^2 / n) * VIF, so an iid sample of n / VIF carries the
+      # same variance and the corrected t IS the iid t at that size. Measured
+      # on the shipped IC series -- n = 28, VIF = 1.6997, t_iid = 0.9432 -- the
+      # iid t at n / VIF = 16.47 is 0.7235, equal to the published t_nw.
+      #
+      # This sentence used round(rebalances / (ic_lag + 1)) = 9. That is a
+      # different and cruder quantity: it assumes every overlapping window is
+      # perfectly correlated, which makes it a floor on the effective size
+      # rather than an estimate of it. Printed in the same breath as the
+      # measured 1.70x inflation it contradicted that figure by 1.77x -- one
+      # sentence asserting 9 independent observations and a correction that
+      # implies 16.
+      # One line, and the condition the positive way round: a leading `else` on
+      # its own line is a parse error wherever this block is lifted out and
+      # evaluated, which the suite does in three places.
+      ic_neff <- if (!is.na(ic_vif) && ic_vif > 0) h$rebalances / ic_vif else NA_real_
       overlap_note <- if (ic_corr)
         tags$p(tags$strong("Overlapping windows. "),
-               sprintf("Each %d-day forward window overlaps the next%s, so the %d rebalances are worth roughly %s independent observations, not %d. The uncorrected t-statistic is %.2f; the Newey-West figure divides it by the square root of a %.2fx variance inflation, and that corrected figure is the one this verdict uses.",
+               sprintf("Each %d-day forward window overlaps the next%s, so the %d rebalances are worth roughly %s independent observations, not %d. The uncorrected t-statistic is %.2f; %s, and that corrected figure is the one this verdict uses.",
                        h$hold_days,
                        if (is.na(ic_lag)) "" else sprintf(" %d of them", as.integer(ic_lag)),
                        h$rebalances,
-                       if (is.na(ic_lag)) "fewer" else format(round(h$rebalances / (ic_lag + 1))),
-                       h$rebalances, num_or_na(h$ic_t_stat), ic_vif))
+                       if (is.na(ic_neff)) "fewer" else format(round(ic_neff)),
+                       h$rebalances, num_or_na(h$ic_t_stat),
+                       # The multiplier only appears when there IS one. Written
+                       # as a bare %.2fx it printed "a NAx variance inflation"
+                       # the moment the VIF was missing while the corrected
+                       # t-statistic was present -- a shape the pipeline does
+                       # not currently produce, since overlap_t returns NA for
+                       # both together, but one a partial or hand-edited book
+                       # can, and a sentence that can print NA to the page is
+                       # the defect this whole block exists to remove.
+                       if (is.na(ic_vif))
+                         "the Newey-West figure corrects for that overlap"
+                       else
+                         sprintf(paste0("the Newey-West figure divides it by the square ",
+                                        "root of a %.2fx variance inflation"), ic_vif)))
       else
         tags$p(tags$strong("Overlapping windows, not corrected here. "),
                sprintf("The %.2f figure divides by the square root of %d rebalances as though each were independent, but the forward windows overlap, so it is an upper bound on the true significance. This book predates the published correction.",
@@ -3623,7 +3672,7 @@ server <- function(input, output, session) {
           tags$tbody(do.call(tagList, rows)))
       } else NULL
 
-      honest <- if (is.na(ic_t_used) || abs(ic_t_used) < 2) {
+      honest <- if (!mom_ic_sig) {
         div(class="callout",
           div(class="ct","How to read this"),
           tags$p(tags$strong("The spread is encouraging; the significance is not. "),
@@ -3776,6 +3825,10 @@ server <- function(input, output, session) {
           )
         })
         any_sig <- any(bt_components$significant, na.rm = TRUE)
+        # Read again by the reversal section's closing paragraph, which claims
+        # both legs were rejected. The bar inside `significant` is
+        # R/05_backtest.R's, so nothing is thresholded a second time here.
+        mom_comp_sig <- any_sig
         tagList(
           tags$p(tags$strong("Is the blend hiding a good signal? "),
                  "The composite could look flat because one informative component is ",
@@ -3829,13 +3882,39 @@ server <- function(input, output, session) {
 
       # ── Reversal hypothesis ─────────────────────────────────────────────
       if (!is.null(bt_reversal) && nrow(bt_reversal) > 0) {
+        n_win  <- nrow(bt_reversal)
+        hold_d <- if (!is.null(bt_headline) && nrow(bt_headline) > 0)
+                    bt_headline$hold_days[1] else 63L
+        # The statistic `significant` and `effect` were actually taken on.
+        # R/05_backtest.R sets both from coalesce(ic_t_nw, ic_t), but every
+        # consumer here still read the raw ic_t -- the table column, the pick of
+        # the extreme window, and the sentence quoting it -- so the page stated
+        # the bar with one statistic and tested it with another. A book written
+        # before the correction carries no ic_t_nw at all and a partial run can
+        # carry it as NA; both fall back to the raw figure and the prose says
+        # which of the two it is describing.
+        rev_tnw <- if ("ic_t_nw" %in% names(bt_reversal))
+                     suppressWarnings(as.numeric(bt_reversal$ic_t_nw))
+                   else rep(NA_real_, n_win)
+        rev_tnw[!is.finite(rev_tnw)] <- NA_real_
+        rev_traw <- suppressWarnings(as.numeric(bt_reversal$ic_t))
+        rev_traw[!is.finite(rev_traw)] <- NA_real_
+        # Per row, matching run_reversal_test's own ic_t_cmp.
+        rev_tuse <- ifelse(is.na(rev_tnw), rev_traw, rev_tnw)
+        rev_corr <- any(!is.na(rev_tnw))
+        # One copy of the bar, read by the prose and by the comparison, so the
+        # sentence cannot name a bar it does not test against. Mirrors
+        # REVERSAL_T_BAR in R/05_backtest.R, which the CSV does not publish.
+        REV_BAR <- 2.5
         rows <- lapply(seq_len(nrow(bt_reversal)), function(i) {
           r <- bt_reversal[i, ]
           sig <- isTRUE(r$significant)
           tags$tr(
             tags$td(paste0(r$formation_days, " days")),
             tags$td(class="num", sprintf("%+.4f", r$mean_ic)),
-            tags$td(class="num", sprintf("%.2f", r$ic_t)),
+            tags$td(class="num", if (is.finite(rev_tnw[i]))
+                      sprintf("%.2f (%.2f)", rev_tnw[i], rev_traw[i])
+                    else sprintf("%.2f", r$ic_t)),
             tags$td(class="num", sprintf("%+.2f%%", r$ls_spread_ann * 100)),
             tags$td(style = if (sig) "color:#00C853;font-weight:600;" else "color:#666;",
                     r$effect)
@@ -3843,6 +3922,32 @@ server <- function(input, output, session) {
         })
         all_neg <- all(bt_reversal$mean_ic < 0, na.rm = TRUE)
         any_sig <- any(bt_reversal$significant, na.rm = TRUE)
+        # Both notes render on BOTH sides of the verdict. A caveat that appears
+        # only when the answer is unflattering is not a caveat -- the same
+        # asymmetry the IC and component verdicts carried until 81cfeb1. The
+        # affirmative branch here was a single unqualified sentence while the
+        # other side carried the multiple-comparisons bar, the which-statistic
+        # note and the correlated-signs warning.
+        rev_multi_note <- tags$p(
+          sprintf("Testing %d formation windows means %d chances at a false positive, ",
+                  n_win, n_win),
+          sprintf("so the bar here is |t| > %.1f rather than the usual 2.0. ", REV_BAR),
+          if (rev_corr)
+            "The flag is set on the overlap-corrected t-statistic."
+          else
+            paste0("The flag is set on a t-statistic that divides by the square root of ",
+                   "the rebalance count as though each forward window were independent; ",
+                   "they overlap, so it is an upper bound on significance. This book ",
+                   "predates the published correction."))
+        rev_signs_note <- if (all_neg) tags$p(
+          "Every window does carry a negative sign, which is the reversal ",
+          "direction. That is suggestive but it is ", tags$strong("not"),
+          # Was "four independent confirmations" against a table whose row
+          # count is nrow(bt_reversal).
+          sprintf(" %d independent confirmations — the windows overlap heavily and ", n_win),
+          "read the same underlying returns, so their signs are correlated by ",
+          "construction. Treating agreement across them as evidence would be a ",
+          "mistake.") else NULL
         tagList(
           tags$h2("Testing the opposite hypothesis"),
           # Derived from bt_components, not asserted.
@@ -3916,51 +4021,84 @@ server <- function(input, output, session) {
                  "means winners do (momentum). Long the worst trailing quintile, short ",
                  "the best."),
           tags$table(class="dtable",
-            tags$thead(tags$tr(tags$th("Formation"), tags$th("Mean IC"), tags$th("t"),
+            tags$thead(tags$tr(tags$th("Formation"), tags$th("Mean IC"),
+                               tags$th(if (rev_corr) "t (raw)" else "t"),
                                tags$th("Long/short, ann."), tags$th("Verdict"))),
             tags$tbody(do.call(tagList, rows))),
           div(class="callout",
             div(class="ct","Verdict"),
+            # The extreme window is read from the table above, not typed. The
+            # not-significant branch said "the strongest is the 10-day window
+            # at t = -1.53"; every ic_t in the file is positive, the largest
+            # magnitude is the 63-day, and no value anywhere is -1.53. It was a
+            # reading of a different column of an older run, printed under the
+            # table that contradicts it.
+            #
+            # which.max() on an all-NA vector returns integer(0), which indexes
+            # to a zero-row frame and collapses the whole sprintf to
+            # character(0) -- tagList then drops it and the published sentence
+            # truncates mid-phrase with no fallback.
             if (any_sig)
-              tags$p("A window clears the adjusted significance bar — worth pursuing.")
+              tagList(
+                local({
+                  i <- if (all(is.na(rev_tuse))) integer(0) else which.max(abs(rev_tuse))
+                  tags$p(tags$strong("A window clears the adjusted significance bar. "),
+                    if (!length(i))
+                      "The flag is set, but no window reports a usable t-statistic to quote."
+                    else local({
+                      ex <- bt_reversal[i, ]
+                      sprintf(paste0("The %d-day formation window reaches t = %+.2f, past the ",
+                                     "%.1f bar. That is one window of %d, and it is worth ",
+                                     "pursuing rather than acting on."),
+                              ex$formation_days, rev_tuse[i], REV_BAR, n_win)
+                    }))
+                }),
+                rev_multi_note,
+                rev_signs_note)
             else tagList(
-              # The extreme window is read from the table above, not typed.
-              # This said "the strongest is the 10-day window at t = -1.53";
-              # every ic_t in the file is positive, the largest magnitude is
-              # the 63-day, and no value anywhere is -1.53. It was a reading of
-              # a different column of an older run, printed under the table
-              # that contradicts it.
               local({
-                # which.max() on an all-NA vector returns integer(0), which
-                # indexes to a zero-row frame and collapses the whole sprintf
-                # to character(0) -- tagList then drops it and the published
-                # sentence truncates mid-phrase with no fallback.
-                i <- if (all(is.na(bt_reversal$ic_t))) integer(0)
-                     else which.max(abs(bt_reversal$ic_t))
-                n_win <- nrow(bt_reversal)
+                i <- if (all(is.na(rev_tuse))) integer(0) else which.max(abs(rev_tuse))
                 tags$p(tags$strong("No window clears significance either. "),
-                  sprintf("Testing %d formation windows means %d chances at a false positive, ",
-                          n_win, n_win),
-                  "so the bar here is |t| > 2.5 rather than the usual 2.0. ",
                   if (!length(i)) "No window reports a usable t-statistic for this run."
                   else local({
                     ex <- bt_reversal[i, ]
-                    sprintf("Nothing comes close; the strongest is the %d-day window at t = %+.2f.",
-                            ex$formation_days, ex$ic_t)
+                    # The adjective is DERIVED from the measured extreme.
+                    # "Nothing comes close" was hardcoded beside a figure read
+                    # from the file, in a sentence that also names 2.0 as the
+                    # usual bar -- so a window at 2.01 printed "nothing comes
+                    # close" directly above its own 2.01. The 2026-11-18 book
+                    # shipped a headline t of exactly that order.
+                    m <- abs(rev_tuse[i])
+                    sprintf("%s the strongest is the %d-day window at t = %+.2f.",
+                            if (m < 2) "Nothing comes close;"
+                            else if (m < REV_BAR)
+                              paste0("The strongest window clears the conventional 2.0 bar ",
+                                     "but not the adjusted one:")
+                            else "The strongest window sits below the adjusted bar:",
+                            ex$formation_days, rev_tuse[i])
                   }))
               }),
-              if (all_neg) tags$p(
-                "Every window does carry a negative sign, which is the reversal ",
-                "direction. That is suggestive but it is ", tags$strong("not"),
-                " four independent confirmations — the windows overlap heavily and ",
-                "read the same underlying returns, so their signs are correlated by ",
-                "construction. Treating agreement across them as evidence would be a ",
-                "mistake.") else NULL,
-              tags$p("Two hypotheses tested, both rejected on the evidence. Neither ",
-                     "momentum nor reversal in risk-adjusted excess return predicts ",
-                     sprintf("forward performance for this universe at a %d-day horizon.",
-                             if (!is.null(bt_headline) && nrow(bt_headline) > 0)
-                               bt_headline$hold_days[1] else 63L))))
+              rev_multi_note,
+              rev_signs_note,
+              # BOTH legs, read rather than retyped: the headline IC verdict
+              # above and the per-component flag the pipeline writes. Gated only
+              # on the reversal table, this sentence claimed momentum was
+              # rejected on 16 of the last 40 shipped books while the callouts
+              # above it said the opposite. The affirmative wording below
+              # claims only what the reversal table supports and defers upward
+              # rather than restating a significance those callouts qualify.
+              if (!mom_ic_sig && !mom_comp_sig)
+                tags$p("Two hypotheses tested, both rejected on the evidence. Neither ",
+                       "momentum nor reversal in risk-adjusted excess return predicts ",
+                       sprintf("forward performance for this universe at a %d-day horizon.",
+                               hold_d))
+              else
+                tags$p("Reversal is rejected on the evidence: no formation window predicts ",
+                       sprintf("forward performance for this universe at a %d-day horizon. ",
+                               hold_d),
+                       "The momentum leg is not rejected on this book — see the validation ",
+                       "and component callouts above, which set out what that does and ",
+                       "does not establish.")))
         )
       },
 
@@ -4108,9 +4246,29 @@ server <- function(input, output, session) {
              "Score bands — Very Strong, Strong, Neutral, Weak, Very Weak — are produced ",
              "mechanically by ranking a formula's output. They describe position in that ",
              "distribution, involve no human judgment about any company, and are ",
-             "deliberately not phrased as buy or sell recommendations. As documented above, ",
-             "this model shows no statistically significant ability to predict forward ",
-             "returns."),
+             "deliberately not phrased as buy or sell recommendations. ",
+             # Was: "As documented above, this model shows no statistically
+             # significant ability to predict forward returns." That asserted a
+             # statistical RESULT and bound it to the verdict 350 lines above in
+             # this same renderUI, which derives that result from bt_headline
+             # and branches at a hard |t| > 2. On 27 of the 74 shipped headline
+             # books it branched the other way, so the disclosure contradicted
+             # the page it cross-referenced.
+             #
+             # Deriving this sentence would be worse than the bug, not better. A
+             # legal disclosure that talks itself up the first night a
+             # t-statistic over a handful of effective observations wanders past
+             # 2 is a worse failure than one that is occasionally
+             # over-cautious -- and the score gate four screens away carries the
+             # opposite rule explicitly, that the numbers move and the caution
+             # does not, enforced by tests/testthat/test-data-integrity.R.
+             #
+             # So it now claims what its two siblings claim: the absence of a
+             # DEMONSTRATION, which is true on both sides of the bar, rather
+             # than a statistical result that is only true on one.
+             "No predictive skill has been demonstrated for it. The backtest above is a ",
+             "single overlapping-window test on one universe over a few years, which is ",
+             "not enough evidence to establish skill whichever way its t-statistic falls."),
       # Language adapted from the CFTC Rule 4.41 hypothetical-performance
       # statement. That rule governs commodity trading advisors rather than an
       # equity screener, so it is not binding here — it is simply the industry
