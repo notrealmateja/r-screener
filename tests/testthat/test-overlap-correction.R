@@ -451,25 +451,107 @@ test_that("overlap_t can never enlarge the statistic it corrects", {
 })
 
 test_that("the equity path floors its divisor too, at both assignments", {
-  src <- readLines(repo_path("R", "05_backtest.R"), warn = FALSE)
-  # Comments stripped first: this file explains the defect at length, so prose
-  # naming the construct must not satisfy or trip the check.
-  code <- grep("^\\s*#", src, invert = TRUE, value = TRUE)
-  for (nm in c("excess_t_nw", "edge_vs_univ_t_nw")) {
-    at <- grep(paste0("m\\$", nm, "\\s*<-"), code)
-    expect_length(at, 1L)
-    if (length(at) != 1) next
-    # The divisor is within three lines of the assignment in both cases.
-    near <- paste(code[at:min(at + 3L, length(code))], collapse = " ")
-    expect_match(near, "sqrt(max(", fixed = TRUE,
-                 label = paste(nm, "divides by a floored variance ratio"))
+  skip_if_not(pkgs_ok, pkgs_why)
+  skip_if_not(exists("nw_vif"), "05_backtest.R not sourced")
+
+  # This block used to grep the source for the literal `sqrt(max(`. That
+  # pinned the TOKEN and not the floor: rewriting `sqrt(max(v, 1))` as
+  # `sqrt(max(v))` -- a one-argument max(), which is the identity and removes
+  # the floor completely -- satisfied the grep and passed all 94 assertions in
+  # this file while reintroducing the exact magnification the floor exists to
+  # prevent. Mutation-confirmed 2026-12-03. A source match is a proxy for
+  # behaviour; this now EXECUTES the two assignments instead.
+  src  <- readLines(repo_path("R", "05_backtest.R"), warn = FALSE)
+  code <- sub("#.*$", "", src)
+
+  # Lift a brace-delimited region starting at the line `at`, by counting
+  # braces. Comments are stripped above and neither block contains a brace
+  # inside a string, so counting is sound here.
+  to_close <- function(at) {
+    depth <- 0L
+    for (k in at:length(code)) {
+      depth <- depth + lengths(regmatches(code[k], gregexpr("\\{", code[k]))) -
+                        lengths(regmatches(code[k], gregexpr("\\}", code[k])))
+      if (k > at || depth == 0L) if (depth <= 0L) return(k)
+    }
+    NA_integer_
   }
-  # The measurements stay unfloored: a ratio below 1 is a real finding about
-  # that series and rounding it up would hide it. These two are published as
-  # measurements and nothing divides a t by them.
-  for (nm in c("nw_vif_vs_spy", "nw_vif_vs_univ")) {
-    at <- grep(paste0("m\\$", nm, "\\s*<-"), code)
+  one <- function(re, what) {
+    at <- grep(re, code)
+    # An anchor that stops matching must FAIL here. Falling through to a
+    # partial lift would test a fragment and report success.
     expect_length(at, 1L)
-    if (length(at) == 1L) expect_false(grepl("max(", code[at], fixed = TRUE))
+    if (length(at) != 1L) stop("anchor did not match exactly once: ", what)
+    at
   }
+
+  a_edge <- one("^\\s*m\\$edge_vs_univ_t_nw\\s*<-\\s*\\{\\s*$", "edge_vs_univ_t_nw")
+  a_exc  <- one("^\\s*m\\$excess_t_nw\\s*<-\\s*\\{\\s*$",      "excess_t_nw")
+  a_dt   <- one("^\\s*daily_t <- function\\(x\\) \\{\\s*$",       "daily_t")
+  end    <- to_close(a_exc)
+  expect_true(!is.na(end) && end > a_exc)
+  # The lifted region must span both assignments and the two measurement
+  # columns that sit between them.
+  region <- paste(code[a_edge:end], collapse = "\n")
+  for (nm in c("m$edge_vs_univ_t_nw", "m$nw_vif_vs_univ",
+               "m$nw_vif_vs_spy", "m$excess_t_nw"))
+    expect_true(grepl(nm, region, fixed = TRUE), info = nm)
+
+  dt_src <- paste(code[a_dt:to_close(a_dt)], collapse = "\n")
+
+  # Execute the real lines against a supplied frame. The t-statistic helper is
+  # lifted from the same file rather than re-implemented, so the test cannot
+  # pass by agreeing with its own copy of the arithmetic.
+  run_eq <- function(spread, ex_u, vif_u) {
+    e <- new.env(parent = globalenv())
+    eval(parse(text = dt_src), envir = e)
+    e$nw_vif <- nw_vif
+    e$curve  <- data.frame(model_ret = spread, spy_ret = 0)
+    e$ex_u   <- ex_u
+    e$vif_u  <- vif_u
+    e$edge_beta_adj <- 0
+    e$m <- list()
+    eval(parse(text = region), envir = e)
+    c(e$m, list(daily_t = e$daily_t))
+  }
+
+  set.seed(3)
+  # Strong negative autocorrelation at the lag drives the Bartlett estimate
+  # below 1. Unfloored, 0.0144 would multiply the statistic by 8.3x.
+  alt  <- rep(c(1, -1), 60) + rnorm(120, 0, 0.05) + 0.08
+  # Persistent series: a genuine inflation above 1, so the floor must NOT bind.
+  pers <- as.numeric(stats::filter(rnorm(400), 0.8, "recursive")) + 0.3
+
+  # ---- the floor binds: measured below 1, nothing is magnified ----
+  lo  <- run_eq(alt, alt, nw_vif(alt))
+  raw <- lo$daily_t(alt)
+  meas <- nw_vif(alt)
+  expect_lt(meas, 1)
+  # Divided by sqrt(1), so the corrected figure IS the raw figure.
+  expect_equal(lo$excess_t_nw,       raw, tolerance = 1e-12)
+  expect_equal(lo$edge_vs_univ_t_nw, raw, tolerance = 1e-12)
+  # And it is emphatically NOT what the unfloored divisor would have produced.
+  expect_gt(abs(raw / sqrt(meas)), 2 * abs(raw))
+  expect_lt(abs(lo$excess_t_nw), 0.5 * abs(raw / sqrt(meas)))
+  # The MEASUREMENT stays unfloored in both published columns: a ratio below 1
+  # is a real finding about the series and rounding it up would erase it.
+  expect_equal(lo$nw_vif_vs_spy,  meas, tolerance = 1e-12)
+  expect_equal(lo$nw_vif_vs_univ, meas, tolerance = 1e-12)
+  expect_lt(lo$nw_vif_vs_spy,  1)
+  expect_lt(lo$nw_vif_vs_univ, 1)
+
+  # ---- the floor does not bind: a real correction is applied ----
+  hi    <- run_eq(pers, pers, nw_vif(pers))
+  raw_h <- hi$daily_t(pers)
+  meas_h <- nw_vif(pers)
+  expect_gt(meas_h, 1)
+  expect_equal(hi$excess_t_nw,       raw_h / sqrt(meas_h), tolerance = 1e-12)
+  expect_equal(hi$edge_vs_univ_t_nw, raw_h / sqrt(meas_h), tolerance = 1e-12)
+  # Strictly shrunk. This is what fails if the division is dropped altogether,
+  # which the equality above would otherwise tolerate at vif == 1.
+  expect_lt(abs(hi$excess_t_nw), abs(raw_h))
+
+  # ---- an unestimable ratio stays NA rather than becoming 1 ----
+  na <- run_eq(pers, pers, NA_real_)
+  expect_true(is.na(na$edge_vs_univ_t_nw))
 })

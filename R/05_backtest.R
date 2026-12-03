@@ -1154,8 +1154,13 @@ run_equity_curve <- function(price_path = "data/price_history.csv",
   # freedom, so the inflation carried the figure across the 95% bar that the raw
   # statistic does not clear. The measured ratio is still published, unfloored,
   # beside it.
-  m$edge_vs_univ_t_nw      <- if (is.na(vif_u)) NA_real_
-                              else daily_t(ex_u) / sqrt(max(vif_u, 1))
+  # Braced, and the `else` kept on the same line as its `if`. A leading `else`
+  # at the start of a line is a parse error wherever the block is lifted out
+  # and evaluated on its own, which test-overlap-correction.R now does to
+  # execute these two assignments rather than grep for them.
+  m$edge_vs_univ_t_nw      <- {
+    if (is.na(vif_u)) NA_real_ else daily_t(ex_u) / sqrt(max(vif_u, 1))
+  }
   m$edge_vs_univ_beta_adj  <- edge_beta_adj
   m$nw_vif_vs_univ         <- vif_u
   m$nw_vif_vs_spy          <- nw_vif(curve$model_ret - curve$spy_ret)

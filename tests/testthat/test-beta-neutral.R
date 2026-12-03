@@ -71,19 +71,112 @@ test_that("supplying returns actually changes the ranking", {
 })
 
 # The one that would invalidate the backtest if it failed.
-test_that("beta is estimated inside the window, so later data cannot reach it", {
+#
+# An earlier version of this block could not fail. It built
+#   b <- score_formation(bind_rows(half, future) %>% filter(date <= median(...)))
+# where every `future` row has a date ABOVE that median, so the filter dropped
+# all of them and `bind_rows(...) %>% filter(...)` reconstructed `half`
+# exactly. It then asserted score_formation(half) == score_formation(half) --
+# that a pure function is deterministic -- while reporting that it pinned the
+# absence of lookahead. Rewritten 2026-12-03 to test the two properties that
+# actually carry the guarantee.
+#
+# score_formation only ever sees the frame it is handed, so the protection is
+# not inside it: it is the CALLER's window arithmetic. Both halves below are
+# needed. The first shows the caller hands over a window that is strictly
+# earlier than the holding period; the second shows that filtering is
+# load-bearing, i.e. that leaking later rows into the window would in fact
+# change the ranking.
+test_that("the formation window the caller builds is strictly before the hold", {
+  skip_if_not(pkgs_ok, pkgs_why)
+  src  <- readLines(repo_path("R", "05_backtest.R"), warn = FALSE)
+  code <- sub("#.*$", "", src)
+
+  # Execute the real index expressions rather than eyeballing them. An
+  # off-by-one -- `ix` in place of `ix - 1` -- silently moves the first day of
+  # the holding period into the formation window. That is lookahead, and it
+  # would change no other published number, so nothing else here would catch
+  # it.
+  #
+  # Every site is checked, not one: the IC loop, the component loop, the
+  # reversal sweep (which uses the loop variable `fdays`) and the equity book
+  # each build their own window, and a fix applied to one is not a fix.
+  fm_x <- unlist(regmatches(code, gregexpr(
+    "dates\\[\\(ix - [A-Za-z_]+\\):\\(ix - 1\\)\\]", code)))
+  fw_x <- unlist(regmatches(code, gregexpr(
+    "dates\\[ix:min\\(ix \\+ HOLD_DAYS - 1, length\\(dates\\)\\)\\]", code)))
+  # Four of each today. A site that stops matching is either renamed or newly
+  # off-by-one, and both deserve a failure here rather than silent coverage
+  # loss.
+  expect_gte(length(fm_x), 4L)
+  expect_gte(length(fw_x), 4L)
+
+  # The off-by-one guard stated over the whole file: no formation window may be
+  # built ending at `ix`. This is what fails if someone drops the `- 1`.
+  bad <- unlist(regmatches(code, gregexpr(
+    "dates\\[\\(ix - [A-Za-z_]+\\):ix\\]", code)))
+  expect_length(bad, 0L)
+
+  e <- new.env()
+  e$dates <- as.Date("2025-01-01") + seq_len(400)
+  e$FORMATION_DAYS <- 60L
+  e$fdays <- 20L          # the reversal sweep's loop variable
+  e$HOLD_DAYS <- 21L
+  e$ix <- 200L
+  fw <- eval(parse(text = fw_x[1]), envir = e)
+  expect_gt(length(fw), 0L)
+
+  for (xp in unique(fm_x)) {
+    fm <- eval(parse(text = xp), envir = e)
+    expect_gt(length(fm), 0L)
+    # The whole property, in one line: nothing in the formation window is
+    # dated on or after the first day of the holding period.
+    expect_lt(max(fm), min(fw), label = paste("max formation date of", xp))
+    expect_length(intersect(as.character(fm), as.character(fw)), 0L)
+    # Adjacent, so the window is not quietly truncated either -- a gap would
+    # be a different bug, not a safer one.
+    expect_equal(as.numeric(min(fw) - max(fm)), 1)
+  }
+})
+
+test_that("leaking later rows into the window would change the ranking", {
   skip_if_not(pkgs_ok, pkgs_why)
   skip_if_not(exists("score_formation"), "05_backtest.R not sourced")
-  d <- synth()
-  half <- d %>% filter(date <= median(unique(d$date)))
-  a <- score_formation(half)
-  # Append wildly different future data, then re-score the SAME window.
-  future <- d %>% filter(date > median(unique(d$date))) %>%
+  d    <- synth()
+  cut  <- median(unique(d$date))
+  half <- d %>% filter(date <= cut)
+  a    <- score_formation(half)
+  skip_if(is.null(a), "scoring returned NULL")
+
+  # The same window, scored twice: the function is deterministic. Asserted so
+  # the comparison below cannot be explained by noise.
+  expect_equal(score_formation(half)$score, a$score)
+
+  # Now actually leak. The future rows are appended WITHOUT being filtered out
+  # -- which is what the earlier version of this test believed it was doing --
+  # and they invert the sign of every return, so a window that saw them would
+  # rank the cross-section differently.
+  future <- d %>% filter(date > cut) %>%
     mutate(daily_ret = daily_ret * -8, daily_alpha = daily_ret - spy_ret)
-  b <- score_formation(bind_rows(half, future) %>%
-                         filter(date <= median(unique(d$date))))
-  expect_equal(a$score, b$score)
-  expect_equal(a$symbol, b$symbol)
+  expect_gt(nrow(future), 0L)
+  leaked <- score_formation(bind_rows(half, future))
+  skip_if(is.null(leaked), "scoring returned NULL on the leaked frame")
+
+  # If this passed, later data could not reach the ranking by any route and the
+  # caller's filtering would be decorative. It fails, which is why the window
+  # arithmetic pinned above is the thing that keeps the backtest honest.
+  # score_formation drops names that fail its own minimum-observation and
+  # variance filters, and the leaked frame does not drop the same ones, so the
+  # two are compared on the names they share rather than asserted identical.
+  common <- intersect(a$symbol, leaked$symbol)
+  expect_gt(length(common), 2L)
+  sa <- a$score[match(common, a$symbol)]
+  sl <- leaked$score[match(common, leaked$symbol)]
+  # If this passed, later data could not reach the ranking by any route and
+  # the caller's filtering would be decorative. It fails, which is why the
+  # window arithmetic pinned above is the thing that keeps the backtest
+  # honest.
+  expect_false(isTRUE(all.equal(sa, sl)))
 })
 
 test_that("scoring still works when only daily_alpha is supplied", {
