@@ -3580,6 +3580,14 @@ server <- function(input, output, session) {
       }
       ic_t_nw   <- if ("ic_t_stat_nw" %in% names(h)) num_or_na(h$ic_t_stat_nw) else NA_real_
       ic_vif    <- if ("ic_nw_vif"    %in% names(h)) num_or_na(h$ic_nw_vif)    else NA_real_
+      # The measurement behind that divisor. When the series reports a ratio
+      # below 1 the divisor is floored to exactly 1, so the "correction"
+      # divides by sqrt(1) and changes nothing -- and the sentence below must
+      # not describe that as a correction, nor report an effective sample size
+      # of n/1 = n as though overlap had been accounted for.
+      ic_vif_meas <- if ("ic_nw_vif_measured" %in% names(h))
+                       num_or_na(h$ic_nw_vif_measured) else NA_real_
+      ic_floored  <- !is.na(ic_vif_meas) && ic_vif_meas < 1
       ic_corr   <- !is.na(ic_t_nw)
       ic_t_used <- if (ic_corr) ic_t_nw else num_or_na(h$ic_t_stat)
       # The bar, written ONCE and read everywhere. Two copies of `> 2` in this
@@ -3595,8 +3603,11 @@ server <- function(input, output, session) {
       # the lag. n / VIF is an identity, not an analogy: Newey-West gives
       # var(mean) = (sd^2 / n) * VIF, so an iid sample of n / VIF carries the
       # same variance and the corrected t IS the iid t at that size. Measured
-      # on the shipped IC series -- n = 28, VIF = 1.6997, t_iid = 0.9432 -- the
-      # iid t at n / VIF = 16.47 is 0.7235, equal to the published t_nw.
+      # on the IC series shipped 2026-12-02 -- n = 28, VIF = 1.6178,
+      # t_iid = 1.4416 -- the iid t at n / VIF = 17.31 is 1.1334, equal to the
+      # published t_nw. (An earlier version of this comment carried
+      # 1.6997 / 0.9432 / 16.47 / 0.7235 from a book that had already rolled;
+      # these are measurements from a dated book, not invariants.)
       #
       # This sentence used round(rebalances / (ic_lag + 1)) = 9. That is a
       # different and cruder quantity: it assumes every overlapping window is
@@ -3608,8 +3619,18 @@ server <- function(input, output, session) {
       # One line, and the condition the positive way round: a leading `else` on
       # its own line is a parse error wherever this block is lifted out and
       # evaluated, which the suite does in three places.
-      ic_neff <- if (!is.na(ic_vif) && ic_vif > 0) h$rebalances / ic_vif else NA_real_
-      overlap_note <- if (ic_corr)
+      ic_neff <- if (ic_floored || is.na(ic_vif) || ic_vif <= 0) NA_real_ else h$rebalances / ic_vif
+      overlap_note <- if (ic_corr && ic_floored)
+        # The floor bound, so there is no effective-sample reduction and no
+        # deflation to describe. Saying the rebalances are "worth roughly
+        # fewer" observations would assert a discount the arithmetic did not
+        # apply, and n / 1 = n would print "worth 28, not 28".
+        tags$p(tags$strong("Overlapping windows. "),
+               sprintf("Each %d-day forward window overlaps the next%s. The overlap estimator measures a variance ratio of %.2fx on this series -- below 1, so it finds no inflation to correct for and the %d rebalances are not discounted. The t-statistic is %.2f either way; the correction is reported because it was computed, not because it changed anything.",
+                       h$hold_days,
+                       if (is.na(ic_lag)) "" else sprintf(" %d of them", as.integer(ic_lag)),
+                       ic_vif_meas, h$rebalances, num_or_na(h$ic_t_stat)))
+      else if (ic_corr)
         tags$p(tags$strong("Overlapping windows. "),
                sprintf("Each %d-day forward window overlaps the next%s, so the %d rebalances are worth roughly %s independent observations, not %d. The uncorrected t-statistic is %.2f; %s, and that corrected figure is the one this verdict uses.",
                        h$hold_days,
@@ -3625,7 +3646,13 @@ server <- function(input, output, session) {
                        # both together, but one a partial or hand-edited book
                        # can, and a sentence that can print NA to the page is
                        # the defect this whole block exists to remove.
-                       if (is.na(ic_vif))
+                       if (ic_floored)
+                         sprintf(paste0("the overlap-corrected figure is the same number, ",
+                                        "because this series measures a variance RATIO of ",
+                                        "%.2fx -- below 1, so no deflation was applied and ",
+                                        "the correction leaves the statistic untouched"),
+                                 ic_vif_meas)
+                       else if (is.na(ic_vif))
                          "the Newey-West figure corrects for that overlap"
                        else
                          sprintf(paste0("the Newey-West figure divides it by the square ",

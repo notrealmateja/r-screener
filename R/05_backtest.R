@@ -75,9 +75,18 @@ OVERLAP_LAG <- max(1L, as.integer(ceiling(HOLD_DAYS / REBAL_DAYS)) - 1L)
 # rank_ic series, at lag 2, seed 1): the unfloored estimate is below 1 in 63.3%
 # of draws, median 0.9109, and among those draws the largest magnification of
 # |t| is 2.069x. The same estimator already returns 0.6799 on this repo's own
-# daily model-minus-SPY series, 0.9501 at lag 2. The floor is a latent fix, not
-# a correction to a published number: the shipped 28-rebalance rank_ic series
-# gives 1.6997, above the floor, so nothing in today's book moves.
+# daily model-minus-SPY series, 0.9501 at lag 2.
+#
+# The floor is NOT a latent fix. An earlier version of this comment claimed the
+# shipped rank_ic series "gives 1.6997, above the floor, so nothing in today's
+# book moves" -- wrong on both counts. That series gives 1.6178 at the
+# published lag of 2 (1.3783 / 1.7640 / 1.8444 at lags 1 / 3 / 4), so 1.6997 is
+# this series at no lag at all; and the headline is only one of fifteen call
+# sites. Two published figures did move on the 2026-12-02 book: the
+# "Positive-alpha streak" component (measured 0.7335, t 1.011 -> published
+# 1.180) and excess_t_nw (measured 0.6892, 2.002 -> 2.411, which crossed
+# t_crit_95 = 2.3646 at 7 df). Figures in this comment are measurements from a
+# dated book, not invariants; re-measure before relying on one.
 #
 # One-directional is what every consumer already assumes. The app calls the
 # uncorrected figure "an upper bound on the true significance", and the
@@ -102,18 +111,37 @@ OVERLAP_LAG <- max(1L, as.integer(ceiling(HOLD_DAYS / REBAL_DAYS)) - 1L)
 # What must never happen is dividing by the unfloored measurement and calling
 # the result a correction, which is what the equity path did: see the floor at
 # the two _t_nw assignments below.
+#
+# Two different quantities come out of this, and conflating them is how the
+# first version of the floor destroyed the very number that motivated it. The
+# MEASUREMENT (vif_measured) is what the series actually reports and may sit
+# below 1; it is a finding and is published unaltered. The APPLIED DIVISOR
+# (vif) is that measurement floored at 1, and it is what the division uses, so
+# the published identity t_nw == t / sqrt(vif) holds exactly. Returning only
+# the floored value wrote 1.0000 into nw_vif for a series that measured
+# 0.7335, and no file or log kept the 0.7335.
 overlap_t <- function(x, q = OVERLAP_LAG) {
+  none <- list(t = NA_real_, t_nw = NA_real_, vif = NA_real_,
+               vif_measured = NA_real_)
   x <- x[is.finite(x)]
-  if (length(x) < 3) return(list(t = NA_real_, t_nw = NA_real_, vif = NA_real_))
+  if (length(x) < 3) return(none)
   sdx <- stats::sd(x)
-  if (!is.finite(sdx) || sdx == 0) return(list(t = NA_real_, t_nw = NA_real_, vif = NA_real_))
+  if (!is.finite(sdx) || sdx == 0) return(none)
   t_iid <- mean(x) / (sdx / sqrt(length(x)))
   v_hat <- nw_vif(x, q)
   v <- if (is.na(v_hat)) NA_real_ else max(v_hat, 1)
   list(t   = t_iid,
        t_nw = if (is.na(v)) NA_real_ else t_iid / sqrt(v),
-       vif  = v)
+       vif  = v,
+       vif_measured = v_hat)
 }
+
+# TRUE when the measurement was below 1 and the floor therefore bound, i.e. the
+# published t_nw is the raw t and no deflation was applied. Used for console
+# disclosure and published so the page can say so rather than printing a
+# correction that did nothing.
+floor_bound <- function(o)
+  !is.na(o$vif_measured) && o$vif_measured < 1
 
 # Reproduce the live alpha_score_raw blend (04_master_score.R) on a formation
 # window.  Percentile ranks are computed cross-sectionally, as in production.
@@ -326,6 +354,9 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
     # nw_vif_vs_univ next to edge_vs_univ_t.
     ic_t_stat_nw   = ic_ov$t_nw,
     ic_nw_vif      = ic_ov$vif,
+    # The measurement, unfloored. Equal to ic_nw_vif except when the floor
+    # bound, and then it is the only record of what the series reported.
+    ic_nw_vif_measured = ic_ov$vif_measured,
     ic_overlap_lag = OVERLAP_LAG,
     monotonic      = all(diff(summary_tbl$ann_alpha) <= 0),
     # Stamped by the run that produced these numbers, so the page can say when
@@ -457,6 +488,7 @@ run_component_diagnostic <- function(history_path = "data/alpha_history.csv") {
       # 1.78, ir 2.34 -> 1.60, which moved all three from flagged to not.
       t_stat_nw    = overlap_t(ic)$t_nw,
       nw_vif       = overlap_t(ic)$vif,
+      nw_vif_measured = overlap_t(ic)$vif_measured,
       pct_positive = mean(ic > 0, na.rm = TRUE),
       .groups = "drop"
     ) %>%
@@ -491,9 +523,11 @@ run_component_diagnostic <- function(history_path = "data/alpha_history.csv") {
   # t_nw is the flagged figure, so it is printed first and labelled; the raw t
   # follows in brackets. Printing the raw one alone put a number beside a flag
   # taken on a different number, with nothing saying so -- the same misreading
-  # the app table was fixed for, and the gap is not cosmetic: on the shipped
-  # 28-rebalance rank_ic series the pair is t 0.9432 against t_nw 0.7235 at a
-  # vif of 1.6997. NA prints as "    NA" at %6.2f, the same width as a value,
+  # the app table was fixed for, and the gap is not cosmetic: on the
+  # 28-rebalance rank_ic series shipped 2026-12-02 the pair is t 1.4416
+  # against t_nw 1.1334 at a vif of 1.6178 (an earlier version of this comment
+  # carried 0.9432 / 0.7235 / 1.6997 from a book that had already rolled).
+  # NA prints as "    NA" at %6.2f, the same width as a value,
   # so the columns stay aligned when the correction is unestimable.
   message(glue("Component ICs over {max(out$rebalances)} rebalances ",
                "(formation {FORMATION_DAYS}d, hold {HOLD_DAYS}d). ",
@@ -635,6 +669,7 @@ run_reversal_test <- function(history_path = "data/alpha_history.csv") {
       # same depth and all four rows carried the same inflation.
       ic_t_nw        = overlap_t(ic)$t_nw,
       ic_nw_vif      = overlap_t(ic)$vif,
+      ic_nw_vif_measured = overlap_t(ic)$vif_measured,
       pct_negative   = mean(ic < 0, na.rm = TRUE),     # how often reversal held
       ls_spread_ann  = mean(ls_spread, na.rm = TRUE) * 252,
       ls_t           = tstat(ls_spread),

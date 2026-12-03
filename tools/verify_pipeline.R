@@ -558,11 +558,22 @@ check_shrink_only <- function(pairs) {
 }
 
 shrink <- check_shrink_only(shrink_pairs)
-if (shrink$checked == 0L) {
-  problems <- c(problems,
-    "no corrected t-statistic column found in any book, so the shrink-only check verified nothing")
+# A breach goes to `hard`, not `problems`. Everything appended to `problems` is
+# printed into the step summary and then dropped: the script's only stop() reads
+# `hard`, so the first version of this check detected both live breaches, named
+# them with exact values, and exited 0. A green verify step blessing a
+# magnified statistic is the failure this check was written to prevent, so it
+# has to be the kind of problem that stops the run. Safe to be fatal because
+# the floor in R/05_backtest.R makes |t_nw| <= |t_raw| hold by construction, so
+# a regenerated book cannot breach -- the alarm can always clear.
+if (shrink$checked < length(shrink_pairs)) {
+  # Coverage, not just non-zero coverage. `checked == 0` alone let the check
+  # degrade from six pairs to one while still reporting success.
+  hard <- c(hard, sprintf(
+    "shrink-only check covered %d of %d raw/corrected pairs; the rest are missing a file or a column",
+    shrink$checked, length(shrink_pairs)))
 } else if (length(shrink$found) > 0) {
-  problems <- c(problems, shrink$found)
+  hard <- c(hard, shrink$found)
 } else {
   out <- c(out,
            sprintf("**Corrections:** %d corrected/raw pair(s) checked, none enlarges its input.",
