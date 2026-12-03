@@ -793,12 +793,12 @@
       }
     },
     "ggplot2": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "ggplot2",
         "Title": "Create Elegant Data Visualisations Using the Grammar of Graphics",
-        "Version": "4.0.4",
+        "Version": "4.0.5",
         "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = \"aut\",\n           comment = c(ORCID = \"0000-0003-4757-117X\")),\n    person(\"Winston\", \"Chang\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-1576-2126\")),\n    person(\"Lionel\", \"Henry\", role = \"aut\"),\n    person(\"Thomas Lin\", \"Pedersen\", , \"thomas.pedersen@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-5147-4711\")),\n    person(\"Kohske\", \"Takahashi\", role = \"aut\"),\n    person(\"Claus\", \"Wilke\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-7470-9261\")),\n    person(\"Kara\", \"Woo\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-5125-4188\")),\n    person(\"Hiroaki\", \"Yutani\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-3385-7233\")),\n    person(\"Dewey\", \"Dunnington\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-9415-4582\")),\n    person(\"Teun\", \"van den Brand\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-9335-7468\")),\n    person(\"Posit, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
         "Description": "A system for 'declaratively' creating graphics, based on \"The\n    Grammar of Graphics\". You provide the data, tell 'ggplot2' how to map\n    variables to aesthetics, what graphical primitives to use, and it\n    takes care of the details.",
         "License": "MIT + file LICENSE",
@@ -817,12 +817,12 @@
         "RoxygenNote": "7.3.3",
         "Collate": "'ggproto.R' 'ggplot-global.R' 'aaa-.R'\n'aes-colour-fill-alpha.R' 'aes-evaluation.R'\n'aes-group-order.R' 'aes-linetype-size-shape.R'\n'aes-position.R' 'all-classes.R' 'compat-plyr.R' 'utilities.R'\n'aes.R' 'annotation-borders.R' 'utilities-checks.R'\n'legend-draw.R' 'geom-.R' 'annotation-custom.R'\n'annotation-logticks.R' 'scale-type.R' 'layer.R'\n'make-constructor.R' 'geom-polygon.R' 'geom-map.R'\n'annotation-map.R' 'geom-raster.R' 'annotation-raster.R'\n'annotation.R' 'autolayer.R' 'autoplot.R' 'axis-secondary.R'\n'backports.R' 'bench.R' 'bin.R' 'coord-.R' 'coord-cartesian-.R'\n'coord-fixed.R' 'coord-flip.R' 'coord-map.R' 'coord-munch.R'\n'coord-polar.R' 'coord-quickmap.R' 'coord-radial.R'\n'coord-sf.R' 'coord-transform.R' 'data.R' 'docs_layer.R'\n'facet-.R' 'facet-grid-.R' 'facet-null.R' 'facet-wrap.R'\n'fortify-map.R' 'fortify-models.R' 'fortify-spatial.R'\n'fortify.R' 'stat-.R' 'geom-abline.R' 'geom-rect.R'\n'geom-bar.R' 'geom-tile.R' 'geom-bin2d.R' 'geom-blank.R'\n'geom-boxplot.R' 'geom-col.R' 'geom-path.R' 'geom-contour.R'\n'geom-point.R' 'geom-count.R' 'geom-crossbar.R'\n'geom-segment.R' 'geom-curve.R' 'geom-defaults.R'\n'geom-ribbon.R' 'geom-density.R' 'geom-density2d.R'\n'geom-dotplot.R' 'geom-errorbar.R' 'geom-freqpoly.R'\n'geom-function.R' 'geom-hex.R' 'geom-histogram.R'\n'geom-hline.R' 'geom-jitter.R' 'geom-label.R'\n'geom-linerange.R' 'geom-pointrange.R' 'geom-quantile.R'\n'geom-rug.R' 'geom-sf.R' 'geom-smooth.R' 'geom-spoke.R'\n'geom-text.R' 'geom-violin.R' 'geom-vline.R'\n'ggplot2-package.R' 'grob-absolute.R' 'grob-dotstack.R'\n'grob-null.R' 'grouping.R' 'properties.R' 'margins.R'\n'theme-elements.R' 'guide-.R' 'guide-axis.R'\n'guide-axis-logticks.R' 'guide-axis-stack.R'\n'guide-axis-theta.R' 'guide-legend.R' 'guide-bins.R'\n'guide-colorbar.R' 'guide-colorsteps.R' 'guide-custom.R'\n'guide-none.R' 'guide-old.R' 'guides-.R' 'guides-grid.R'\n'hexbin.R' 'import-standalone-obj-type.R'\n'import-standalone-types-check.R' 'labeller.R' 'labels.R'\n'layer-sf.R' 'layout.R' 'limits.R' 'performance.R'\n'plot-build.R' 'plot-construction.R' 'plot-last.R' 'plot.R'\n'position-.R' 'position-collide.R' 'position-dodge.R'\n'position-dodge2.R' 'position-identity.R' 'position-jitter.R'\n'position-jitterdodge.R' 'position-nudge.R' 'position-stack.R'\n'quick-plot.R' 'reshape-add-margins.R' 'save.R' 'scale-.R'\n'scale-alpha.R' 'scale-binned.R' 'scale-brewer.R'\n'scale-colour.R' 'scale-continuous.R' 'scale-date.R'\n'scale-discrete-.R' 'scale-expansion.R' 'scale-gradient.R'\n'scale-grey.R' 'scale-hue.R' 'scale-identity.R'\n'scale-linetype.R' 'scale-linewidth.R' 'scale-manual.R'\n'scale-shape.R' 'scale-size.R' 'scale-steps.R' 'scale-view.R'\n'scale-viridis.R' 'scales-.R' 'stat-align.R' 'stat-bin.R'\n'stat-summary-2d.R' 'stat-bin2d.R' 'stat-bindot.R'\n'stat-binhex.R' 'stat-boxplot.R' 'stat-connect.R'\n'stat-contour.R' 'stat-count.R' 'stat-density-2d.R'\n'stat-density.R' 'stat-ecdf.R' 'stat-ellipse.R'\n'stat-function.R' 'stat-identity.R' 'stat-manual.R'\n'stat-qq-line.R' 'stat-qq.R' 'stat-quantilemethods.R'\n'stat-sf-coordinates.R' 'stat-sf.R' 'stat-smooth-methods.R'\n'stat-smooth.R' 'stat-sum.R' 'stat-summary-bin.R'\n'stat-summary-hex.R' 'stat-summary.R' 'stat-unique.R'\n'stat-ydensity.R' 'summarise-plot.R' 'summary.R' 'theme.R'\n'theme-defaults.R' 'theme-current.R' 'theme-sub.R'\n'utilities-break.R' 'utilities-grid.R' 'utilities-help.R'\n'utilities-patterns.R' 'utilities-resolution.R'\n'utilities-tidy-eval.R' 'zxx.R' 'zzz.R'",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-11 10:47:46 UTC; thomas",
+        "Packaged": "2026-12-02 08:50:17 UTC; thomas",
         "Author": "Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),\n  Winston Chang [aut] (ORCID: <https://orcid.org/0000-0002-1576-2126>),\n  Lionel Henry [aut],\n  Thomas Lin Pedersen [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Kohske Takahashi [aut],\n  Claus Wilke [aut] (ORCID: <https://orcid.org/0000-0002-7470-9261>),\n  Kara Woo [aut] (ORCID: <https://orcid.org/0000-0002-5125-4188>),\n  Hiroaki Yutani [aut] (ORCID: <https://orcid.org/0000-0002-3385-7233>),\n  Dewey Dunnington [aut] (ORCID: <https://orcid.org/0000-0002-9415-4582>),\n  Teun van den Brand [aut] (ORCID:\n    <https://orcid.org/0000-0002-9335-7468>),\n  Posit, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-11-14 00:20:15 UTC",
-        "Built": "R 4.4.0; ; 2026-11-14 03:48:35 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-03 13:50:12 UTC",
+        "Built": "R 4.4.0; ; 2026-12-03 21:07:26 UTC; unix"
       }
     },
     "glue": {
@@ -2340,13 +2340,13 @@
       }
     },
     "watcher": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Type": "Package",
         "Package": "watcher",
         "Title": "Watch the File System for Changes",
-        "Version": "0.2.2",
+        "Version": "0.2.3",
         "Authors@R": "c(\n    person(\"Charlie\", \"Gao\", , \"charlie.gao@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-0750-061X\")),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\")),\n    person(\"Enrico M.\", \"Crisostomo\", role = \"cph\",\n           comment = \"libfswatch library\"),\n    person(\"Alan\", \"Dipert\", role = \"cph\",\n           comment = \"libfswatch library\")\n  )",
         "Description": "R binding for 'libfswatch', a file system monitoring library.\n    Watch files, or directories recursively, for changes in the\n    background.  Log activity, or call an R function, upon every change\n    event.",
         "License": "MIT + file LICENSE",
@@ -2358,18 +2358,18 @@
         "Biarch": "true",
         "Config/Needs/website": "tidyverse/tidytemplate",
         "Config/roxygen2/markdown": "TRUE",
-        "Config/roxygen2/version": "8.0.0",
+        "Config/roxygen2/version": "8.1.2",
         "Config/testthat/edition": "3",
         "Config/usethis/last-upkeep": "2025-04-23",
         "Encoding": "UTF-8",
         "SystemRequirements": "'libfswatch' (optional, bundled copy compiled\notherwise)",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-07 21:39:11 UTC; cg334",
+        "Packaged": "2026-12-02 11:45:27 UTC; cg334",
         "Author": "Charlie Gao [aut, cre] (ORCID: <https://orcid.org/0000-0002-0750-061X>),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  Enrico M. Crisostomo [cph] (libfswatch library),\n  Alan Dipert [cph] (libfswatch library)",
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-11-07 22:20:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-11-08 03:47:28 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-03 04:00:02 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-03 21:07:03 UTC; unix"
       }
     },
     "withr": {
@@ -2571,88 +2571,88 @@
   },
   "files": {
     "app.R": {
-      "checksum": "9380f9d12db9909a80f1ac9dc34f9000"
+      "checksum": "4de072e6e71e82bce3fd634b82a26c35"
     },
     "backtest_components.csv": {
-      "checksum": "0aa34013dd7d3f91c25807ea34352349"
+      "checksum": "13be53947f57c451317d8201d515cab3"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "7bbcdaf25f2bf7b4d245e7ac960d945d"
+      "checksum": "0e4fb087b255e5fa4ed2b4b83db4a940"
     },
     "backtest_equity.csv": {
-      "checksum": "b4dce40d536e113c8a20b85ddd20c2cd"
+      "checksum": "5d1f6544293a2bfd57b8a71b820f5e01"
     },
     "backtest_headline.csv": {
-      "checksum": "08fa4485a2523b28b0aeb478111af640"
+      "checksum": "c1caad9a043927da8d5665fa8e9cc75e"
     },
     "backtest_ic.csv": {
-      "checksum": "2244aab75eb1aa8d876b20a4c8a2c51c"
+      "checksum": "7d484b763988698b1d8253604d82a7f6"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "42662934f57b38eae4f731c934df76e5"
+      "checksum": "11c4904a8ceaf304ba7ae3bbdda946a8"
     },
     "backtest_summary.csv": {
-      "checksum": "f233f5682e290d8f43d386f1f65e1ad9"
+      "checksum": "84874cfd0ce0fe8b5e573d31bd9987e1"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "83b1826bda13e926da19a8450a4c8fce"
+      "checksum": "6725d21fe64be4879f9e2c0e0301028d"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "f38e1c12c203475607199c456ae4222a"
+      "checksum": "db481ae74dac2bcd132174e278646314"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "406525e10871e081f9ebd094c6424881"
+      "checksum": "a8563c6a913e94e16864f360e3b2bdaf"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "a1b8e670df3951e17a1c875130a90572"
+      "checksum": "9d028b5bc466988fe198d4041759bbf0"
     },
     "meta.rds": {
-      "checksum": "83b1826bda13e926da19a8450a4c8fce"
+      "checksum": "6725d21fe64be4879f9e2c0e0301028d"
     },
     "price_history.csv": {
-      "checksum": "4d7e296e0c20855488432ada16ec5acd"
+      "checksum": "54efa8f01cf3e84aa903da4193f4bfe8"
     },
     "reversal_results.csv": {
-      "checksum": "886dde5cffa0616d3c46dca74dddf561"
+      "checksum": "fe9cc2edf7c6c09f657ea054d42b32f0"
     },
     "score_history.csv": {
-      "checksum": "b8ff5c021db5f756f887c59d1d310fef"
+      "checksum": "3ed2b1e9ac49281871a25176eaa7d21d"
     },
     "sec_filings.csv": {
-      "checksum": "f03d8a004e921d8f670ff92e55e27d0c"
+      "checksum": "67bcb87f3cf110eccf114c73abf208ac"
     },
     "sector_performance.csv": {
-      "checksum": "3fe33347dff978d67157f6919ee238d8"
+      "checksum": "371aa67baa0f7be2f15035d4041af0f4"
     },
     "stock_news.csv": {
-      "checksum": "83fe0b50561273b1ab76e397cd0106ac"
+      "checksum": "5648e5c24ff148b1d31ecd27003f9c27"
     },
     "stocktwits_trending.csv": {
-      "checksum": "627830c8fa7ea9c8162c032c1fa250cb"
+      "checksum": "b12ca878532f5f1e6b5f806a1666dfc6"
     },
     "top15_sweetspot.csv": {
-      "checksum": "acb1e54b8bedf54bd8d73cd534387c3c"
+      "checksum": "72059c88c3c5195c226d54139d7618b6"
     },
     "top15_unicorns.csv": {
-      "checksum": "851b3048576dcf6c66febe96132a54ca"
+      "checksum": "05dd588f5d4a7e7dbc5cbcd486fd06f6"
     },
     "tv_channels.csv": {
-      "checksum": "1fe0e2a0c1c8a339e30c9c7028e37314"
+      "checksum": "f4b9e66b3f19e75fa4a1cd91d8bbdb4e"
     },
     "wsb_trending.csv": {
-      "checksum": "d03264fa04f4ab320605ce3ce7c9ff43"
+      "checksum": "6d3356918ffe1637db5a0122a3f21858"
     }
   },
   "users": null
