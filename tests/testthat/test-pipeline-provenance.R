@@ -221,12 +221,37 @@ prov_src <- local({
   start <- grep("PROVENANCE. Every check above", vp, fixed = TRUE)
   if (!length(start)) return(NULL)
   rest <- vp[(start[1] + 1L):length(vp)]
-  stop_at <- grep('^\\s*out <- c\\(out, ""\\)\\s*$', rest)
+  # Stop at an explicit sentinel, not at the first `out <- c(out, "")`. That
+  # marker was whatever line happened to follow, so a later check inserted
+  # anywhere above it was silently pulled into this fragment and executed
+  # against the stub trees below -- which is exactly what happened to the
+  # shrink-only check. A missing sentinel returns NULL and fails the
+  # extraction test rather than falling back to a guessed boundary.
+  stop_at <- grep("^\\s*# END PROVENANCE\\.", rest)
   if (!length(stop_at)) return(NULL)
   body <- vp[start[1]:(start[1] + stop_at[1] - 1L)]
   # Undo the YAML block-scalar indent so the fragment parses on its own.
   sub("^ {12}", "", body)
 })
+
+# `prov_src` goes NULL for two different reasons and they do not deserve the
+# same treatment. The verify script being absent is a missing dependency, so a
+# skip is right. The script being present while the banner or the sentinel
+# cannot be found is the SUBJECT under test having gone missing, and skipping
+# that lets the five scenarios below report nothing at all while the guard they
+# pin is unreachable. Deleting the sentinel showed exactly that: all five went
+# to "Reason: provenance fragment not found" and only the extraction test
+# objected.
+have_prov <- function() {
+  skip_if(is.null(vp), "tools/verify_pipeline.R not present")
+  if (is.null(prov_src)) {
+    fail(paste("the provenance fragment could not be extracted from",
+               "tools/verify_pipeline.R -- the PROVENANCE banner or the",
+               "END PROVENANCE sentinel moved or was deleted"))
+    return(FALSE)
+  }
+  TRUE
+}
 
 CORE_FILES <- c("data/master_scored.csv", "data/top15_sweetspot.csv",
                 "data/top15_unicorns.csv", "data/price_history.csv",
@@ -268,10 +293,20 @@ test_that("the provenance fragment could be extracted", {
   skip_if(is.null(wf), "workflow file not present")
   expect_false(is.null(prov_src))
   expect_gt(length(prov_src), 10L)
+  # An upper bound as well as a lower one: an over-long fragment means the
+  # boundary slipped and the scenarios below are exercising code that was
+  # never meant to run against a stub tree.
+  expect_lt(length(prov_src), 70L)
+  # Provenance decides from file mtimes and the run stamp alone. It never
+  # parses a book, so a read.csv inside this fragment is the signature of an
+  # unrelated check having drifted above the sentinel.
+  body <- paste(decomment(prov_src), collapse = "\n")
+  expect_false(grepl("read\\.csv|read_csv|readRDS", body),
+               info = "the provenance fragment should not be parsing data files")
 })
 
 test_that("a skipped pipeline is fatal", {
-  skip_if(is.null(prov_src), "provenance fragment not found")
+  if (!have_prov()) return(invisible(NULL))
   # The 2026-10-29 case exactly: nothing ran, so there is no stamp.
   r <- prov_run(function() {})
   expect_length(r$hard, 1L)
@@ -279,21 +314,21 @@ test_that("a skipped pipeline is fatal", {
 })
 
 test_that("a stamp from an earlier run is fatal", {
-  skip_if(is.null(prov_src), "provenance fragment not found")
+  if (!have_prov()) return(invisible(NULL))
   r <- prov_run(function() writeLines("111", "data/.run_stamp"), run_id = "999")
   expect_length(r$hard, 1L)
   expect_match(r$hard, "not 999")
 })
 
 test_that("a pipeline that ran but rewrote nothing is fatal", {
-  skip_if(is.null(prov_src), "provenance fragment not found")
+  if (!have_prov()) return(invisible(NULL))
   r <- prov_run(function() { writeLines("999", "data/.run_stamp"); Sys.sleep(1.1) })
   expect_length(r$hard, 1L)
   expect_match(r$hard, "rewrote no core data file")
 })
 
 test_that("an ordinary successful run is not flagged", {
-  skip_if(is.null(prov_src), "provenance fragment not found")
+  if (!have_prov()) return(invisible(NULL))
   # The false-positive test. If this ever fails, the guard is blocking good
   # nights, which is a worse outage than the one it was built to catch.
   r <- prov_run(function() touch_after_stamp(CORE_FILES))
@@ -302,7 +337,7 @@ test_that("an ordinary successful run is not flagged", {
 })
 
 test_that("a partially failed pipeline still publishes, with a soft warning", {
-  skip_if(is.null(prov_src), "provenance fragment not found")
+  if (!have_prov()) return(invisible(NULL))
   r <- prov_run(function() touch_after_stamp(CORE_FILES[1:3]))
   expect_length(r$hard, 0L)              # not fatal: publish the good data
   expect_length(r$problems, 1L)          # but say which files went cold

@@ -299,10 +299,28 @@ test_that("the reversal prose quotes the statistic its own flag was taken on", {
   expect_match(tn, "window at t = +1.05", fixed = TRUE)
   expect_match(tn, "predates the published correction", fixed = TRUE)
 
-  # Mixed: one row corrected, the rest not. The pick must coalesce per row,
-  # matching run_reversal_test's own ic_t_cmp, not fall back wholesale.
+  # Mixed: one row corrected, the rest not. run_reversal_test sets
+  # `significant` from ic_t_nw alone and calls a row with no corrected figure
+  # "undetermined" -- it deliberately does NOT coalesce to the raw value, because
+  # the raw figure is the larger one and falling back to it leans toward
+  # claiming significance precisely when the correction could not be estimated.
+  # So the page must not substitute a raw figure into the corrected position.
   rm <- REV; rm$ic_t_nw <- c(NA, NA, NA, 2.40)
-  expect_match(run_rev(blk, rev = rm), "63-day window at t = +2.40", fixed = TRUE)
+  tm <- run_rev(blk, rev = rm)
+  expect_match(tm, "63-day window at t = +2.40", fixed = TRUE)
+  # The three rows with no corrected figure say so. Their raw values are
+  # +1.043/-0.721, +0.232/-0.019 and +1.011/+1.046 in this fixture; none may
+  # appear where a corrected figure belongs.
+  expect_match(tm, "n/a (-0.72)", fixed = TRUE)
+  expect_match(tm, "n/a (-0.02)", fixed = TRUE)
+  expect_match(tm, "n/a (1.05)", fixed = TRUE)
+  # And the pick never lands on a row whose correction is missing, even when
+  # that row carries the largest raw figure in the table.
+  big <- REV; big$ic_t <- c(-0.72, -0.02, 1.05, 9.99)
+  big$ic_t_nw <- c(1.80, NA, NA, NA)
+  tb <- run_rev(blk, rev = big)
+  expect_match(tb, "5-day window at t = +1.80", fixed = TRUE)
+  expect_false(grepl("at t = +9.99", tb, fixed = TRUE))
 })
 
 test_that("the strongest-window adjective is derived, not asserted", {

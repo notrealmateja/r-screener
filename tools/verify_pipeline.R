@@ -488,8 +488,86 @@ if (!file.exists(stamp)) {
     }
   }
 }
+# END PROVENANCE. test-pipeline-provenance.R lifts everything from the
+# PROVENANCE banner down to this line and executes it against scratch trees
+# that hold only stub CSVs. A check inserted above this marker therefore runs
+# inside those fixtures, where it has no book to read: the shrink-only check
+# below spent one commit up there, flagging every fixture for having no
+# corrected column. Put new checks BELOW this line.
 
 out <- c(out, "")
+
+# ── Corrections may only shrink ──────────────────────────────────────────────
+#
+# Every published *_nw column is a t-statistic divided by sqrt of a variance
+# ratio, and the app calls the uncorrected figure "an upper bound on the true
+# significance" in three places. A ratio below 1 -- real, and reachable, since
+# negative autocorrelation at the published lag produces it -- turns that
+# division into a MAGNIFICATION published under the name Newey-West.
+#
+# Both instances shipped together on 2026-12-02:
+#   backtest_components.csv  "Positive-alpha streak"  vif 0.7335  1.011 -> 1.180
+#   backtest_equity_stats.csv excess_t_nw             vif 0.6892  2.002 -> 2.411
+# The second crossed t_crit_95 = 2.3646 at 7 degrees of freedom, so it turned a
+# statistic that does not clear the 95% bar into one that does.
+#
+# This lives HERE and not in tests/ because the nightly runs the unit tests
+# BEFORE the pipeline: a bound on a published figure, asserted there, reads the
+# previous night's file, so the first run after a fix fails on a book the fix
+# had not yet regenerated and keeps failing until someone edits the test. This
+# runs after the pipeline, so it reads what this run just wrote. The code-level
+# half of the same invariant is in tests/testthat/test-overlap-correction.R.
+shrink_pairs <- list(
+  list(f = "backtest_components.csv",   raw = "t_stat",         nw = "t_stat_nw"),
+  list(f = "reversal_results.csv",      raw = "ic_t",           nw = "ic_t_nw"),
+  list(f = "reversal_results.csv",      raw = "ls_t",           nw = "ls_t_nw"),
+  list(f = "backtest_headline.csv",     raw = "ic_t_stat",      nw = "ic_t_stat_nw"),
+  list(f = "backtest_equity_stats.csv", raw = "excess_t",       nw = "excess_t_nw"),
+  list(f = "backtest_equity_stats.csv", raw = "edge_vs_univ_t", nw = "edge_vs_univ_t_nw"))
+
+# Returns the breaches it found plus how many pairs it could look at, so the
+# caller appends to `problems` itself rather than reaching back into the global
+# frame from inside local().
+check_shrink_only <- function(pairs) {
+  found <- character(0); checked <- 0L
+  for (pr in pairs) {
+    path <- file.path("data", pr$f)
+    if (!file.exists(path)) next
+    d <- try(utils::read.csv(path, stringsAsFactors = FALSE), silent = TRUE)
+    if (inherits(d, "try-error")) next
+    # A book from before the correction carries no *_nw column. That is not a
+    # breach, so it passes over -- but `checked` is what stops every pair
+    # passing over in silence.
+    if (!all(c(pr$raw, pr$nw) %in% names(d))) next
+    raw <- suppressWarnings(as.numeric(d[[pr$raw]]))
+    nw  <- suppressWarnings(as.numeric(d[[pr$nw]]))
+    keep <- is.finite(raw) & is.finite(nw)
+    if (!any(keep)) next
+    checked <- checked + 1L
+    # Equality is the floored case and is correct; 1e-9 absorbs the CSV round
+    # trip and nothing more.
+    bad <- which(keep & abs(nw) > abs(raw) + 1e-9)
+    if (length(bad)) {
+      w <- bad[which.max(abs(nw[bad]))]
+      found <- c(found, sprintf(
+        "%s: %s exceeds %s on %d row(s), worst %.3f vs %.3f -- a correction that enlarges its input",
+        pr$f, pr$nw, pr$raw, length(bad), abs(nw[w]), abs(raw[w])))
+    }
+  }
+  list(found = found, checked = checked)
+}
+
+shrink <- check_shrink_only(shrink_pairs)
+if (shrink$checked == 0L) {
+  problems <- c(problems,
+    "no corrected t-statistic column found in any book, so the shrink-only check verified nothing")
+} else if (length(shrink$found) > 0) {
+  problems <- c(problems, shrink$found)
+} else {
+  out <- c(out,
+           sprintf("**Corrections:** %d corrected/raw pair(s) checked, none enlarges its input.",
+                   shrink$checked))
+}
 if (length(problems) > 0) {
   out <- c(out, sprintf("**%d issue(s):** %s", length(problems),
                         paste(problems, collapse = "; ")))

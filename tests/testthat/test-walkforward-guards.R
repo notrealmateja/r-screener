@@ -18,10 +18,22 @@
 pkgs_ok  <- have_pkgs("dplyr", "readr", "tibble", "tidyr", "glue")
 pkgs_why <- missing_pkgs("dplyr", "readr", "tibble", "tidyr", "glue")
 
+# SOURCED_BY_MASTER suppresses the auto-run at the bottom of the module, so the
+# source() costs nothing; local = TRUE puts the definitions where the blocks
+# below can see them. The error, if any, is KEPT rather than swallowed by
+# try(silent = TRUE): the block below has to tell a missing package (a
+# dependency, so a skip) apart from a module that is broken or whose functions
+# have been renamed (the subject under test, so a failure). Measured in this
+# session: at this commit the source() returns no error and defines all three
+# functions plus FORMATION_DAYS, HOLD_DAYS and REVERSAL_FORMATIONS.
+src_err <- ""   # "" means no error; only read when pkgs_ok, which skips first
 if (pkgs_ok) {
   suppressMessages({ library(dplyr); library(readr); library(tibble) })
   SOURCED_BY_MASTER <- TRUE
-  suppressMessages(try(source(repo_path("R", "05_backtest.R"), local = TRUE), silent = TRUE))
+  src_err <- tryCatch({
+    suppressMessages(source(repo_path("R", "05_backtest.R"), local = TRUE))
+    ""
+  }, error = function(e) conditionMessage(e))
 }
 
 # A synthetic alpha history with exactly n trading days and three symbols.
@@ -48,8 +60,24 @@ test_that("seq() throws rather than returning length zero, which is why the old 
 
 test_that("each walk-forward function guards its own requirement", {
   skip_if_not(pkgs_ok, pkgs_why)
-  skip_if_not(exists("run_backtest") && exists("run_component_diagnostic") &&
-              exists("run_reversal_test"), "05_backtest.R not sourced")
+
+  # The only dependency that may skip this block is an absent package, handled
+  # above. From here down the operands are the subject under test, so they must
+  # FAIL: a skip whose condition IS the defect reads as a pass. Measured in
+  # this session: renaming run_reversal_test in R/05_backtest.R took this block
+  # from 15 assertions to a single skip with ZERO failures under the previous
+  # in-block skip_if_not(exists(...)).
+  expect_identical(src_err, "", label = "R/05_backtest.R source error")
+  fns  <- c("run_backtest", "run_component_diagnostic", "run_reversal_test")
+  here <- environment()
+  gone <- fns[!vapply(fns, exists, logical(1), where = here, mode = "function")]
+  expect_identical(gone, character(0),
+                   label = paste("walk-forward entry points not defined:",
+                                 paste(gone, collapse = ", ")))
+  # Nothing below can run without them, and the failure is already recorded, so
+  # returning keeps one named red mark instead of burying it under an opaque
+  # "object not found". This is a return after a failure, not a skip.
+  if (length(gone)) return(invisible(NULL))
 
   cases <- list(
     list(fn = run_backtest,              need = FORMATION_DAYS + HOLD_DAYS + 1,

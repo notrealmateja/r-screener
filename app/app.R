@@ -3899,9 +3899,19 @@ server <- function(input, output, session) {
         rev_tnw[!is.finite(rev_tnw)] <- NA_real_
         rev_traw <- suppressWarnings(as.numeric(bt_reversal$ic_t))
         rev_traw[!is.finite(rev_traw)] <- NA_real_
-        # Per row, matching run_reversal_test's own ic_t_cmp.
-        rev_tuse <- ifelse(is.na(rev_tnw), rev_traw, rev_tnw)
+        # Whole-table, matching run_reversal_test. That function used to
+        # coalesce(ic_t_nw, ic_t) per row; it no longer does, because falling
+        # back to the raw figure falls back to the LARGER one and so leans
+        # toward claiming significance exactly when the correction could not be
+        # estimated. It now sets `significant` from ic_t_nw alone and calls a
+        # row with no corrected figure "undetermined". So the fallback here is
+        # all-or-nothing too: a book written before the correction carries no
+        # ic_t_nw column at all and is read raw with the note saying so, while
+        # in a book that does carry it, a row with no corrected value is not
+        # quietly replaced by its raw one -- that substitution is the very
+        # mismatch this block exists to remove.
         rev_corr <- any(!is.na(rev_tnw))
+        rev_tuse <- if (rev_corr) rev_tnw else rev_traw
         # One copy of the bar, read by the prose and by the comparison, so the
         # sentence cannot name a bar it does not test against. Mirrors
         # REVERSAL_T_BAR in R/05_backtest.R, which the CSV does not publish.
@@ -3912,9 +3922,12 @@ server <- function(input, output, session) {
           tags$tr(
             tags$td(paste0(r$formation_days, " days")),
             tags$td(class="num", sprintf("%+.4f", r$mean_ic)),
-            tags$td(class="num", if (is.finite(rev_tnw[i]))
+            # In a corrected book a row with no corrected figure says so
+            # rather than showing its raw one in the corrected position.
+            tags$td(class="num", if (!rev_corr) sprintf("%.2f", r$ic_t)
+                    else if (is.finite(rev_tnw[i]))
                       sprintf("%.2f (%.2f)", rev_tnw[i], rev_traw[i])
-                    else sprintf("%.2f", r$ic_t)),
+                    else sprintf("n/a (%.2f)", rev_traw[i])),
             tags$td(class="num", sprintf("%+.2f%%", r$ls_spread_ann * 100)),
             tags$td(style = if (sig) "color:#00C853;font-weight:600;" else "color:#666;",
                     r$effect)

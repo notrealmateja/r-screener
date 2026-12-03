@@ -182,19 +182,38 @@ test_that("SEC financials supply the DCF inputs that were empty", {
   # without failing the job. Asserting it here instead would halt the run and
   # block the deploy whenever an upstream feed degraded — exactly what a
   # live-data assertion in this suite already did once to the TV table.
-  skip_if(sum(!is.na(d$fcf_sec)) < 100,
-          paste0("free-cash-flow coverage is ", sum(!is.na(d$fcf_sec)),
+  #
+  # So assert the hand-off, not the coverage. 0962138 put expect_gte(cov, 100)
+  # directly beneath skip_if(cov < 100): reaching the assertion implied
+  # cov >= 100, so no value of the only variable input could fail it, and it
+  # reported a coverage band it never checked.
+  #
+  # What nothing guarantees is that the two thresholds still agree. They are
+  # separate literals in two files, and the deferral goes silently unsound the
+  # moment they part — lower the verifier's and a collapse to between the two
+  # skips here while the verifier stays quiet, so nothing reports it anywhere.
+  # So read the number out of the verifier and require it to be this one, and
+  # keep a single literal in this file for both uses.
+  COV_MIN <- 100L
+  vp <- repo_path("tools", "verify_pipeline.R")
+  vp_src <- if (file.exists(vp)) readLines(vp, warn = FALSE) else character(0)
+  gate <- grep("if \\(cov\\s*<\\s*[0-9]+\\)", vp_src, value = TRUE)
+  # Exactly one line carrying this threshold. A verifier that is missing,
+  # renamed, or states the threshold on a second line lands here as a FAILURE
+  # and never a skip: it is tracked in this repo rather than an optional
+  # dependency, and it is what the skip below hands the alarm to, so if it is
+  # gone there is no alarm left to hand over, and if there are two of them this
+  # cannot tell which one is live. Measured 2026-11-30: one match,
+  # `if (cov < 100)` at tools/verify_pipeline.R:119, computed there as
+  # sum(!is.na(sfin$fcf_sec)) over this same file.
+  expect_length(gate, 1L)
+  if (length(gate) == 1L)
+    expect_equal(as.integer(sub(".*cov\\s*<\\s*([0-9]+).*", "\\1", gate)), COV_MIN)
+
+  fcf_cov <- sum(!is.na(d$fcf_sec))   # measured 2026-11-30: 177 of 191 rows
+  skip_if(fcf_cov < COV_MIN,
+          paste0("free-cash-flow coverage is ", fcf_cov,
                  "/", nrow(d), " — see the pipeline health check"))
-  # expect_gte, not expect_gt. The skip above and the health check it defers to
-  # (tools/verify_pipeline.R, `if (cov < 100)`) both treat coverage of exactly
-  # 100 as acceptable, so the pass band is `>= 100`. With expect_gt the single
-  # value 100 fell through the skip (100 < 100 is FALSE) and then failed the
-  # assertion — the one input the guard exists to turn into a skip was the one
-  # input that halted the run, and the health check was silent about it because
-  # it uses the same threshold. Unit tests run BEFORE the pipeline, so that
-  # night's degraded file is committed and every later nightly fails on it:
-  # an alarm that cannot clear itself without a human editing this line.
-  expect_gte(sum(!is.na(d$fcf_sec)), 100)
   expect_gt(sum(!is.na(d$rev_cagr_sec)), 0)
 })
 
@@ -220,8 +239,39 @@ test_that("master_scored carries the joined DCF inputs", {
                 "beta", "shares_outstanding")) {
     expect_true(col %in% names(m))
   }
-  skip_if(sum(!is.na(m$fcf)) < 100, "fcf coverage thin — health check reports it")
-  expect_gte(sum(!is.na(m$fcf)), 100)   # same boundary as above: the band is >= 100
+  # Not a coverage count. The pair here was skip_if(sum(!is.na(m$fcf)) < 100)
+  # followed immediately by expect_gte(sum(!is.na(m$fcf)), 100), which no value
+  # of that count can fail — and "same boundary as above" named a gate that
+  # does not cover this column: the single `if (cov < 100)` in
+  # tools/verify_pipeline.R reads sec_financials$fcf_sec, never master$fcf.
+  #
+  # Assert the join, which is what this block is named for. R/04_master_score.R
+  # left-joins fcf_sec in and then does fcf = dplyr::coalesce(fcf_sec, fcf),
+  # and nothing drops the joined column again, so the file carries its own
+  # evidence: wherever a filed value arrived, fcf must BE that value. Flip the
+  # coalesce and fcf reverts to the Polygon column the day that feed
+  # repopulates — a swap no count of non-NA values can see, because the
+  # fallback column is populated too. It holds at every coverage level, so a
+  # thin feed cannot silence it.
+  #
+  # Both sides come from one file and one write, which is deliberate: the unit
+  # tests run BEFORE the pipeline in daily-update.yml and gate it, so a test
+  # that compared master_scored.csv against sec_financials.csv would fail on
+  # the night module 4 aborts after module 3 wrote a fresh file, and would then
+  # block the pipeline run that was going to resynchronise the two.
+  #
+  # Split by cause, because the two failures are not the same: no fcf_sec
+  # column at all means the join never happened, a code defect and a FAILURE;
+  # an all-NA column means the SEC feed collapsed, which is upstream and the
+  # health check's business, so a SKIP — and without it the assertion below
+  # would pass vacuously over an empty subset.
+  # Measured 2026-11-30: 177 of the 195 rows carry fcf_sec, they are the same
+  # 177 rows that carry fcf, and fcf is bit-identical to fcf_sec on all 177.
+  expect_true("fcf_sec" %in% names(m))
+  joined <- if ("fcf_sec" %in% names(m)) which(!is.na(m$fcf_sec)) else integer(0)
+  skip_if(length(joined) == 0,
+          "no row carries a filed fcf_sec — see the pipeline health check")
+  expect_equal(m$fcf[joined], m$fcf_sec[joined])
 })
 
 test_that("revenue_growth is no longer a copy of earningsGrowth", {

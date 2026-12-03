@@ -63,18 +63,55 @@ nw_vif <- function(x, q = HOLD_DAYS - 1L) {
 OVERLAP_LAG <- max(1L, as.integer(ceiling(HOLD_DAYS / REBAL_DAYS)) - 1L)
 
 # Overlap-corrected t for a per-rebalance series: the iid t divided by the
-# square root of the variance inflation the overlap creates. Returns the
-# uncorrected t unchanged when the series is too short to estimate the
-# inflation, and reports which happened so a caller can publish both.
+# square root of the variance inflation the overlap creates. Returns NA for the
+# corrected figure when the series is too short to estimate the inflation, and
+# reports which happened so a caller can publish both.
+#
+# The inflation is FLOORED AT 1, which makes this correction one-directional: it
+# can shrink a statistic and never magnify one. The Bartlett estimate itself has
+# no such bound -- negative sample autocovariance at the lag drives it under 1,
+# and t/sqrt(v) then EXCEEDS the uncorrected t. That is not a rare corner.
+# Measured here (20000 iid draws of 28 observations, the length of the shipped
+# rank_ic series, at lag 2, seed 1): the unfloored estimate is below 1 in 63.3%
+# of draws, median 0.9109, and among those draws the largest magnification of
+# |t| is 2.069x. The same estimator already returns 0.6799 on this repo's own
+# daily model-minus-SPY series, 0.9501 at lag 2. The floor is a latent fix, not
+# a correction to a published number: the shipped 28-rebalance rank_ic series
+# gives 1.6997, above the floor, so nothing in today's book moves.
+#
+# One-directional is what every consumer already assumes. The app calls the
+# uncorrected figure "an upper bound on the true significance", and the
+# `significant` flags below are set on the corrected one -- so an unfloored
+# estimate could manufacture significance in the name of correcting for it.
+# Floored, the corrected |t| is never the larger of the two: 0 of 20000 draws
+# (lengths 4-40, seed 7) returned |t_nw| > |t| or vif < 1.
+#
+# The floored value is what goes into `vif`, because the page divides the raw t
+# by sqrt(vif) in prose and that sentence has to be arithmetically true of the t
+# published beside it.
+#
+# nw_vif() itself is deliberately NOT floored, and the two published families of
+# VIF therefore mean different things. Keep them apart:
+#   ic_nw_vif / nw_vif (component, reversal) = the DIVISOR actually applied.
+#     The page quotes it inside "divides it by the square root of a %.2fx
+#     variance inflation", so it has to be the number that was used.
+#   nw_vif_vs_spy / nw_vif_vs_univ (equity) = the MEASURED Bartlett ratio,
+#     published so a reader can see the estimate itself, floor and all. A value
+#     below 1 is a real finding about that series -- negative autocorrelation at
+#     the lag -- and rounding it up to 1 would hide it.
+# What must never happen is dividing by the unfloored measurement and calling
+# the result a correction, which is what the equity path did: see the floor at
+# the two _t_nw assignments below.
 overlap_t <- function(x, q = OVERLAP_LAG) {
   x <- x[is.finite(x)]
   if (length(x) < 3) return(list(t = NA_real_, t_nw = NA_real_, vif = NA_real_))
   sdx <- stats::sd(x)
   if (!is.finite(sdx) || sdx == 0) return(list(t = NA_real_, t_nw = NA_real_, vif = NA_real_))
   t_iid <- mean(x) / (sdx / sqrt(length(x)))
-  v <- nw_vif(x, q)
+  v_hat <- nw_vif(x, q)
+  v <- if (is.na(v_hat)) NA_real_ else max(v_hat, 1)
   list(t   = t_iid,
-       t_nw = if (is.na(v) || v <= 0) NA_real_ else t_iid / sqrt(v),
+       t_nw = if (is.na(v)) NA_real_ else t_iid / sqrt(v),
        vif  = v)
 }
 
@@ -425,36 +462,66 @@ run_component_diagnostic <- function(history_path = "data/alpha_history.csv") {
     ) %>%
     mutate(
       label       = unname(COMPONENTS[component]),
-      # The flag is set from the corrected statistic. It drives an unqualified
-      # claim on the page ("At least one component clears the significance bar
-      # on its own"), so flagging on the inflated figure meant the strongest
-      # sentence the app can print rested on the weakest version of the test.
-      # Where the correction is unavailable the uncorrected t is used and the
-      # published t_stat_nw is NA, so the substitution is visible in the file.
-      significant = !is.na(dplyr::coalesce(t_stat_nw, t_stat)) &
-                    abs(dplyr::coalesce(t_stat_nw, t_stat)) > 2
+      # The flag is set from the corrected statistic, and ONLY from it. It
+      # drives an unqualified claim on the page ("At least one component clears
+      # the significance bar on its own"), so flagging on the inflated figure
+      # meant the strongest sentence the app can print rested on the weakest
+      # version of the test.
+      #
+      # No fallback to t_stat. The correction now only ever shrinks a statistic
+      # (see overlap_t), so coalescing to the uncorrected t set the flag on the
+      # LARGER of the two whenever the inflation was unestimable -- the one
+      # direction that manufactures significance. It is also undetectable
+      # downstream: the app prints t_stat_nw next to the flag whenever ANY row
+      # carries a correction and states "the flag is set on the overlap-
+      # corrected t-statistic", so a row that fell back was described by prose
+      # written about the other rows. Measured here, the fallback is reachable at
+      # exactly one series length: nw_vif needs OVERLAP_LAG + 2 = 4 observations,
+      # so at 3 rebalances t_stat is finite and t_stat_nw is NA, at 2 both are
+      # NA, and from 4 up both are finite. Refusing the flag there publishes
+      # "not established" rather than a verdict taken on a number the page does
+      # not show, and the raw t_stat stays in the file for a reader to see.
+      significant = !is.na(t_stat_nw) & abs(t_stat_nw) > 2
     ) %>%
     arrange(desc(abs(mean_ic)))
 
   if (!dir.exists("data")) dir.create("data", recursive = TRUE)
   write_csv(out, "data/backtest_components.csv")
 
+  # t_nw is the flagged figure, so it is printed first and labelled; the raw t
+  # follows in brackets. Printing the raw one alone put a number beside a flag
+  # taken on a different number, with nothing saying so -- the same misreading
+  # the app table was fixed for, and the gap is not cosmetic: on the shipped
+  # 28-rebalance rank_ic series the pair is t 0.9432 against t_nw 0.7235 at a
+  # vif of 1.6997. NA prints as "    NA" at %6.2f, the same width as a value,
+  # so the columns stay aligned when the correction is unestimable.
   message(glue("Component ICs over {max(out$rebalances)} rebalances ",
-               "(formation {FORMATION_DAYS}d, hold {HOLD_DAYS}d):\n"))
+               "(formation {FORMATION_DAYS}d, hold {HOLD_DAYS}d). ",
+               "t_nw is overlap-corrected and is the figure the flag is taken ",
+               "on; raw t in brackets:\n"))
   for (i in seq_len(nrow(out))) {
     r <- out[i, ]
     message(glue("  {sprintf('%-26s', r$label)} IC {sprintf('%+.4f', r$mean_ic)}  ",
-                 "t {sprintf('%6.2f', r$t_stat)}  ",
+                 "t_nw {sprintf('%6.2f', r$t_stat_nw)} ",
+                 "(raw {sprintf('%6.2f', r$t_stat)})  ",
                  "pos {sprintf('%3.0f%%', r$pct_positive*100)}  ",
                  "{ifelse(r$significant, '<-- SIGNIFICANT', '')}"))
   }
+  n_est <- sum(!is.na(out$t_stat_nw))
   if (any(out$significant)) {
     hits <- out %>% filter(significant)
-    message(glue("\n  {nrow(hits)} component(s) clear |t| > 2 — the blend may be ",
-                 "diluting real signal."))
+    message(glue("\n  {nrow(hits)} component(s) clear |t_nw| > 2 — the blend may ",
+                 "be diluting real signal."))
+  } else if (n_est == 0) {
+    # Absence of a flag is not absence of signal when no flag could be set:
+    # the correction needs OVERLAP_LAG + 2 rebalances to estimate at all.
+    message("\n  No component has an estimable overlap correction at this ",
+            "rebalance count, so no flag is set in either direction. The ",
+            "uncorrected t is in the file; nothing here settles the question.")
   } else {
-    message("\n  No component clears |t| > 2. The signal is absent at the ",
-            "component level too, not merely diluted by the blend.")
+    message(glue("\n  No component clears |t_nw| > 2 ({n_est} of {nrow(out)} ",
+                 "with an estimable correction). The signal is absent at the ",
+                 "component level too, not merely diluted by the blend."))
   }
 
   out
@@ -580,39 +647,63 @@ run_reversal_test <- function(history_path = "data/alpha_history.csv") {
       # four hypotheses, not the fact that each window's own observations share
       # two thirds of their forward days. Both corrections apply, so the bar is
       # kept and the statistic it is compared against is the corrected one.
-      ic_t_cmp    = dplyr::coalesce(ic_t_nw, ic_t),
+      #
+      # ic_t_nw directly, with no coalesce to ic_t -- the same choice and the
+      # same reason as the component flag above. The correction only ever shrinks
+      # a statistic now (see overlap_t), so falling back to the uncorrected t
+      # compared the LARGER of the two against the bar exactly when the
+      # inflation could not be estimated, which is the one direction that
+      # manufactures a verdict. Unestimable reads as "undetermined", which this
+      # case_when already had a branch for and which the page prints as the
+      # verdict; ic_t stays in the file beside it.
       effect      = dplyr::case_when(
-        is.na(ic_t_cmp)                  ~ "undetermined",
-        abs(ic_t_cmp) <= REVERSAL_T_BAR  ~ "none",
-        mean_ic < 0                      ~ "reversal",
-        TRUE                             ~ "momentum"),
-      significant = !is.na(ic_t_cmp) & abs(ic_t_cmp) > REVERSAL_T_BAR
+        is.na(ic_t_nw)                  ~ "undetermined",
+        abs(ic_t_nw) <= REVERSAL_T_BAR  ~ "none",
+        mean_ic < 0                     ~ "reversal",
+        TRUE                            ~ "momentum"),
+      significant = !is.na(ic_t_nw) & abs(ic_t_nw) > REVERSAL_T_BAR
     ) %>%
-    select(-ic_t_cmp) %>%
     arrange(formation_days)
 
   if (!dir.exists("data")) dir.create("data", recursive = TRUE)
   write_csv(out, "data/reversal_results.csv")
 
+  # t_nw first and labelled, raw t in brackets, for the reason given on the
+  # component loop above: the verdict column on this line is taken on t_nw, so
+  # printing only ic_t put the flag beside a different number. NA prints as
+  # "   NA" at %5.2f, the same width as a value, so the columns stay aligned.
   message(glue("Trailing vs forward alpha, {max(out$rebalances)} rebalances, ",
-               "hold {HOLD_DAYS}d. Negative IC = reversal.\n"))
+               "hold {HOLD_DAYS}d. Negative IC = reversal. t_nw is ",
+               "overlap-corrected and is the figure the verdict is taken on; ",
+               "raw t in brackets.\n"))
   for (i in seq_len(nrow(out))) {
     r <- out[i, ]
     message(glue("  formation {sprintf('%2d', r$formation_days)}d: ",
-                 "IC {sprintf('%+.4f', r$mean_ic)} (t {sprintf('%5.2f', r$ic_t)})  ",
+                 "IC {sprintf('%+.4f', r$mean_ic)} ",
+                 "(t_nw {sprintf('%5.2f', r$ic_t_nw)}, raw {sprintf('%5.2f', r$ic_t)})  ",
                  "L/S {sprintf('%+6.2f%%', r$ls_spread_ann*100)} ",
-                 "(t {sprintf('%5.2f', r$ls_t)})  ",
+                 "(t_nw {sprintf('%5.2f', r$ls_t_nw)}, raw {sprintf('%5.2f', r$ls_t)})  ",
                  "{r$effect}{ifelse(r$significant, '  <-- SIGNIFICANT', '')}"))
   }
-  message(glue("\n  Significance bar |t| > {REVERSAL_T_BAR} ",
+  message(glue("\n  Significance bar |t_nw| > {REVERSAL_T_BAR} ",
                "(Bonferroni-adjusted for {length(REVERSAL_FORMATIONS)} windows)."))
+  n_est <- sum(!is.na(out$ic_t_nw))
   if (any(out$significant)) {
     hit <- out %>% filter(significant) %>% slice(1)
     message(glue("  -> {hit$effect} detected at the {hit$formation_days}-day ",
                  "formation window."))
+  } else if (n_est == 0) {
+    # No window could be tested is not the same finding as no window passed,
+    # and the sentence below asserts the second. The correction needs
+    # OVERLAP_LAG + 2 rebalances before it exists at all.
+    message("  -> No window has an estimable overlap correction at this ",
+            "rebalance count, so no verdict is reached in either direction. ",
+            "The uncorrected t is in the file; nothing here settles it.")
   } else {
-    message("  -> No window shows a significant effect in either direction. ",
-            "The negative streak IC does not survive as a tradeable signal.")
+    message(glue("  -> No window shows a significant effect in either ",
+                 "direction ({n_est} of {nrow(out)} with an estimable ",
+                 "correction). The negative streak IC does not survive as a ",
+                 "tradeable signal."))
   }
 
   out
@@ -1019,13 +1110,24 @@ run_equity_curve <- function(price_path = "data/price_history.csv",
   m$edge_vs_univ_cagr     <- m$cagr - u$cagr
   m$edge_vs_univ_t         <- daily_t(ex_u)
   m$edge_vs_univ_t_tranche <- tranche_t("model_ret", vs = "univ_ret")
-  m$edge_vs_univ_t_nw      <- if (is.na(vif_u)) NA_real_ else daily_t(ex_u) / sqrt(vif_u)
+  # max(v, 1): a divisor below 1 MAGNIFIES the statistic, and nothing that reads
+  # these columns treats the correction as two-directional -- the page calls the
+  # uncorrected figure "an upper bound on the true significance". Shipped on
+  # 2026-12-02: nw_vif_vs_spy was 0.6892, which turned an excess_t of 2.0017
+  # into an excess_t_nw of 2.4111 published under the name Newey-West, a 1.20x
+  # magnification. That book also published t_crit_95 = 2.3646 at 7 degrees of
+  # freedom, so the inflation carried the figure across the 95% bar that the raw
+  # statistic does not clear. The measured ratio is still published, unfloored,
+  # beside it.
+  m$edge_vs_univ_t_nw      <- if (is.na(vif_u)) NA_real_
+                              else daily_t(ex_u) / sqrt(max(vif_u, 1))
   m$edge_vs_univ_beta_adj  <- edge_beta_adj
   m$nw_vif_vs_univ         <- vif_u
   m$nw_vif_vs_spy          <- nw_vif(curve$model_ret - curve$spy_ret)
   m$excess_t_nw            <- {
     v <- m$nw_vif_vs_spy
-    if (is.na(v)) NA_real_ else daily_t(curve$model_ret - curve$spy_ret) / sqrt(v)
+    if (is.na(v)) NA_real_
+    else daily_t(curve$model_ret - curve$spy_ret) / sqrt(max(v, 1))
   }
 
   # Same annualisation as the per-calendar sweep below, so the composite can be
@@ -1249,7 +1351,12 @@ run_equity_curve <- function(price_path = "data/price_history.csv",
   message(glue("  Excess t over {length(whole)} independent holding periods: ",
                "{round(m$excess_t_tranche, 2)} vs the index ",
                "(daily {round(m$excess_t, 2)}, Newey-West {round(m$excess_t_nw, 2)}, ",
-               "variance inflation {round(m$nw_vif_vs_spy, 2)})"))
+               "measured variance ratio {round(m$nw_vif_vs_spy, 2)}",
+               # Without this the three numbers do not reconcile: the reader
+               # divides by sqrt(ratio) and gets a different figure from the one
+               # printed beside it.
+               "{if (!is.na(m$nw_vif_vs_spy) && m$nw_vif_vs_spy < 1) ",
+               "' -- below 1, so no deflation was applied' else ''})"))
   # The figure that answers the claim the page actually makes.
   message(glue("  Against its OWN UNIVERSE: {round(m$edge_vs_univ_cagr * 100, 1)}pp/yr ",
                "({round(m$edge_vs_univ_beta_adj * 100, 1)}pp beta-adjusted), ",

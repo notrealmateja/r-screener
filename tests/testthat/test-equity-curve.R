@@ -82,23 +82,50 @@ test_that("the split guard was actually applied to the shipped curve", {
   skip_if_not(pkgs_ok, pkgs_why)
   pp <- repo_path("data", "price_history.csv")
   ps <- repo_path("data", "backtest_equity_stats.csv")
-  skip_if_not(file.exists(pp) && file.exists(ps), "inputs not generated yet")
+  pc <- repo_path("data", "backtest_equity.csv")
+  skip_if_not(file.exists(pp) && file.exists(ps) && file.exists(pc),
+              "inputs not generated yet")
   if (!exists("corporate_action"))
     suppressMessages(try(source(repo_path("R", "00_utils.R"), local = TRUE), silent = TRUE))
   skip_if_not(exists("corporate_action"), "00_utils.R not sourced")
   px <- read_csv(pp, show_col_types = FALSE)
   st <- read_csv(ps, show_col_types = FALSE)
-  skip_if_not(all(c("symbol", "date", "daily_ret", "volume") %in% names(px)),
+  d  <- read_csv(pc, show_col_types = FALSE)
+  skip_if(nrow(d) < 2, "too few rows")
+  skip_if_not(all(c("symbol", "date", "daily_ret", "volume", "spy_ret") %in% names(px)),
               "price_history lacks the detector's inputs")
   skip_if_not("corporate_actions_neutralised" %in% names(st),
               "stats file predates the published count")
 
-  # Re-run the detector exactly as R/05_backtest.R does and require the count to
-  # match what the stats file published. This replaces a bound of 0.25 on
-  # max|model_ret|, which was unsalvageable in both directions: the leak it
-  # named (PRPL's +2010%, worth about +9.8% in a ~39-name equal-weight book)
-  # sits BELOW the 12.1% this book has genuinely moved on a 10.5% SPY day, so
-  # no single threshold can both catch the artifact and survive the market.
+  # Re-run the detector over the same rows R/05_backtest.R counts and require
+  # the count to match what the stats file published. The pipeline publishes
+  # ca_in_window (R/05_backtest.R:1160) -- the hits inside the CURVE's own date
+  # range -- and that is what lands in corporate_actions_neutralised (:1177),
+  # so the reproduction has to carry the same date restriction, taken from the
+  # shipped curve. Counting the whole price file against a window-restricted
+  # number was an alarm that could not clear: measured today, 36289 of 143328
+  # rows in data/price_history.csv (25.3%) sit outside the 2024-09-04..
+  # 2026-11-25 curve window -- 36099 on the 189 trading days before the
+  # composite comes online, and 190 on the one day after it, the 2026-11-27
+  # bar the coverage trim drops. A vendor split artifact on any of those rows
+  # would have made this reproduction exceed the published count and failed the
+  # nightly with the pipeline behaving exactly as designed. The trailing-trim
+  # case needs no separate filter: every trimmed day is later than the last
+  # curve date, so the window excludes it already.
+  #
+  # The restriction is applied to the COUNT, not to the input, because
+  # vol_ratio is a lag within each symbol: the first in-window bar takes its
+  # prior volume from the last out-of-window one, exactly as the pipeline's
+  # single pass over the whole file does. The one remaining difference is that
+  # the pipeline counts after dropping rows with no spy_ret; measured today no
+  # row in the file carries a daily_ret without a spy_ret, so that clause
+  # removes nothing, but it is applied here so the two counts cannot diverge.
+  #
+  # This check replaces a bound of 0.25 on max|model_ret|, which was
+  # unsalvageable in both directions: the leak it named (PRPL's +2010%, worth
+  # about +9.8% in a ~39-name equal-weight book) sits BELOW the 12.1% this book
+  # has genuinely moved on a 10.5% SPY day, so no single threshold can both
+  # catch the artifact and survive the market.
   # At 0.25 it caught nothing -- 48.5% of its allowance was spent by ordinary
   # market data -- while a SPY day near -19.7% (beta 1.27) would have failed it.
   # And because unit tests run BEFORE the pipeline, that bar would be committed
@@ -112,53 +139,108 @@ test_that("the split guard was actually applied to the shipped curve", {
   # the PRPL and BRCC bars and corporate_actions_neutralised is 0. A true but
   # uninformative equality is worth recording as such rather than counted as
   # coverage. It is not inert, though -- injecting a reverse split into
-  # price_history makes the reproduction 1 against a published 0 and fails
-  # here, so it arms itself the moment the vendor restates one back in.
+  # price_history on a date INSIDE the curve window makes the reproduction 1
+  # against a published 0 and fails here, so it arms itself the moment the
+  # vendor restates one back in. The same injection on a date outside the
+  # window leaves it green, which is the whole point of the restriction.
   reproduced <- px %>%
-    select(symbol, date, daily_ret, volume) %>%
+    select(symbol, date, daily_ret, spy_ret, volume) %>%
     arrange(symbol, date) %>%
     group_by(symbol) %>%
     mutate(vol_ratio = volume / lag(volume)) %>%
     ungroup()
-  n_ca <- sum(corporate_action(reproduced$daily_ret, reproduced$vol_ratio), na.rm = TRUE)
+  counted <- !is.na(reproduced$spy_ret) &
+             reproduced$date >= min(d$date) & reproduced$date <= max(d$date)
+  n_ca <- sum(corporate_action(reproduced$daily_ret, reproduced$vol_ratio) & counted,
+              na.rm = TRUE)
   expect_equal(n_ca, unique(st$corporate_actions_neutralised)[[1]],
                label = "corporate-action bars reproduced from price_history")
 
-  # Magnitude still gets a net, but in the dimension where a leak separates
-  # from the market. A leaked split is purely idiosyncratic, so it lands whole
-  # in the residual, while a crash is a BETA move the residual removes. Both
-  # directions were measured by mutating the shipped book:
+  # Magnitude still gets a net, and on the residual rather than on the raw
+  # return. That part of the reasoning holds: the raw series has genuinely
+  # moved 12.1% in a day (max|model_ret| 0.1212 on 2025-04-09, a +10.5% SPY
+  # day, measured on the shipped curve), which is MORE than the +9.8% artifact
+  # this was written to catch, so no bound on the raw return separates the two.
+  # Removing beta removes the market's share of that day: on the same book the
+  # worst |resid| is 0.0408 (model) and 0.0578 (q5).
   #
-  #                        max|ret| vs 0.25      max|resid| vs 0.085
-  #   SPY -21% crash day   0.2661  FAILS         0.0408  passes (48%)
-  #   leaked +9.8% bar     0.1212  passes        0.0855  FAILS
+  # What does NOT hold is that the residual separates a leak from the market.
+  # The 0.085 that stood here was a live-market pin, and the replay that set it
+  # was close to one observation. Replaying every book origin/main has shipped
+  # (83 commits touching data/backtest_equity.csv) gives the worst |resid| by
+  # construction era:
   #
-  # The old bound was wrong in both directions at once -- it failed on a crash
-  # that broke nothing and passed the artifact it was written for, because the
-  # +9.8% PRPL signature in a ~39-name book sits BELOW the 12.1% this book has
-  # genuinely moved on a 10.5% SPY day. No threshold on the raw return can
-  # separate those two, which is why this one is on the residual instead.
+  #                            books  end dates  worst |resid|
+  #   composite (today's)        51       35       0.057893  (q5)
+  #   single-calendar (earlier)  32       20       0.129710  (q5, book ending 2026-09-23)
   #
-  # Detection here is partial and the margin is deliberately lopsided. 0.085 is
-  # 1.47x the worst idiosyncratic day over 54 shipped books (0.0578 on q5,
-  # 0.0408 on model), and a +9.8% leak clears it only when the day's own
-  # residual is not strongly adverse -- the mutation above landed at 0.0855
-  # against 0.085 because that day was already -0.0125. A leak coinciding with
-  # a bad idiosyncratic day would be missed. That trade is on purpose: because
-  # unit tests run BEFORE the pipeline, a false failure commits the data and
-  # then blocks every later nightly until a human edits this line, while a
-  # missed leak is caught by the count check above as soon as the vendor
-  # restates. Headroom is worth more than the last of the detection.
-  pc <- repo_path("data", "backtest_equity.csv")
-  skip_if_not(file.exists(pc), "equity curve not generated yet")
-  d <- read_csv(pc, show_col_types = FALSE)
-  skip_if(nrow(d) < 2, "too few rows")
+  # 0.085 was 1.47x the composite-era worst, and those 51 books move together:
+  # consecutive nightlies share all but a day or two of a 560-day window, so
+  # the binding number barely budges across all 51 (0.057437-0.057893 on q5,
+  # 0.040828-0.041801 on model). 20 of the 83 breach 0.085, the worst of them
+  # by 1.53x, and those breaches are ORDINARY market days rather than bad data:
+  # the 0.1297 is q5 on 2024-12-26 against SPY at +0.007%, a purely
+  # idiosyncratic day in a 39-name single-calendar book.
+  #
+  # Which says where the old margin came from. Averaging 63 calendars damps
+  # exactly those days. Measured on the same market dates, single-calendar ->
+  # composite: 2024-12-06 0.0918 -> 0.0578 (1.6x), 2024-12-19 0.117 -> 0.0505
+  # (2.3x), 2024-12-26 0.130 -> 0.0437 (3.0x). The residual did not separate a
+  # leak from the market; the construction did, and a construction change takes
+  # that margin back with it.
+  #
+  # So this is a ceiling, and it says so rather than claiming to be a detector.
+  # 0.25 is 1.93x the worst of all 83 and 4.3x today's (0.0578 q5, 0.0408
+  # model). It is NOT the 0.25 the paragraph above rejects: that one bounded
+  # max|model_ret|, the RAW return, where a SPY crash spends the allowance.
+  # Removing beta is what makes the same number safe here. It fires on the
+  # artifact at full size (a raw +2010% bar on one of 39 equal-weighted names
+  # is 0.515 of the book: |resid| 0.52) and on a scale or column mix-up
+  # (returns written as percent: 11.99; model_cum used as model_ret: 2.28).
+  #
+  # What it does not catch, stated rather than buried: the +9.8% partial leak.
+  # Injected into each of the 560 days of the shipped book in turn it lands
+  # between 0.0578 and 0.1558 (q5) and 0.0639 and 0.1388 (model) -- under 0.25
+  # on every day, and overlapping the 0.058-0.130 the honest book has already
+  # produced, so no threshold on this series separates the two either. Nor does
+  # the count check above cover it: that proves the detector was APPLIED, and a
+  # leak is by definition a bar the detector did not match, so it would read
+  # 0 == 0 and stay silent. Widening that coverage belongs in the signature
+  # test in R/00_utils.R and in test-corporate-actions.R, where the price and
+  # volume a split actually moves still exist; by the time 63 calendars have
+  # been averaged into one column the information is gone. A tight bound here
+  # does not recover it, it only buys a false failure -- and because unit tests
+  # run BEFORE the pipeline (.github/workflows/daily-update.yml runs "Run unit
+  # tests" immediately before "Run data pipeline"), a false failure commits the
+  # night's data first and then blocks every later run until a human edits this
+  # line.
+  #
+  # A dimensionless bound was measured and rejected, which is why this one is
+  # absolute even though the gap bound further down this file is not.
+  # max|resid|/sd(resid) does track its own driver, but it buys no headroom
+  # here: per book it ran 4.12-7.77 over the 83 (today 4.15 q5, 3.97 model),
+  # and catching the +9.8% leak needs it near 6 -- at 6 the model series is
+  # caught on every day of the shipped book and q5 on 84.5% of days -- while 24
+  # of the 83 books sit at or above 6. That is the same failure being fixed
+  # here. And scale invariance blinds the ratio to the one class an absolute
+  # bound sees for free: returns written as percent move max|resid| from 0.041
+  # to 11.99 but move the ratio only from 3.97 to 7.10.
   skip_if_not(all(c("model_ret", "q5_ret", "spy_ret") %in% names(d)), "curve columns absent")
   for (ser in c("model", "q5")) {
     b <- st$beta[st$series == ser]
     skip_if(length(b) != 1 || is.na(b), paste("no published beta for", ser))
     resid <- d[[paste0(ser, "_ret")]] - b * d$spy_ret
-    expect_lt(max(abs(resid), na.rm = TRUE), 0.085,
+    fin   <- resid[is.finite(resid)]
+    # max(abs(x), na.rm = TRUE) on an all-NA vector is -Inf, which clears every
+    # upper bound, so without this guard the bound below would record coverage
+    # of a column carrying no data at all. A published return column that is
+    # empty is a defect in the curve, not a missing dependency, so these FAIL
+    # rather than skip. Measured today: 560 of 560 rows finite in all three
+    # columns, residual sd 0.0103 (model) and 0.0139 (q5).
+    expect_gte(length(fin), 0.9 * nrow(d),
+               label = paste(ser, "finite residual days"))
+    expect_gt(stats::sd(fin), 0, label = paste(ser, "residual dispersion"))
+    expect_lt(max(abs(fin)), 0.25,
               label = paste(ser, "worst market-neutral daily move"))
   }
 })
@@ -408,15 +490,18 @@ test_that("the headline is the average of the calendars, not one of them", {
     # disagree — a market quantity. One absolute bound therefore cannot serve
     # all three series. 0.006 was reasoned about the model series, whose gap is
     # 0.0020 (34% of it), and then inherited by q5, whose gap is 0.0041 (69%)
-    # because its calendars are spread five times wider. Over the 54 shipped
-    # books from 2026-10-01 the q5 gap ran 59%-81.5% of 0.006, peaking at
-    # 0.004893 on 2026-10-17 — 1.23x from a hard failure. And the trip needs no
-    # change of regime: that peak happened at calendar sd 0.1047, BELOW today's
-    # 0.1085, so the gap moves on its own at constant dispersion. Dividing by
-    # sd makes the bound track the thing that drives it: |gap|/sd ran
-    # 0.0006-0.0617 across all three series over those 54 books, so 0.25 keeps
-    # 4.1x on the worst observed instead of 1.23x. It still catches what the
-    # absolute bound was written for, because an annualisation or compounding
+    # because its calendars are spread 2.3 times wider — sd 0.1085 against
+    # 0.0468 on the shipped sweep, a ratio that ran 2.18-2.69 over the 51
+    # composite-era books. (An earlier version of this comment said five times
+    # wider; no shipped sweep has ever shown that.) Over those 51 books the q5
+    # gap ran 59.0%-82.3% of 0.006, peaking at 0.004939 on the book ending
+    # 2026-10-29 — 1.21x from a hard failure. And the trip needs no change of
+    # regime: the 0.004893 peak before it landed at calendar sd 0.1047, BELOW
+    # today's 0.1085, so the gap moves on its own at constant dispersion.
+    # Dividing by sd makes the bound track the thing that drives it: |gap|/sd
+    # ran 0.0006-0.0617 across all three series over those 51 books, so 0.25
+    # keeps 4.05x on the worst observed instead of 1.21x. It still catches what
+    # the absolute bound was written for, because an annualisation or compounding
     # mismatch is an error proportional to the CAGR (tenths) rather than to the
     # calendar spread (hundredths) — the mutation tests in this file's history
     # confirm it fails on exactly those. The range check above stays as the
