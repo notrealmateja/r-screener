@@ -793,8 +793,8 @@
       }
     },
     "ggplot2": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "description": {
         "Package": "ggplot2",
         "Title": "Create Elegant Data Visualisations Using the Grammar of Graphics",
@@ -820,9 +820,9 @@
         "Packaged": "2026-12-02 08:50:17 UTC; thomas",
         "Author": "Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),\n  Winston Chang [aut] (ORCID: <https://orcid.org/0000-0002-1576-2126>),\n  Lionel Henry [aut],\n  Thomas Lin Pedersen [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Kohske Takahashi [aut],\n  Claus Wilke [aut] (ORCID: <https://orcid.org/0000-0002-7470-9261>),\n  Kara Woo [aut] (ORCID: <https://orcid.org/0000-0002-5125-4188>),\n  Hiroaki Yutani [aut] (ORCID: <https://orcid.org/0000-0002-3385-7233>),\n  Dewey Dunnington [aut] (ORCID: <https://orcid.org/0000-0002-9415-4582>),\n  Teun van den Brand [aut] (ORCID:\n    <https://orcid.org/0000-0002-9335-7468>),\n  Posit, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-03 13:50:12 UTC",
-        "Built": "R 4.4.0; ; 2026-12-03 21:07:26 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-04 03:47:03 UTC; unix"
       }
     },
     "glue": {
@@ -2340,8 +2340,8 @@
       }
     },
     "watcher": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "description": {
         "Type": "Package",
         "Package": "watcher",
@@ -2367,9 +2367,9 @@
         "Packaged": "2026-12-02 11:45:27 UTC; cg334",
         "Author": "Charlie Gao [aut, cre] (ORCID: <https://orcid.org/0000-0002-0750-061X>),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  Enrico M. Crisostomo [cph] (libfswatch library),\n  Alan Dipert [cph] (libfswatch library)",
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-03 04:00:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-03 21:07:03 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-04 03:44:19 UTC; unix"
       }
     },
     "withr": {
@@ -2571,88 +2571,88 @@
   },
   "files": {
     "app.R": {
-      "checksum": "4de072e6e71e82bce3fd634b82a26c35"
+      "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "13be53947f57c451317d8201d515cab3"
+      "checksum": "865918b15871a0fff4e39b61e076f7b6"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "0e4fb087b255e5fa4ed2b4b83db4a940"
+      "checksum": "410f5a5482a16b35aa22e87685b54eaa"
     },
     "backtest_equity.csv": {
-      "checksum": "5d1f6544293a2bfd57b8a71b820f5e01"
+      "checksum": "fdd1965658d4daa996edcea93ef0eaef"
     },
     "backtest_headline.csv": {
-      "checksum": "c1caad9a043927da8d5665fa8e9cc75e"
+      "checksum": "0923b46cc248193714c37ab468c8d214"
     },
     "backtest_ic.csv": {
-      "checksum": "7d484b763988698b1d8253604d82a7f6"
+      "checksum": "4ff18903824ccc0d5da58d9527300301"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "11c4904a8ceaf304ba7ae3bbdda946a8"
+      "checksum": "a7c7b9107b43ae376628e44031b22033"
     },
     "backtest_summary.csv": {
-      "checksum": "84874cfd0ce0fe8b5e573d31bd9987e1"
+      "checksum": "e306bdfbfd8e0cc46362698c40942dd0"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "6725d21fe64be4879f9e2c0e0301028d"
+      "checksum": "e2565850857575cccc242642e417d17a"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "db481ae74dac2bcd132174e278646314"
+      "checksum": "db71b2a2862e36327b6ea80c9a770c6e"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "a8563c6a913e94e16864f360e3b2bdaf"
+      "checksum": "2a871bd52fc3d9bc49cbd8213b4f029b"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "9d028b5bc466988fe198d4041759bbf0"
+      "checksum": "e1c7ecc5ff769272e111056bc996318d"
     },
     "meta.rds": {
-      "checksum": "6725d21fe64be4879f9e2c0e0301028d"
+      "checksum": "e2565850857575cccc242642e417d17a"
     },
     "price_history.csv": {
-      "checksum": "54efa8f01cf3e84aa903da4193f4bfe8"
+      "checksum": "040be89a37ac6eb12260ba32d8adaf9d"
     },
     "reversal_results.csv": {
-      "checksum": "fe9cc2edf7c6c09f657ea054d42b32f0"
+      "checksum": "5eaedd3af42b8512fc1e5b8ee12c4ddd"
     },
     "score_history.csv": {
-      "checksum": "3ed2b1e9ac49281871a25176eaa7d21d"
+      "checksum": "8d62e865738a369ab486fc02452061b9"
     },
     "sec_filings.csv": {
-      "checksum": "67bcb87f3cf110eccf114c73abf208ac"
+      "checksum": "f3cd09c77dc81cf2867d1061322162eb"
     },
     "sector_performance.csv": {
-      "checksum": "371aa67baa0f7be2f15035d4041af0f4"
+      "checksum": "c761749720043e9d9431c38d105fe8b1"
     },
     "stock_news.csv": {
-      "checksum": "5648e5c24ff148b1d31ecd27003f9c27"
+      "checksum": "ae67da7073ed397c8efdbffbae0c01fb"
     },
     "stocktwits_trending.csv": {
-      "checksum": "b12ca878532f5f1e6b5f806a1666dfc6"
+      "checksum": "872160015bb927e36995d698fe9072c2"
     },
     "top15_sweetspot.csv": {
-      "checksum": "72059c88c3c5195c226d54139d7618b6"
+      "checksum": "7c55ee273ea0cbcb17786eeaf9651e80"
     },
     "top15_unicorns.csv": {
-      "checksum": "05dd588f5d4a7e7dbc5cbcd486fd06f6"
+      "checksum": "b6826ea6d5f2163e3f2ff0d0a75ad73f"
     },
     "tv_channels.csv": {
-      "checksum": "f4b9e66b3f19e75fa4a1cd91d8bbdb4e"
+      "checksum": "3e22ec838ffa2c4494e14e24957ff411"
     },
     "wsb_trending.csv": {
-      "checksum": "6d3356918ffe1637db5a0122a3f21858"
+      "checksum": "1dfb573b3565c94f13f75279f3696d3c"
     }
   },
   "users": null
