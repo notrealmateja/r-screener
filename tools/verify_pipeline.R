@@ -627,6 +627,140 @@ if (file.exists(fb_path)) {
   }
 }
 
+
+# ── Return basis ─────────────────────────────────────────────────────────────
+#
+# Below the END PROVENANCE sentinel, where output checks belong.
+#
+# Every return in the pipeline is a ratio of Yahoo's `adjusted` column, so a
+# dividend is carried as return rather than as a price drop the momentum model
+# reads as weakness. `adjusted` itself is not published -- `adj_factor`
+# (adjusted/close) is -- and that is what makes the basis checkable from the
+# published file alone, because
+#     adjusted/lag(adjusted) == (close * f) / (lag(close) * lag(f))
+# so daily_ret must equal the ratio implied by the published close and factor.
+# Measured on the 2026-12-03 book: exact to 6.8e-16 across 142,856 rows, while
+# 53,553 of those rows (37.5%, over 77 of 192 symbols) differ from the
+# price-only ratio. So the identity is NOT satisfied by a close-only series --
+# it has something real to fail against, which a mere column-presence check
+# would not.
+#
+# The levels are the other half of the design: ma20/ma50/ma200/rsi14/bb_* are
+# prices and stay on close, because a dividend-adjusted level is not a number
+# any share ever traded at. bb_mid is the 20-bar mean of close, which pins it:
+# it matches SMA(close) to 2.2e-16 and sits up to 19.1% from SMA(adjusted).
+rb_path <- "data/price_history.csv"
+if (file.exists(rb_path)) {
+  rb <- try(utils::read.csv(rb_path, stringsAsFactors = FALSE), silent = TRUE)
+  if (inherits(rb, "try-error") || nrow(rb) == 0) {
+    problems <- c(problems, "price_history.csv unreadable or empty; basis unchecked")
+  } else if (!"adj_factor" %in% names(rb)) {
+    # Absent means one of two different things and they must not share an
+    # alarm. write_history_or_keep refuses to overwrite a good file with a
+    # short upstream pull and keeps the rows already on disk; such a kept file
+    # predates this column, and failing the run for it would be an alarm that
+    # cannot clear until an unrelated upstream problem resolves. A file this
+    # run actually wrote has no such excuse. The run stamp's mtime separates
+    # the two exactly, so neither case has to be guessed at from dates.
+    kept <- file.exists(stamp) &&
+      !is.na(file.info(rb_path)$mtime) &&
+      file.info(rb_path)$mtime < file.info(stamp)$mtime
+    if (kept)
+      problems <- c(problems, paste("price_history.csv has no adj_factor column",
+        "and was not rewritten this run: a kept file from before the",
+        "total-return basis landed"))
+    else
+      hard <- c(hard, paste("price_history.csv was written this run without an",
+        "adj_factor column: the return basis is no longer recorded in the file"))
+  } else {
+    f  <- suppressWarnings(as.numeric(rb$adj_factor))
+    cl <- suppressWarnings(as.numeric(rb$close))
+    dr <- suppressWarnings(as.numeric(rb$daily_ret))
+    ok <- is.finite(f) & is.finite(cl) & cl > 0 & f > 0
+    o  <- order(rb$symbol, rb$date)
+    sy <- rb$symbol[o]; fo <- f[o]; co <- cl[o]; dro <- dr[o]; oko <- ok[o]
+    prev <- c(FALSE, sy[-1] == sy[-length(sy)])          # same symbol as row above
+    use  <- prev & oko & c(FALSE, oko[-length(oko)]) & is.finite(dro)
+    recon <- (co * fo) / (c(NA, co[-length(co)]) * c(NA, fo[-length(fo)])) - 1
+    use <- use & is.finite(recon)
+    n_id <- sum(use)
+    if (n_id < 1000) {
+      problems <- c(problems, sprintf(
+        "basis identity had only %d usable rows; not checked", n_id))
+    } else {
+      dev <- abs(dro[use] - recon[use])
+      off <- sum(dev > 1e-9)
+      # 1e-9 is ~1e7 times the 6.8e-16 the identity actually achieves, so this
+      # tolerance is loose enough to never fire on float noise and tight
+      # enough that a different basis cannot slip under it.
+      if (off > 0)
+        hard <- c(hard, sprintf(
+          "daily_ret does not match the total-return ratio implied by close and adj_factor on %d of %d rows (worst %.3g): the published returns are not on the basis the file records",
+          off, n_id, max(dev)))
+      # The identity above is satisfied trivially if the factor never moves,
+      # which is what a paywalled or degenerate feed looks like: adjusted
+      # silently equal to close for every name. Dividends are not optional in
+      # a 195-name US universe over three years -- 77 of 195 symbols showed
+      # one on 2026-12-03 -- so a universe-wide absence is a dead feed, not a
+      # market in which nobody paid.
+      # Measured on the FACTOR, not on the published returns. Deriving it from
+      # daily_ret instead reports the wrong cause: if daily_ret were reverted
+      # to a close-only ratio it would stop differing from the price-only one,
+      # and a test phrased over that difference would blame a flat adj_factor
+      # for a change that never touched it. What "dead feed" means is that f
+      # itself never steps, so that is the quantity.
+      fmoved <- tapply(fo[oko], sy[oko],
+                       function(v) diff(range(v)) > 1e-9)
+      n_sym   <- sum(fmoved, na.rm = TRUE)
+      tot_sym <- length(fmoved)
+      if (n_sym == 0)
+        hard <- c(hard, paste("adj_factor is constant within every symbol in",
+          "the history: `adjusted` is not carrying dividends anywhere, so the",
+          "basis is cosmetic and every return is price-only in disguise"))
+      else if (n_sym < 20)
+        problems <- c(problems, sprintf(
+          "adj_factor steps on only %d of %d symbols (77 of 195 on 2026-12-03); the feed may be degrading",
+          n_sym, tot_sym))
+      else if (off == 0)
+        out <- c(out, "", sprintf(
+          "**Return basis:** daily_ret matches close x adj_factor on %d/%d rows; adj_factor steps on %d of %d symbols.",
+          n_id - off, n_id, n_sym, tot_sym))
+    }
+
+    # Levels must still be prices. bb_mid is SMA(close, 20) by construction;
+    # if a level were switched to the adjusted series it would track
+    # SMA(close * f) instead, which on a payer differs by percent, not by
+    # float noise.
+    if (all(c("bb_mid") %in% names(rb))) {
+      bm <- suppressWarnings(as.numeric(rb$bb_mid))[o]
+      sma <- function(v, k = 20) {
+        cs <- cumsum(ifelse(is.finite(v), v, 0))
+        c(rep(NA_real_, k - 1), (cs[k:length(v)] -
+          c(0, cs[seq_len(length(v) - k)])) / k)
+      }
+      worst_c <- 0; worst_a <- 0; nchk <- 0
+      for (s in unique(sy[oko])) {
+        i <- which(sy == s & oko)
+        if (length(i) < 40) next
+        sc <- sma(co[i]); sa <- sma(co[i] * fo[i]); bb <- bm[i]
+        g <- is.finite(sc) & is.finite(sa) & is.finite(bb) & sc > 0 & sa > 0
+        if (!any(g)) next
+        nchk <- nchk + sum(g)
+        worst_c <- max(worst_c, max(abs(bb[g] / sc[g] - 1)))
+        worst_a <- max(worst_a, max(abs(bb[g] / sa[g] - 1)))
+      }
+      if (nchk > 1000) {
+        if (worst_c > 1e-6 && worst_a < worst_c)
+          hard <- c(hard, sprintf(
+            "bb_mid tracks the dividend-adjusted series (rel err %.3g) better than close (%.3g): a price level was moved onto the total-return basis",
+            worst_a, worst_c))
+        else if (worst_c > 1e-6)
+          problems <- c(problems, sprintf(
+            "bb_mid departs from SMA(close, 20) by %.3g, matching neither basis", worst_c))
+      }
+    }
+  }
+}
 if (length(problems) > 0) {
   out <- c(out, sprintf("**%d issue(s):** %s", length(problems),
                         paste(problems, collapse = "; ")))

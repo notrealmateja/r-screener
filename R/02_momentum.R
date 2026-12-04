@@ -131,17 +131,106 @@ run_module2 <- function(tickers = NULL) {
                  "after {format(last_session)}."))
   prices_raw <- prices_raw %>% filter(date <= last_session)
 
+  # ── Basis: returns are TOTAL returns, levels stay raw ──────────────────────
+  #
+  # Every RETURN below comes from Yahoo's `adjusted` column, which this same
+  # tq_get call already returns. Until 2026-12-03 they came from `close`, which
+  # subtracts each dividend from the series on its ex-date and never adds it
+  # back, so the whole model measured price-only return and called it return.
+  #
+  # Measured over this exact window (1095 days, the real 195-name universe, on
+  # 2026-12-02): total minus price-only is MO +44.3pp, VZ +26.6pp, T +22.2pp,
+  # CVX +19.4pp, TROW +16.2pp, UPS +14.1pp, KO +14.1pp, PEP +8.8pp. It is not a
+  # rounding error and it is not uniform, so it does not wash out of a
+  # cross-sectional ranking -- it systematically penalised every dividend payer
+  # against every non-payer.
+  #
+  # And SPY itself is +6.0pp over the same window, so the benchmark leg has to
+  # move with the stock leg. A total-return stock measured against a price-only
+  # index would overstate alpha by BOTH yields, which is a larger error than
+  # the one being fixed.
+  #
+  # LEVELS are deliberately left on `close`: the moving averages, Bollinger
+  # bands, RSI, MACD, ATR and the 52-week range are all statements about where
+  # the price has actually traded, and a dividend-adjusted level is not a price
+  # anyone saw. Nothing compares a level against a return, so the two bases
+  # never meet.
+  if (!"adjusted" %in% names(prices_raw))
+    stop("tq_get returned no `adjusted` column. daily_ret and spy_ret are ",
+         "total returns and have no fallback basis; coalescing onto `close` ",
+         "would silently restore the price-only basis with every gate green. ",
+         "Refusing to run.")
+
+  # What the design actually needs from `adjusted` is that it is a valid
+  # total-return series, which means the factor f = adjusted/close is
+  # PIECEWISE CONSTANT: flat except for one step per ex-dividend date.
+  #
+  # Note what is NOT asserted. An earlier draft of this work required
+  # adjusted == close on the newest bar, on the stated grounds that Yahoo
+  # back-anchors the series there. That is not a vendor contract, it is luck of
+  # timing: measured across the 195-name universe it held exactly for 192 of
+  # 193 fetched symbols and failed persistently for NVDA, whose factor sits at
+  # 0.998404 flat across the whole three years. Worse, 77 of 193 symbols have
+  # had a single-bar adjustment above the 1e-4 threshold that draft used, so it
+  # would have aborted all 195 names on a large share of nights. No bound on
+  # that quantity separates either: the largest legitimate single ex-dividend
+  # step in this universe is FIZZ at 10.63%, which is BIGGER than the whole
+  # cumulative adjustment for a low yielder such as PEP (8.85%) -- and that
+  # cumulative figure is what a genuine back-anchoring failure looks like.
+  #
+  # A constant factor cancels in adjusted/lag(adjusted), so NVDA's offset is
+  # harmless to returns and only the SHAPE of the factor matters. Measured
+  # separation for the test below, measured 2026-12-03: on real data the factor
+  # moves on at most 14 of 750 bars (COST, 12 quarterly dividends plus two
+  # specials) -- 1.9%, and no symbol exceeds that -- with off-step flatness
+  # 5.1e-07; on a series corrupted by 1bp of drift per bar it moves on
+  # essentially every bar and all 193 are flagged. Where the cut between those
+  # two goes, and why it is not at the measured maximum, is argued below.
+  basis <- prices_raw %>%
+    filter(!is.na(close), !is.na(adjusted), close > 0) %>%
+    group_by(symbol) %>% arrange(date, .by_group = TRUE) %>%
+    mutate(.f = adjusted / close, .step = abs(.f / lag(.f) - 1)) %>%
+    filter(is.finite(.step)) %>%
+    summarize(bars = n(), moved = sum(.step > 1e-5), .groups = "drop") %>%
+    # 15% of bars, not 5%. The measured maximum for a real payer in this
+    # universe is 14 steps in 750 bars (COST: 12 quarterly plus two specials),
+    # 1.9%, but a MONTHLY payer would step 36 times in 750 bars -- 4.8% -- and
+    # a 5% cut would have sat one dividend away from flagging it. A series that
+    # is not a total-return series moves on essentially every bar, so 15%
+    # keeps roughly 3x headroom over a monthly schedule and still sits far
+    # below the ~100% a drifting factor produces.
+    mutate(drifting = bars >= 20 & moved > 0.15 * bars)
+
+  bad_basis <- basis$symbol[basis$drifting]
+  if (length(bad_basis) > 0.20 * max(nrow(basis), 1))
+    stop("The adjustment factor drifts bar to bar on ", length(bad_basis),
+         " of ", nrow(basis), " symbols (", paste(utils::head(bad_basis, 5),
+         collapse = ", "), "). `adjusted` is not a total-return series on this ",
+         "pull, so the returns below would not be returns of anything.")
+  if (length(bad_basis) > 0) {
+    # A handful of odd symbols are dropped, the same treatment incomplete bars
+    # already get, rather than taking the whole universe down with them.
+    message(glue("  Dropped {length(bad_basis)} symbol(s) whose adjustment ",
+                 "factor drifts: {paste(utils::head(bad_basis, 5), collapse = ', ')}."))
+    prices_raw <- prices_raw %>% filter(!symbol %in% bad_basis)
+  }
+
   spy_ret <- prices_raw %>%
-    filter(symbol == "SPY", !is.na(close)) %>%
+    filter(symbol == "SPY", !is.na(close), !is.na(adjusted)) %>%
     arrange(date) %>%
-    transmute(date, spy_ret = (close / lag(close)) - 1)
+    # The adjusted RATIO, never the adjusted level: Yahoo rescales the whole
+    # level series retroactively on each ex-date, so a level is only
+    # comparable within one pull, while the ratio is the realised total return
+    # of the session either way.
+    transmute(date, spy_ret = (adjusted / lag(adjusted)) - 1)
 
   # Yahoo intermittently returns bars with NA OHLC in the middle of a series.
   # Every TTR indicator aborts on those ("Series contains non-leading NAs"),
   # which halted the entire pipeline on ~30% of runs.  Drop incomplete bars
   # per symbol before computing anything.
   prices <- prices_raw %>%
-    filter(symbol != "SPY", !is.na(close), !is.na(high), !is.na(low))
+    filter(symbol != "SPY", !is.na(close), !is.na(high), !is.na(low),
+           !is.na(adjusted))
 
   dropped <- nrow(prices_raw %>% filter(symbol != "SPY")) - nrow(prices)
   if (dropped > 0) message(glue("  Dropped {dropped} incomplete price bars before indicators."))
@@ -184,7 +273,13 @@ run_module2 <- function(tickers = NULL) {
       bb_mid      = safe_calc(TTR::BBands(cbind(close, close, close), n = 20)[, "mavg"], length(close)),
       bb_pct      = (close - bb_lower) / (bb_upper - bb_lower),
       atr14       = safe_calc(ATR(cbind(high, low, close), 14)[, "atr"], length(close)),
-      daily_ret   = (close / lag(close)) - 1,
+      # Total return, from `adjusted`. The levels above stay on `close`.
+      daily_ret   = (adjusted / lag(adjusted)) - 1,
+      # The basis, carried into the published history so that which basis a
+      # stored row is on is a fact in the file rather than something inferred
+      # from the pipeline version that happened to write it. 1 means the name
+      # paid nothing over the window; below 1 means it did.
+      adj_factor  = adjusted / close,
       vol_ratio   = volume / lag(volume),
       vol20       = safe_calc(rollapply(daily_ret, 20, sd, na.rm = TRUE,
                               fill = NA, align = "right") * sqrt(252), length(close))
@@ -538,7 +633,7 @@ run_module2 <- function(tickers = NULL) {
     select(symbol, date, open, high, low, close, volume,
            ma20, ma50, ma200, rsi14, macd_line, macd_signal,
            macd_hist, bb_upper, bb_lower, bb_mid,
-           daily_ret, spy_ret, daily_alpha)
+           daily_ret, spy_ret, daily_alpha, adj_factor)
   wrote_hist <- write_history_or_keep(hist_out, "data/price_history.csv")
 
   message(if (isTRUE(wrote_hist))
