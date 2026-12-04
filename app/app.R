@@ -960,10 +960,35 @@ ui <- fluidPage(
           measured <- if (is.null(h)) "" else sprintf(
             "In out-of-sample testing across %s rebalances%s, the rank information coefficient was %+.3f (t = %.2f), on a universe chosen after the fact. ",
             h$rebalances, span, h$mean_rank_ic, t_show)
-          tags$p(tags$strong("Rankings carry no demonstrated predictive power. "),
+          # The LEAD is derived from the same bar the Methodology tab branches
+          # on, because it is a factual claim and the two must not disagree.
+          # It was the hardcoded sentence "Rankings carry no demonstrated
+          # predictive power", written when the corrected t was 1.35. On the
+          # residual basis it is 2.21, and the Methodology tab now says the
+          # relationship "clears the conventional |t| > 2 bar" -- so the gate
+          # every visitor sees first would have been contradicting the evidence
+          # page it points them to. Two independent statements of one fact is
+          # the same defect this file fixed at 81cfeb1.
+          #
+          # Nothing cautionary is dropped on either branch. Clearing a
+          # conventional bar on 28 overlapping windows over a universe chosen
+          # after the fact is not demonstrated skill, and the sentence says so
+          # in both cases; only the part that asserts a measurement changes.
+          sig_now <- is.finite(t_show) && abs(t_show) >= 2
+          tags$p(tags$strong(if (sig_now)
+                   "Rankings are not forecasts and carry no reliable predictive power. "
+                 else
+                   "Rankings carry no demonstrated predictive power. "),
                  measured,
-                 "That is far too small a sample, over far too short a period, to establish ",
-                 "a reliable relationship to forward returns. Stocks are labelled by score ",
+                 if (sig_now)
+                   paste("That clears the conventional significance bar, but on a sample",
+                         "far too small and a period far too short to establish a reliable",
+                         "relationship to forward returns, with forward windows that",
+                         "overlap heavily and a bucket ordering that is not monotonic.")
+                 else
+                   paste("That is far too small a sample, over far too short a period, to",
+                         "establish a reliable relationship to forward returns."),
+                 " Stocks are labelled by score ",
                  "band — Very Strong through Very Weak — describing where they sit in the ",
                  "model's own distribution. They are not forecasts, not endorsements, and ",
                  "not a basis for any investment decision. The Methodology tab shows the ",
@@ -3631,6 +3656,54 @@ server <- function(input, output, session) {
       # One line, and the condition the positive way round: a leading `else` on
       # its own line is a parse error wherever this block is lifted out and
       # evaluated, which the suite does in three places.
+      # WHICH QUANTITY these figures are on, stated on both sides of the
+      # verdict for the same reason overlap_note is: a reader cannot tell a
+      # beta-hedged return from a raw excess return by looking at it, and until
+      # 2026-12-04 this page called the second one the first.
+      #
+      # The walk-forward scored its formation window on raw excess vs SPY while
+      # the live model ranked on the beta-adjusted residual, because all three
+      # callers dropped the two columns the adjustment needed and the test for
+      # them could not fail. The page meanwhile reported the outcome as
+      # "risk-adjusted excess return". Both legs are now on the residual, and
+      # the unhedged figure is published beside it rather than in place of it.
+      q1_ex <- num_or_na(if ("q1_ann_excess" %in% names(h)) h$q1_ann_excess else NA)
+      q5_ex <- num_or_na(if ("q5_ann_excess" %in% names(h)) h$q5_ann_excess else NA)
+      # Read from the BOOK, not asserted in prose.
+      #
+      # Every backtest call in the nightly is wrapped in a tryCatch that only
+      # message()s, and the copy step ships data/ regardless, so a backtest
+      # that refuses to run leaves YESTERDAY's CSVs in place and the job stays
+      # green. A page that states the basis in prose would then describe a
+      # pre-fix raw-excess book as risk-adjusted -- the same falsehood this fix
+      # removes, reintroduced by a stale file. So the sentence is chosen by the
+      # column the producer wrote, and a book without it says so.
+      fb <- if ("forward_basis" %in% names(h))
+              as.character(h$forward_basis)[1] else NA_character_
+      on_resid <- identical(fb, "beta_adjusted_residual")
+      basis_note <- if (!on_resid) tags$p(
+        tags$strong("What is being measured. "),
+        "This book does not record its basis",
+        if (is.na(fb)) "" else sprintf(" (it reports %s)", fb),
+        ", which means it predates 2026-12-04 and its figures are ",
+        tags$strong("raw excess return over SPY"),
+        ", not the beta-adjusted residual the live score ranks on. A backtest ",
+        "failure is non-fatal in the nightly and the previous book is shipped ",
+        "unchanged, so this is what a skipped validation looks like. Treat the ",
+        "numbers above as measuring a quantity the screener does not rank on.")
+      else tags$p(
+        tags$strong("What is being measured. "),
+        "Both legs are on the ", tags$strong("beta-adjusted residual"),
+        sprintf(" \u2014 the return left after removing beta \u00d7 SPY, with beta fitted inside the %d-day formation window and then held fixed across the forward window, so nothing from the future enters it. ",
+                if (is.finite(num_or_na(h$formation_days))) as.integer(h$formation_days) else 126L),
+        "That is the quantity the live score ranks on, which is the point: a ",
+        "backtest on raw excess rewards a name for carrying market risk while ",
+        "the market rises, and would be validating a metric this screener does ",
+        "not use.",
+        if (is.finite(q1_ex) && is.finite(q5_ex))
+          sprintf(" Unhedged against SPY the same two buckets return %+.1f%% and %+.1f%% a year; those are what a holder earned without the hedge, and they are reported here rather than in place of the figures above.",
+                  100 * q1_ex, 100 * q5_ex)
+        else NULL)
       ic_neff <- if (ic_floored || is.na(ic_vif) || ic_vif <= 0) NA_real_ else h$rebalances / ic_vif
       overlap_note <- if (ic_corr && ic_floored)
         # The floor bound, so there is no effective-sample reduction and no
@@ -3715,11 +3788,12 @@ server <- function(input, output, session) {
         div(class="callout",
           div(class="ct","How to read this"),
           tags$p(tags$strong("The spread is encouraging; the significance is not. "),
-            sprintf("Top-quintile names returned %s annualised excess return against %s for the bottom quintile, but the mean rank information coefficient is %+.3f with a t-statistic of %.2f.",
+            sprintf("Top-quintile names returned %s annualised beta-adjusted return against %s for the bottom quintile, but the mean rank information coefficient is %+.3f with a t-statistic of %.2f.",
                     pct(h$q1_ann_alpha,1), pct(h$q5_ann_alpha,1), h$mean_rank_ic, ic_t_used)),
           tags$p("A t-statistic below 2 means that relationship is not statistically ",
                  "distinguishable from zero. With ", h$rebalances, " rebalances there is not ",
                  "enough independent evidence to claim the score has genuine predictive skill."),
+          basis_note,
           overlap_note,
           if (!isTRUE(h$monotonic)) tags$p(tags$strong("Bucket ordering is not monotonic. "),
             "Alpha does not decline cleanly from Q1 to Q5, which is what you would expect ",
@@ -3734,6 +3808,7 @@ server <- function(input, output, session) {
           # exactly when a reader most needs to know how the threshold was
           # measured, and the previous version of this branch was a single
           # unqualified sentence -- the caveats existed only on the other side.
+          basis_note,
           overlap_note,
           if (!isTRUE(h$monotonic)) tags$p(tags$strong("Bucket ordering is still not monotonic. "),
             "Alpha does not decline cleanly from Q1 to Q5. A significant mean IC with a ",
@@ -4099,10 +4174,33 @@ server <- function(input, output, session) {
                       "The flag is set, but no window reports a usable t-statistic to quote."
                     else local({
                       ex <- bt_reversal[i, ]
-                      sprintf(paste0("The %d-day formation window reaches t = %+.2f, past the ",
-                                     "%.1f bar. That is one window of %d, and it is worth ",
-                                     "pursuing rather than acting on."),
-                              ex$formation_days, rev_tuse[i], REV_BAR, n_win)
+                      # WHICH DIRECTION, derived from the sign rather than left
+                      # to the section title. This section is called "Testing
+                      # the opposite hypothesis", so an unqualified "a window
+                      # clears the bar" reads as reversal confirmed. On the
+                      # residual basis the sign came out POSITIVE, which is
+                      # evidence for the momentum premise the score is built
+                      # on -- the exact opposite reading. A sentence that is
+                      # direction-agnostic beside a table whose own Effect
+                      # column says "momentum" is how that inversion would
+                      # have shipped.
+                      up <- isTRUE(ex$mean_ic > 0)
+                      tagList(
+                        sprintf(paste0("The %d-day formation window reaches t = %+.2f, past the ",
+                                       "%.1f bar, with a mean IC of %+.4f. "),
+                                ex$formation_days, rev_tuse[i], REV_BAR, ex$mean_ic),
+                        if (up)
+                          tagList("The sign is ", tags$strong("positive"),
+                                  ", so this is not evidence of reversal: it points the ",
+                                  "same way as the momentum premise the score is built ",
+                                  "on, and the hypothesis this section set out to test ",
+                                  "is the one being rejected. ")
+                        else
+                          tagList("The sign is ", tags$strong("negative"),
+                                  ", the reversal direction, so this window does support ",
+                                  "the hypothesis under test. "),
+                        sprintf("That is one window of %d, and it is worth pursuing rather than acting on.",
+                                n_win))
                     }))
                 }),
                 rev_multi_note,

@@ -315,11 +315,10 @@ run_module2 <- function(tickers = NULL) {
       # We compute it post-hoc in the summary below using lm per group
     )
 
-  compute_beta <- function(stock_ret, bench_ret) {
-    ok <- !is.na(stock_ret) & !is.na(bench_ret)
-    if (sum(ok) < 20) return(NA_real_)
-    coef(lm(stock_ret[ok] ~ bench_ret[ok]))[2]
-  }
+  # compute_beta now lives in R/00_utils.R, sourced above, so the backtest
+  # re-estimates beta with the SAME estimator this model scores on. It was a
+  # local closure here and a different formula there; see the note on the
+  # shared function for why one of them had to go.
 
   today <- max(tech$date, na.rm = TRUE)
   d1m   <- today - 30
@@ -472,6 +471,59 @@ run_module2 <- function(tickers = NULL) {
   write_csv(alpha_history, history_path)
   message(glue("alpha_history.csv now has {nrow(alpha_history)} rows across ",
                "{n_distinct(alpha_history$date)} trading days."))
+
+  # ── The SPY leg, stored once per DATE instead of once per row ──────────────
+  #
+  # The backtest has to re-estimate beta inside each formation window, which
+  # needs daily_ret and spy_ret. alpha_history carries neither, and widening it
+  # is the obvious fix and the wrong one twice over. First, its reader above
+  # does select(any_of(c("date","symbol","daily_alpha"))), so an added column is
+  # silently dropped on the next read. Second, the three-column schema is a
+  # deliberate size decision -- the seven columns it used to carry were 70% of a
+  # file that is rewritten and committed every single day.
+  #
+  # spy_ret takes ONE value per date. Stored beside every symbol it would be
+  # 148,128 copies of 751 numbers; stored per date it is 751 rows. And the stock
+  # leg does not need storing at all, because daily_alpha is DEFINED as
+  # daily_ret - spy_ret a few hundred lines above, so
+  #     daily_ret == daily_alpha + spy_ret
+  # recovers it exactly. Verified on the 2026-12-03 book across 142,779 rows:
+  # largest deviation 5.6e-17, zero rows off by more than 1e-12. An identity,
+  # not an approximation.
+  #
+  # Merged and kept exactly like alpha_history so the two files stay the same
+  # depth. If they ever drift the backtest refuses to run rather than scoring
+  # the window it can cover -- see load_alpha_history in R/05_backtest.R.
+  spy_history_path <- "data/spy_history.csv"
+  spy_window <- spy_ret %>%
+    filter(!is.na(spy_ret)) %>%
+    mutate(date = as.Date(date)) %>%
+    distinct(date, spy_ret)
+
+  # One date must mean one benchmark return. If a pull ever yields two, the
+  # join in the backtest would silently multiply rows and every beta after it
+  # would be fitted on duplicated observations.
+  if (anyDuplicated(spy_window$date))
+    stop("spy_ret has more than one value on ", sum(duplicated(spy_window$date)),
+         " date(s); the benchmark series must be one row per date.")
+
+  spy_window <- spy_window %>% mutate(symbol = "SPY") %>%
+    select(date, symbol, spy_ret)
+
+  spy_existing <- if (file.exists(spy_history_path))
+    tryCatch(read_csv(spy_history_path, show_col_types = FALSE) %>%
+               mutate(date = as.Date(date)) %>%
+               select(any_of(c("date", "symbol", "spy_ret"))),
+             error = function(e) NULL) else NULL
+  if (!is.null(spy_existing) &&
+      !all(c("date", "symbol", "spy_ret") %in% names(spy_existing)))
+    spy_existing <- NULL
+
+  spy_hist_out <- merge_history(spy_existing, spy_window,
+                               keep_days = HISTORY_KEEP_DAYS)
+  write_csv(spy_hist_out, spy_history_path)
+  message(glue("spy_history.csv now has {nrow(spy_hist_out)} dates ",
+               "({min(spy_hist_out$date)} to {max(spy_hist_out$date)})."))
 
   # ── 6. Compute compounding rolling alpha metrics from full history ─────────
   message("Computing compounding alpha metrics from full history...")

@@ -47,6 +47,14 @@
 suppressMessages(library(readr))
 files <- c("data/master_scored.csv","data/top15_sweetspot.csv",
            "data/top15_unicorns.csv","data/alpha_history.csv",
+           # The benchmark leg. The walk-forward re-estimates beta inside each
+           # formation window and refuses to run without this file -- but that
+           # refusal is a stop() inside a tryCatch in the nightly, which only
+           # message()s, and the copy step ships data/ regardless. So the
+           # absence of this file does not fail anything on its own; it just
+           # silently leaves yesterday's backtest in place. Listing it here is
+           # what makes it visible.
+           "data/spy_history.csv",
            "data/price_history.csv",
            "data/market_news.csv","data/earnings_calendar.csv",
            "data/wsb_trending.csv","data/stocktwits_trending.csv",
@@ -69,6 +77,9 @@ problems <- character(0)
 CORE <- c("data/master_scored.csv", "data/top15_sweetspot.csv",
           "data/top15_unicorns.csv", "data/price_history.csv",
           "data/macro_data.csv")
+# Not in CORE: the app runs without a backtest, so a missing benchmark leg must
+# not take the whole deploy down. It is reported below instead, next to the
+# basis of the book it would have produced.
 hard <- character(0)
 for (f in files) {
   if (!file.exists(f)) {
@@ -758,6 +769,80 @@ if (file.exists(rb_path)) {
           problems <- c(problems, sprintf(
             "bb_mid departs from SMA(close, 20) by %.3g, matching neither basis", worst_c))
       }
+    }
+  }
+}
+
+# ── Backtest basis ───────────────────────────────────────────────────────────
+#
+# Below the END PROVENANCE sentinel, where output checks belong.
+#
+# Until 2026-12-04 the walk-forward scored its formation window on raw excess
+# vs SPY while the live model ranked on the beta-adjusted residual: all three
+# callers that read alpha_history dropped daily_ret and spy_ret, so
+# score_formation's test for them was never true and the branch was dead. The
+# site reported the result as "risk-adjusted excess return" and published a
+# negative verdict about a quantity the backtest had never measured.
+#
+# The reason this needs a check HERE rather than a stop() in the producer is
+# that a stop() in the producer does not stop anything. Every backtest call in
+# daily-update.yml is wrapped in a tryCatch that only message()s, and the copy
+# step ships data/ whether or not they ran. A refusal therefore leaves
+# YESTERDAY's book on disk and the job green -- so the failure mode is not a
+# wrong number, it is a correct number from the wrong vintage, which is exactly
+# what a presence check cannot see.
+#
+# forward_basis is the producer's own statement of what it measured. Absent
+# means a pre-fix book.
+bb_path <- "data/backtest_headline.csv"
+if (file.exists(bb_path)) {
+  bb <- try(utils::read.csv(bb_path, stringsAsFactors = FALSE), silent = TRUE)
+  if (inherits(bb, "try-error") || nrow(bb) == 0) {
+    problems <- c(problems, "backtest_headline.csv unreadable or empty; basis unchecked")
+  } else {
+    fb <- if ("forward_basis" %in% names(bb)) as.character(bb$forward_basis)[1] else NA_character_
+    # Did THIS run write it? Same mtime comparison the provenance block uses.
+    bb_fresh <- file.exists(stamp) && !is.na(file.info(bb_path)$mtime) &&
+      file.info(bb_path)$mtime >= file.info(stamp)$mtime
+    if (identical(fb, "beta_adjusted_residual")) {
+      # The basis is claimed. Check the claim is not vacuous: the hedged and
+      # unhedged figures must be present AND different, because they coincide
+      # only if beta is 1 for every bucket, which no real book produces.
+      need <- c("q1_ann_alpha", "q5_ann_alpha", "q1_ann_excess", "q5_ann_excess")
+      if (!all(need %in% names(bb))) {
+        hard <- c(hard, paste("backtest_headline.csv claims the residual basis but is",
+          "missing", paste(setdiff(need, names(bb)), collapse = ", "),
+          "-- the claim cannot be checked against anything"))
+      } else {
+        d1 <- suppressWarnings(as.numeric(bb$q1_ann_alpha[1]) - as.numeric(bb$q1_ann_excess[1]))
+        d5 <- suppressWarnings(as.numeric(bb$q5_ann_alpha[1]) - as.numeric(bb$q5_ann_excess[1]))
+        if (!is.finite(d1) || !is.finite(d5)) {
+          problems <- c(problems, "backtest basis figures are not both finite; difference unchecked")
+        } else if (abs(d1) < 1e-9 && abs(d5) < 1e-9) {
+          hard <- c(hard, paste("backtest_headline.csv says forward_basis is the",
+            "beta-adjusted residual, but the hedged and unhedged returns are",
+            "identical in both the top and bottom bucket -- the label is set and",
+            "the hedge was not applied"))
+        } else {
+          out <- c(out, "", sprintf(
+            "**Backtest basis:** beta-adjusted residual; hedging moves the top bucket %+.2fpp and the bottom %+.2fpp a year.",
+            100 * d1, 100 * d5))
+        }
+      }
+    } else if (bb_fresh) {
+      hard <- c(hard, sprintf(paste("backtest_headline.csv was written this run with",
+        "forward_basis = %s. The walk-forward must score the same quantity the",
+        "live model ranks on, or the page's risk-adjusted claim is about a",
+        "measurement nobody made."), if (is.na(fb)) "absent" else fb))
+    } else {
+      # Not rewritten this run: the backtest was skipped and this is the
+      # previous book. Reported, not fatal -- the app reads forward_basis and
+      # describes a pre-fix book honestly, and a validation failure is not
+      # allowed to block the data refresh. Self-clearing once a run produces a
+      # book of its own.
+      problems <- c(problems, paste("backtest_headline.csv records no residual basis",
+        "and was not rewritten this run: the published walk-forward is a pre-2026-12-04",
+        "vintage measured on raw excess. The page says so, but the backtest is stale"))
     }
   }
 }

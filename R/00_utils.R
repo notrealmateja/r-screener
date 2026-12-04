@@ -25,6 +25,37 @@
 CA_MOVE_FLOOR    <- 0.50   # only examine bars that moved at least this much
 CA_FWD_TOLERANCE <- 0.30   # |log(price ratio) + log(volume ratio)| for a forward split
 
+# ── One beta estimator, shared by the live model and the backtest ────────────
+#
+# This existed twice. R/02_momentum.R fitted coef(lm(y ~ x))[2] over the rows
+# where both legs are present; R/05_backtest.R computed
+#     cov(y, x, use = "complete.obs") / var(x, na.rm = TRUE)
+# whose numerator and denominator are taken over DIFFERENT row sets -- the
+# denominator keeps dates where the stock return is missing but SPY's is not.
+# On the 2026-12-03 book that gap is 5 rows in 142,974 and the two formulas
+# agree to 2.2e-15 across all 190 symbols, so it was a latent inconsistency
+# rather than a live error.
+#
+# It is extracted here anyway, because the defect this commit repairs was
+# exactly two code paths disagreeing about what the model scores, and the only
+# durable guarantee that they cannot drift apart again is that there is one
+# estimator rather than two that must be kept in step by hand.
+#
+# cov(y, x) / var(x) over the common subset IS the OLS slope with an intercept,
+# so this is the live formula, not a cheaper approximation of it. is.finite()
+# rather than !is.na(): an infinite return propagates through cov() to a NaN
+# beta, which would then be compared against thresholds as though it were a
+# number.
+compute_beta <- function(stock_ret, bench_ret, min_obs = 20L) {
+  ok <- is.finite(stock_ret) & is.finite(bench_ret)
+  if (sum(ok) < min_obs) return(NA_real_)
+  y <- stock_ret[ok]; x <- bench_ret[ok]
+  vx <- stats::var(x)
+  if (!is.finite(vx) || vx <= 0) return(NA_real_)
+  b <- stats::cov(y, x) / vx
+  if (is.finite(b)) b else NA_real_
+}
+
 corporate_action <- function(daily_ret, vol_ratio) {
   big <- !is.na(daily_ret) & abs(daily_ret) >= CA_MOVE_FLOOR &
          !is.na(vol_ratio) & vol_ratio > 0
