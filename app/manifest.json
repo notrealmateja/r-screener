@@ -115,12 +115,12 @@
       }
     },
     "S7": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "S7",
         "Title": "An Object Oriented System Meant to Become a Successor to S3 and\nS4",
-        "Version": "1.0.0",
+        "Version": "1.0.1",
         "Authors@R": "c(\n    person(\"Object-Oriented Programming Working Group\", role = \"cph\"),\n    person(\"Davis\", \"Vaughan\", role = \"aut\"),\n    person(\"Jim\", \"Hester\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-2739-7082\")),\n    person(\"Tomasz\", \"Kalinowski\", role = \"aut\"),\n    person(\"Will\", \"Landau\", role = \"aut\"),\n    person(\"Michael\", \"Lawrence\", role = \"aut\"),\n    person(\"Martin\", \"Maechler\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-8685-9910\")),\n    person(\"Luke\", \"Tierney\", role = \"aut\"),\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0003-4757-117X\"))\n  )",
         "Description": "A new object oriented programming system designed to be a\n    successor to S3 and S4. It includes formal class, generic, and method\n    specification, and a limited form of multiple dispatch. It has been\n    designed and implemented collaboratively by the R Consortium\n    Object-Oriented Programming Working Group, which includes\n    representatives from R-Core, 'Bioconductor', 'Posit'/'tidyverse', and\n    the wider R community.",
         "License": "MIT + file LICENSE",
@@ -138,12 +138,12 @@
         "Encoding": "UTF-8",
         "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-16 14:24:07 UTC; hadleywickham",
+        "Packaged": "2026-12-04 19:49:01 UTC; hadleywickham",
         "Author": "Object-Oriented Programming Working Group [cph],\n  Davis Vaughan [aut],\n  Jim Hester [aut] (ORCID: <https://orcid.org/0000-0002-2739-7082>),\n  Tomasz Kalinowski [aut],\n  Will Landau [aut],\n  Michael Lawrence [aut],\n  Martin Maechler [aut] (ORCID: <https://orcid.org/0000-0002-8685-9910>),\n  Luke Tierney [aut],\n  Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-11-19 08:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-11-20 03:38:50 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-04 23:10:13 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-05 03:00:29 UTC; unix"
       }
     },
     "TTR": {
@@ -2574,85 +2574,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "865918b15871a0fff4e39b61e076f7b6"
+      "checksum": "eed0bc4cad4073384c81423e606f1572"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "410f5a5482a16b35aa22e87685b54eaa"
+      "checksum": "2a22c6b230e04903ff228a306d1a4467"
     },
     "backtest_equity.csv": {
-      "checksum": "fdd1965658d4daa996edcea93ef0eaef"
+      "checksum": "686b039c7ed8cedd6421a29ddfc57e64"
     },
     "backtest_headline.csv": {
-      "checksum": "0923b46cc248193714c37ab468c8d214"
+      "checksum": "6e7e1d74accedf272ef64c646f4fbd36"
     },
     "backtest_ic.csv": {
-      "checksum": "4ff18903824ccc0d5da58d9527300301"
+      "checksum": "4564b0a58f8372c883bcfddae82f958f"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "a7c7b9107b43ae376628e44031b22033"
+      "checksum": "45af3338d46975be40d791e64a49c471"
     },
     "backtest_summary.csv": {
-      "checksum": "e306bdfbfd8e0cc46362698c40942dd0"
+      "checksum": "427726ca14f1969c0629c07110acd165"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "e2565850857575cccc242642e417d17a"
+      "checksum": "fe912b2c7059d4903a313796902d1579"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "db71b2a2862e36327b6ea80c9a770c6e"
+      "checksum": "ec9c6f89869bf300a1703a960089a71f"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "2a871bd52fc3d9bc49cbd8213b4f029b"
+      "checksum": "561910366ba77e2181a4a74dd82cb20f"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "e1c7ecc5ff769272e111056bc996318d"
+      "checksum": "7a8cf7af17aa4fb8b7787ff7dbbb9dec"
     },
     "meta.rds": {
-      "checksum": "e2565850857575cccc242642e417d17a"
+      "checksum": "fe912b2c7059d4903a313796902d1579"
     },
     "price_history.csv": {
-      "checksum": "040be89a37ac6eb12260ba32d8adaf9d"
+      "checksum": "c04aa1fb3b61d79d1c6e32ab7ea32dbd"
     },
     "reversal_results.csv": {
-      "checksum": "5eaedd3af42b8512fc1e5b8ee12c4ddd"
+      "checksum": "e28bdd9a58bb82b60023350905d7f497"
     },
     "score_history.csv": {
-      "checksum": "8d62e865738a369ab486fc02452061b9"
+      "checksum": "add51ce773bb0f463886a12429e418b7"
     },
     "sec_filings.csv": {
-      "checksum": "f3cd09c77dc81cf2867d1061322162eb"
+      "checksum": "4251f2d6a61f99a4431ecf7f87039044"
     },
     "sector_performance.csv": {
-      "checksum": "c761749720043e9d9431c38d105fe8b1"
+      "checksum": "c900a434839d84e2f5499c8c2959533b"
     },
     "stock_news.csv": {
-      "checksum": "ae67da7073ed397c8efdbffbae0c01fb"
+      "checksum": "3e3ca7e5ded4c50c93f5cb210991638b"
     },
     "stocktwits_trending.csv": {
-      "checksum": "872160015bb927e36995d698fe9072c2"
+      "checksum": "ec83a4415dd424c33330c16abc115501"
     },
     "top15_sweetspot.csv": {
-      "checksum": "7c55ee273ea0cbcb17786eeaf9651e80"
+      "checksum": "9856e3fa35f97a8546a954c24a8f3b91"
     },
     "top15_unicorns.csv": {
-      "checksum": "b6826ea6d5f2163e3f2ff0d0a75ad73f"
+      "checksum": "fc31d0f2b79b0d63435287a3be89519c"
     },
     "tv_channels.csv": {
-      "checksum": "3e22ec838ffa2c4494e14e24957ff411"
+      "checksum": "8f916cd3012f170e6961f39300824bc4"
     },
     "wsb_trending.csv": {
-      "checksum": "1dfb573b3565c94f13f75279f3696d3c"
+      "checksum": "08a08074822c29be6771a85d3f641bf2"
     }
   },
   "users": null
