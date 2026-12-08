@@ -255,3 +255,117 @@ test_that("the push is never forced and never silenced", {
   # neither pipeline produced.
   expect_false(grepl("git merge|git pull(?!\\s+--rebase)", code, perl = TRUE))
 })
+
+# -- The self-heal test-repo-hygiene.R relies on ------------------------------
+#
+# The same step removes a stale nested app/app/ tree before it commits, and
+# test-repo-hygiene.R's stray-output sweep exempts app/app/ for that reason
+# alone (SELF_HEALED_PREFIXES, in helper-setup.R): flagging it there would fail
+# the unit-test step and skip this one. So the exemption is only safe while
+# this step really does take the tree off main, and that is checked by running
+# the step, not by reading it. The tree has to leave both the commit and the
+# disk. The step's pair, `git rm --cached` then `rm -rf`, does that; so does
+# `rm -rf` with the `git add -u -- data app` further down, or a plain `git rm`.
+# `git rm --cached` alone does not: it leaves the files on disk, and on a night
+# another push lands first, the rebase after the rejected push refuses to
+# overwrite them, so the step fails and publishes nothing. A text match on
+# either line would fail some working rewrite and pass some broken one. Once
+# the list no longer names app/app/, this block skips.
+
+test_that("a tracked app/app/ tree does not survive the step", {
+  skip_if_not("app/app/" %in% SELF_HEALED_PREFIXES,
+              "app/app/ is no longer exempt from the stray-output sweep")
+  skip_if_not(have_tools(), "needs git, bash and python3")
+  run <- commit_step_run()
+
+  # The step meets the tree in more than one state, and runs here in each.
+  # - On a night the modules finish, the "Run data pipeline" step has already
+  #   deleted every CSV under app/ that APP_FILES does not name, at any depth:
+  #   the tree's CSVs are gone from disk but still tracked, and its other files
+  #   are still there. That run uses the tree e4e87f0 committed, the only one
+  #   ever on main.
+  # - On a night the pipeline died before that cleanup, or the cleanup refused
+  #   to run because APP_FILES looked truncated, the whole tree is on disk.
+  #   That run uses a deeper tree of nothing but CSVs. No such tree was ever
+  #   committed, but the heal takes the whole subtree, and between the two
+  #   trees no file is on disk in both states.
+  # Each runs once with main left alone and once with another push landing
+  # first, which sends the step through its rebase-and-retry path.
+  trees <- list(
+    cleaned = c("app/app/fundamentals_scored.csv", "app/app/master_scored.csv",
+                "app/app/meta.rds", "app/app/top15_sweetspot.csv",
+                "app/app/top15_unicorns.csv"),
+    uncleaned = c("app/app/fundamentals_scored.csv", "app/app/data/x.csv"))
+  roots <- character(0)
+  on.exit(unlink(roots, recursive = TRUE), add = TRUE)
+
+  for (cleaned in c(TRUE, FALSE)) for (raced in c(FALSE, TRUE)) {
+    state <- paste0(if (cleaned) "after the pipeline's CSV cleanup" else
+                      "with the pipeline's cleanup never run",
+                    if (raced) ", another push landing first" else
+                      ", main left alone")
+    tree <- trees[[if (cleaned) "cleaned" else "uncleaned"]]
+    s <- scratch_remote()
+    roots <- c(roots, s$root)
+
+    # The stale tree, already on main. Beside it, one file for every path the
+    # step's explicit `git add` names, as on the runner: a name that matches
+    # nothing can fail that whole add, which then stages nothing and leaves
+    # only `git add -u` under test.
+    files <- c(tree, "data/alpha_history.csv", "data/av_cache.csv",
+               "data/polygon_cache.csv", "data/meta.rds",
+               "app/master_scored.csv", "app/meta.rds", "app/data/meta.rds",
+               "app/manifest.json")
+    r <- s$run_in(s$runner, paste(
+      paste(c("mkdir -p", shQuote(unique(dirname(files)))), collapse = " "),
+      paste0("printf 'x\\n' > ", shQuote(files), collapse = " && "),
+      "git add -A",
+      "git commit -qm stale",
+      "git push -q",
+      sep = " && "))
+    expect_equal(r$status, 0L, info = paste0(state, ": ", r$text))
+    main_tree <- function()
+      s$run_in(s$bare, "git ls-tree -r --name-only main")$text
+    # Positive control: "app/app/ is not on main" passes for free on a fixture
+    # that never put it there.
+    expect_match(main_tree(), tree[length(tree)], fixed = TRUE, info = state)
+
+    if (cleaned) {
+      csvs <- list.files(file.path(s$runner, "app", "app"), pattern = "\\.csv$",
+                         recursive = TRUE, full.names = TRUE)
+      # Positive controls: the cleanup had the tree's CSVs to remove, and did.
+      expect_length(csvs, sum(grepl("\\.csv$", tree)))
+      unlink(csvs)
+      expect_false(any(file.exists(csvs)), info = state)
+    }
+    if (raced) {
+      r <- s$run_in(s$other, paste(
+        "git pull -q --ff-only",
+        'printf "y\\n" >> app/app.R',
+        'git commit -qam "code change"',
+        "git push -q",
+        sep = " && "))
+      expect_equal(r$status, 0L, info = paste0(state, ": ", r$text))
+    }
+
+    s$run_in(s$runner, 'printf "2026-11-02,2\\n" >> data/price_history.csv')
+    res <- with_wd(s$runner, s$exec_step(run))
+    expect_equal(res$status, 0L, info = paste0(state, ": ", res$text))
+
+    # The step published, so the absence below is not a step that did nothing.
+    expect_match(s$remote_file("data/price_history.csv"), "2026-11-02,2",
+                 info = state)
+    if (raced)
+      expect_match(s$remote_file("app/app.R"), "y", info = state)
+    tree_now <- main_tree()
+    expect_false(grepl("(^|\n)app/app/", tree_now),
+                 info = paste0("run ", state, ", the commit step left ",
+                               "app/app/ on main. test-repo-hygiene.R spares ",
+                               "app/app/ only because this step removes it. If ",
+                               "the self-heal was retired on purpose, set ",
+                               "SELF_HEALED_PREFIXES <- character(0) in ",
+                               "helper-setup.R: this block then skips, and the ",
+                               "sweep flags a tracked app/app/ again. Tree on ",
+                               "main: ", tree_now))
+  }
+})

@@ -25,3 +25,10 @@ missing_pkgs <- function(...) {
   if (!length(gone)) "" else paste("package(s) not installed:",
                                    paste(gone, collapse = ", "))
 }
+
+# Tracked trees the stray-output sweep in test-repo-hygiene.R leaves alone
+# because daily-update.yml's commit step removes them. test-push-race.R runs
+# that step to prove it still does, for as long as app/app/ is listed here.
+# Both files read this, which is why it lives here; the reasoning is beside the
+# sweep. Retiring the self-heal means emptying it: character(0).
+SELF_HEALED_PREFIXES <- c("app/app/")
