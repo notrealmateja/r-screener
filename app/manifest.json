@@ -1433,7 +1433,7 @@
         "Package": "openssl",
         "Type": "Package",
         "Title": "Toolkit for Encryption, Signatures and Certificates Based on\nOpenSSL",
-        "Version": "2.6.0",
+        "Version": "3.0.0",
         "Authors@R": "c(person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n    comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Oliver\", \"Keyes\", role = \"ctb\"))",
         "Description": "Bindings to OpenSSL libssl and libcrypto, plus custom SSH key parsers.\n    Supports RSA, DSA and EC curves P-256, P-384, P-521, and curve25519. Cryptographic\n    signatures can either be created and verified manually or via x509 certificates. \n    AES can be used in cbc, ctr or gcm mode for symmetric encryption; RSA for asymmetric\n    (public key) encryption or EC for Diffie Hellman. High-level envelope functions \n    combine RSA and AES for encrypting arbitrary sized data. Other utilities include key\n    generators, hash functions (md5, sha1, sha256, etc), base64 encoder, a secure random\n    number generator, and 'bignum' math methods for manually performing crypto \n    calculations on large multibyte integers.",
         "License": "MIT + file LICENSE",
@@ -1446,12 +1446,12 @@
         "Encoding": "UTF-8",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-16 17:49:35 UTC; jeroen",
+        "Packaged": "2026-12-07 03:02:49 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Oliver Keyes [ctb]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
-        "Date/Publication": "2026-11-17 07:50:17 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-11-18 03:51:25 UTC; unix"
+        "Date/Publication": "2026-12-07 05:00:03 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-08 03:34:21 UTC; unix"
       }
     },
     "otel": {
@@ -2574,85 +2574,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "8d2c4ea4634af8238a0eae34d75d4ccb"
+      "checksum": "2e4ff6b23ed04933bfec034356e4f891"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "ae13811f2e573c65c2df08fc68747f43"
+      "checksum": "44ce82e80bd8557c054bbb4453813ae6"
     },
     "backtest_equity.csv": {
-      "checksum": "0ca42f6016bc3c82dd31ebd421a8c8e6"
+      "checksum": "08d447dba822846a7c9ea45a9d48da3c"
     },
     "backtest_headline.csv": {
-      "checksum": "24df0ca62c3b8635f91bf8206df9f4a7"
+      "checksum": "f498127bdbc63ab3a3b772288fca7972"
     },
     "backtest_ic.csv": {
-      "checksum": "632c43e2a4191653f7b0eb1a548f1984"
+      "checksum": "f9aea5e14e9c97d11852b25c459688e0"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "be58fe0d4446f1e450b4daf0b70c7ce0"
+      "checksum": "0edca666c5ae6013693605e19005dcf2"
     },
     "backtest_summary.csv": {
-      "checksum": "d4d30c9c34a181da51c61424b6f980ae"
+      "checksum": "6e89dff1b2f51ef999507f97648aecae"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "4e4eeceec13c98a42153ff73ee419f9f"
+      "checksum": "623f746e8390c9b6d6100b3a1bcd7332"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "8915fd2c5d592c45f873dbe73f8f16ac"
+      "checksum": "7046295d98d672b8a3d82b08b8df9ba8"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "909186f598383e2b465c8a5472bf589b"
+      "checksum": "5dc3ece3ff14048db7aba39f69ed05fa"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "d12ece57b22aa62bdaf1b0839db06654"
+      "checksum": "3e0e9d8c357fdea0ca7f89b04a48ba06"
     },
     "meta.rds": {
-      "checksum": "4e4eeceec13c98a42153ff73ee419f9f"
+      "checksum": "623f746e8390c9b6d6100b3a1bcd7332"
     },
     "price_history.csv": {
-      "checksum": "41bf30589b80d9dae48b0f96012b2da6"
+      "checksum": "393a347459760ad587b2b64b71705b00"
     },
     "reversal_results.csv": {
-      "checksum": "fb0cd7f3c127884a5bc6bf2ed4bd7195"
+      "checksum": "fe0ec0caf8542d207ed4173c66767680"
     },
     "score_history.csv": {
-      "checksum": "add51ce773bb0f463886a12429e418b7"
+      "checksum": "cd6d490bdd68a09ffb59b9565d47c30f"
     },
     "sec_filings.csv": {
-      "checksum": "3b0c229fbfc4488bd03eff2f208874fe"
+      "checksum": "660ab6e427c16978dd243931618251d9"
     },
     "sector_performance.csv": {
-      "checksum": "c900a434839d84e2f5499c8c2959533b"
+      "checksum": "011a67571c1779f2db1fba571a217992"
     },
     "stock_news.csv": {
-      "checksum": "add9df32236559cd892e86c58811cd43"
+      "checksum": "7b218522923769afb10f3a9514d415e5"
     },
     "stocktwits_trending.csv": {
-      "checksum": "5d13da13be2f7fea2c3c61e2fb8c0d8a"
+      "checksum": "e2bfac20fc417908d34c9e5893199871"
     },
     "top15_sweetspot.csv": {
-      "checksum": "2454c7686d7d49721484669d3a955b70"
+      "checksum": "693b6a4441f3e515f593159b21276916"
     },
     "top15_unicorns.csv": {
-      "checksum": "93b2fa80667f59411460f348b299ac3c"
+      "checksum": "001e25e66e354382b55f7879e27ae47d"
     },
     "tv_channels.csv": {
-      "checksum": "c2bc9ea7e70d7f130d9f4f5b9ddb0ba1"
+      "checksum": "299c9ba36415fe79f197806a483155a9"
     },
     "wsb_trending.csv": {
-      "checksum": "f483f903b20a0684fc0ba7be449c4179"
+      "checksum": "4841087a8181748529da18b449ae2c34"
     }
   },
   "users": null
