@@ -782,14 +782,20 @@ EQ_TEST_BLOCKS <- 8L
 # but this module reads price_history.csv directly and may be run against a
 # file written before that guard existed, so it applies the same test itself.
 # Shared so the two can never drift apart.
-if (!exists("corporate_action")) {
-  # Modules run from the repo root in production but from tests/testthat under
-  # testthat, so resolve rather than assuming the working directory.
-  .utils <- Filter(file.exists,
-                   c("R/00_utils.R", "../R/00_utils.R", "../../R/00_utils.R"))
-  if (length(.utils)) source(.utils[1]) else
-    stop("00_utils.R not found from ", getwd())
-}
+#
+# R/00_utils.R is found the way repo_file() finds the repository root: the
+# nearest R/00_utils.R at or above the working directory. That covers the repo
+# root in production, tests/testthat under testthat, and R/ or app/ by hand.
+# This module's own paths are still relative to the working directory; its
+# write = FALSE parameters are what keep fixture runs off the published book.
+if (!exists("repo_file", mode = "function")) local({
+  d <- normalizePath(".", winslash = "/")
+  while (!file.exists(file.path(d, "R", "00_utils.R")) && dirname(d) != d) d <- dirname(d)
+  if (!file.exists(file.path(d, "R", "00_utils.R")))
+    stop("not inside an EdgeScreener checkout: no R/00_utils.R at or above ",
+         getwd(), call. = FALSE)
+  source(file.path(d, "R", "00_utils.R"))
+})
 
 # One clock for every file this module writes, so two outputs from the same run
 # carry the same stamp and the app can tell them apart when they do not.

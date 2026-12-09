@@ -17,8 +17,23 @@
 library(httr); library(jsonlite); library(dplyr); library(readr)
 library(glue); library(lubridate)
 
+# Every path in this module resolves against the repository root through
+# repo_file() in R/00_utils.R, never against the working directory. That file
+# has to be found before it can be used, so it is found the way repo_file()
+# finds the root: the nearest R/00_utils.R at or above the working directory.
+if (!exists("repo_file", mode = "function")) local({
+  d <- normalizePath(".", winslash = "/")
+  while (!file.exists(file.path(d, "R", "00_utils.R")) && dirname(d) != d) d <- dirname(d)
+  if (!file.exists(file.path(d, "R", "00_utils.R")))
+    stop("not inside an EdgeScreener checkout: no R/00_utils.R at or above ",
+         getwd(), call. = FALSE)
+  source(file.path(d, "R", "00_utils.R"))
+})
+
 POLY_KEY   <- Sys.getenv("POLY_KEY")
 POLY_BASE  <- "https://api.polygon.io"
+# Repo-relative, and resolved through repo_file() where it is used, not here:
+# a path fixed when the file is sourced cannot follow the checkout.
 POLY_CACHE <- "data/polygon_cache.csv"
 POLY_SLEEP <- 0.25   # 4 calls/sec — well inside free-tier limit
 
@@ -195,17 +210,17 @@ run_module_polygon <- function(tickers = NULL) {
   message("\n=== MODULE 2b: POLYGON.IO ENRICHMENT ===\n")
 
   if (is.null(tickers)) {
-    fund <- read_csv("data/fundamentals_scored.csv", show_col_types = FALSE)
+    fund <- read_csv(repo_file("data/fundamentals_scored.csv"), show_col_types = FALSE)
     tickers <- fund$symbol
   }
   tickers <- unique(tickers)
 
-  if (!dir.exists("data")) dir.create("data", recursive = TRUE)
+  if (!dir.exists(repo_file("data"))) dir.create(repo_file("data"), recursive = TRUE)
 
   # Check 1-day cache
   today <- Sys.Date()
-  if (file.exists(POLY_CACHE)) {
-    cached <- read_csv(POLY_CACHE, show_col_types = FALSE) %>%
+  if (file.exists(repo_file(POLY_CACHE))) {
+    cached <- read_csv(repo_file(POLY_CACHE), show_col_types = FALSE) %>%
       mutate(cache_date = as.Date(cache_date))
     fresh <- cached %>% filter(cache_date == today, symbol %in% tickers)
     need  <- tickers[!tickers %in% fresh$symbol]
@@ -281,7 +296,7 @@ run_module_polygon <- function(tickers = NULL) {
     } else {
       combined <- new_rows
     }
-    write_csv(combined, POLY_CACHE)
+    write_csv(combined, repo_file(POLY_CACHE))
     result <- combined
   } else {
     result <- fresh
@@ -340,7 +355,7 @@ run_module_polygon <- function(tickers = NULL) {
     across(where(is.numeric), ~ round(., 6))
   )
 
-  write_csv(result, "data/polygon_scored.csv")
+  write_csv(result, repo_file("data/polygon_scored.csv"))
   message(glue("\nSaved: data/polygon_scored.csv ({nrow(result)} tickers)"))
 
   # Summary stats

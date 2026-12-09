@@ -16,6 +16,19 @@
 library(quantmod); library(dplyr); library(tidyr); library(readr)
 library(glue); library(httr); library(jsonlite); library(lubridate)
 
+# Every path in this module resolves against the repository root through
+# repo_file() in R/00_utils.R, never against the working directory. That file
+# has to be found before it can be used, so it is found the way repo_file()
+# finds the root: the nearest R/00_utils.R at or above the working directory.
+if (!exists("repo_file", mode = "function")) local({
+  d <- normalizePath(".", winslash = "/")
+  while (!file.exists(file.path(d, "R", "00_utils.R")) && dirname(d) != d) d <- dirname(d)
+  if (!file.exists(file.path(d, "R", "00_utils.R")))
+    stop("not inside an EdgeScreener checkout: no R/00_utils.R at or above ",
+         getwd(), call. = FALSE)
+  source(file.path(d, "R", "00_utils.R"))
+})
+
 AV_KEY   <- Sys.getenv("AV_KEY")
 AV_BASE  <- "https://www.alphavantage.co/query"
 
@@ -183,6 +196,9 @@ get_macro_data <- function() {
 }
 
 # ── Earnings Calendar (Alpha Vantage — CSV endpoint) ───────────────────────
+# Repo-relative, and resolved through repo_file() where it is used, not here:
+# a path fixed when the file is sourced cannot follow the checkout, and a
+# cache the module cannot see spends an Alpha Vantage call to refill.
 EARN_CACHE    <- "data/earnings_calendar.csv"
 EARN_TTL_DAYS <- 3
 
@@ -195,8 +211,8 @@ get_earnings_calendar <- function() {
   # file at checkout time, so in CI the cache always measured 0 days old and the
   # calendar never refreshed once after the TTL was introduced. A file with no
   # fetched_on column predates this fix and is treated as stale.
-  if (file.exists(EARN_CACHE)) {
-    cached <- tryCatch(read_csv(EARN_CACHE, show_col_types = FALSE),
+  if (file.exists(repo_file(EARN_CACHE))) {
+    cached <- tryCatch(read_csv(repo_file(EARN_CACHE), show_col_types = FALSE),
                        error = function(e) tibble())
     age <- if (nrow(cached) > 0 && "fetched_on" %in% names(cached)) {
       f <- suppressWarnings(max(as.Date(cached$fetched_on), na.rm = TRUE))
@@ -368,8 +384,8 @@ get_market_news <- function(n = 50) {
 get_sector_performance <- function() {
   message("Computing sector performance from fundamentals...")
   tryCatch({
-    fund_path <- "data/fundamentals_scored.csv"
-    mom_path  <- "data/momentum_scored.csv"
+    fund_path <- repo_file("data/fundamentals_scored.csv")
+    mom_path  <- repo_file("data/momentum_scored.csv")
     if (!file.exists(fund_path)) return(tibble())
     fund <- read_csv(fund_path, show_col_types = FALSE)
     if (file.exists(mom_path)) {
@@ -381,7 +397,7 @@ get_sector_performance <- function() {
       # Fall back to the AV cache for sector labels.  Note we are inside the
       # branch where `sector` does NOT exist, so it cannot be coalesced against
       # itself — doing so aborted this function on every run.
-      av_path <- "data/av_cache.csv"
+      av_path <- repo_file("data/av_cache.csv")
       if (file.exists(av_path)) {
         av <- read_csv(av_path, show_col_types = FALSE)
         if ("sector_av" %in% names(av)) {
@@ -1042,6 +1058,7 @@ build_squeeze_score <- function(short_data, fund_data) {
 # One row per symbol per day. Nothing consumes this yet by design: a signal
 # should not enter the score before it can be validated, and validation needs
 # roughly a quarter of observations to be worth anything.
+# Repo-relative, and resolved through repo_file() where it is used, not here.
 SENTIMENT_HISTORY <- "data/sentiment_history.csv"
 SENTIMENT_KEEP_DAYS <- 1120
 
@@ -1099,9 +1116,9 @@ append_sentiment_history <- function(news, wsb, stwits) {
     return(invisible(NULL))
   }
 
-  if (file.exists(SENTIMENT_HISTORY)) {
+  if (file.exists(repo_file(SENTIMENT_HISTORY))) {
     prior <- tryCatch(
-      read_csv(SENTIMENT_HISTORY, show_col_types = FALSE) %>%
+      read_csv(repo_file(SENTIMENT_HISTORY), show_col_types = FALSE) %>%
         mutate(date = as.Date(date)),
       error = function(e) NULL)
     # Re-running on the same day replaces that day rather than duplicating it
@@ -1114,7 +1131,7 @@ append_sentiment_history <- function(news, wsb, stwits) {
     filter(date >= Sys.Date() - SENTIMENT_KEEP_DAYS) %>%
     arrange(symbol, date)
 
-  write_csv(snapshot, SENTIMENT_HISTORY)
+  write_csv(snapshot, repo_file(SENTIMENT_HISTORY))
   days <- dplyr::n_distinct(snapshot$date)
   message(glue("  sentiment_history: {nrow(snapshot)} rows across {days} day(s), ",
                "{dplyr::n_distinct(snapshot$symbol)} symbols"))
@@ -1126,10 +1143,10 @@ append_sentiment_history <- function(news, wsb, stwits) {
 run_module3 <- function(tickers=NULL) {
   message("\n=== MODULE 3: SHORT INTEREST, MACRO, EARNINGS, NEWS ===\n")
   if (is.null(tickers)) {
-    fund <- read_csv("data/fundamentals_scored.csv", show_col_types=FALSE)
+    fund <- read_csv(repo_file("data/fundamentals_scored.csv"), show_col_types=FALSE)
     tickers <- fund$symbol
   }
-  fund_data <- read_csv("data/fundamentals_scored.csv", show_col_types=FALSE)
+  fund_data <- read_csv(repo_file("data/fundamentals_scored.csv"), show_col_types=FALSE)
 
   short   <- get_short_interest(tickers, fund_data)
   squeeze <- build_squeeze_score(short, fund_data)
@@ -1209,19 +1226,19 @@ run_module3 <- function(tickers=NULL) {
   if (nrow(wsb) == 0)    warning("WARN: WSB trending is EMPTY — ApeWisdom may be down")
   if (nrow(stwits) == 0) warning("WARN: StockTwits trending is EMPTY — API may be down")
 
-  if (!dir.exists("data")) dir.create("data", recursive=TRUE)
+  if (!dir.exists(repo_file("data"))) dir.create(repo_file("data"), recursive=TRUE)
 
-  write_csv(squeeze, "data/squeeze_scored.csv")
-  write_csv(macro,   "data/macro_data.csv")
-  write_or_keep(earn,   "data/earnings_calendar.csv",   "earnings")
-  write_or_keep(news,   "data/market_news.csv",         "news")
-  write_or_keep(sector, "data/sector_performance.csv",  "sector")
-  write_or_keep(wsb,    "data/wsb_trending.csv",        "wsb")
-  write_or_keep(stwits, "data/stocktwits_trending.csv", "stocktwits")
-  write_or_keep(stocknews, "data/stock_news.csv",   "stock news")
-  write_or_keep(secfil,    "data/sec_filings.csv",  "sec filings")
-  write_or_keep(secfin,    "data/sec_financials.csv", "sec financials")
-  write_or_keep(tvch,      "data/tv_channels.csv",    "tv channels")
+  write_csv(squeeze, repo_file("data/squeeze_scored.csv"))
+  write_csv(macro,   repo_file("data/macro_data.csv"))
+  write_or_keep(earn,   repo_file("data/earnings_calendar.csv"),   "earnings")
+  write_or_keep(news,   repo_file("data/market_news.csv"),         "news")
+  write_or_keep(sector, repo_file("data/sector_performance.csv"),  "sector")
+  write_or_keep(wsb,    repo_file("data/wsb_trending.csv"),        "wsb")
+  write_or_keep(stwits, repo_file("data/stocktwits_trending.csv"), "stocktwits")
+  write_or_keep(stocknews, repo_file("data/stock_news.csv"),   "stock news")
+  write_or_keep(secfil,    repo_file("data/sec_filings.csv"),  "sec filings")
+  write_or_keep(secfin,    repo_file("data/sec_financials.csv"), "sec financials")
+  write_or_keep(tvch,      repo_file("data/tv_channels.csv"),    "tv channels")
 
   # Accumulate the qualitative feeds into a testable series. Non-fatal: this is
   # a recording step for future analysis and must never break the refresh.
@@ -1302,7 +1319,7 @@ get_tv_channels <- function() {
   df <- bind_rows(rows)
   if (!nzchar(YT_KEY)) {
     message("  TV: no YT_KEY set — keeping the committed channel ids.")
-    prev <- tryCatch(read_csv("data/tv_channels.csv", show_col_types = FALSE),
+    prev <- tryCatch(read_csv(repo_file("data/tv_channels.csv"), show_col_types = FALSE),
                      error = function(e) NULL)
     if (!is.null(prev) && nrow(prev) > 0) return(prev)
     return(df)

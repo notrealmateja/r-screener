@@ -10,4 +10,4 @@ for (p in packages) {
     message("Installing: ", p); install.packages(p, dependencies=TRUE, repos="https://cran.rstudio.com/")
   } else message("OK: ", p)
 }
-message("\nAll packages ready. Run: source('R/05_run_all.R')")
+message("\nAll packages ready. Run: Rscript R/05_run_all.R")

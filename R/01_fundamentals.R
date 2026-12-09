@@ -14,8 +14,26 @@
 # =============================================================================
 library(quantmod); library(dplyr); library(readr); library(httr); library(jsonlite)
 
+# Every path in this module resolves against the repository root through
+# repo_file() in R/00_utils.R, never against the working directory. That file
+# has to be found before it can be used, so it is found the way repo_file()
+# finds the root: the nearest R/00_utils.R at or above the working directory.
+if (!exists("repo_file", mode = "function")) local({
+  d <- normalizePath(".", winslash = "/")
+  while (!file.exists(file.path(d, "R", "00_utils.R")) && dirname(d) != d) d <- dirname(d)
+  if (!file.exists(file.path(d, "R", "00_utils.R")))
+    stop("not inside an EdgeScreener checkout: no R/00_utils.R at or above ",
+         getwd(), call. = FALSE)
+  source(file.path(d, "R", "00_utils.R"))
+})
+
 AV_KEY   <- Sys.getenv("AV_KEY")
 AV_BASE  <- "https://www.alphavantage.co/query"
+# Repo-relative, and resolved through repo_file() where it is used, not here.
+# A path fixed when the file is sourced cannot follow the checkout, and this
+# is the one that costs money when it misses: a cache the module cannot find
+# reads as empty, every ticker looks stale, and the run spends the day's
+# Alpha Vantage calls on names that were already cached.
 AV_CACHE <- "data/av_cache.csv"
 # Free tier is 25 calls/day.  Module 3 needs 1 for news plus 1 for the earnings
 # calendar every 3rd day, so 22 here leaves headroom.  At 195 tickers a full
@@ -147,8 +165,9 @@ fetch_av_overview <- function(sym) {
 
 # ── Load or initialise AV cache ──────────────────────────────────────────────
 load_av_cache <- function() {
-  if (file.exists(AV_CACHE)) {
-    cache <- read_csv(AV_CACHE, show_col_types = FALSE) %>%
+  path <- repo_file(AV_CACHE)
+  if (file.exists(path)) {
+    cache <- read_csv(path, show_col_types = FALSE) %>%
       mutate(last_fetched = as.Date(last_fetched))
     return(cache)
   }
@@ -236,8 +255,8 @@ run_module1 <- function(tickers = NULL) {
     )
   }
 
-  if (!dir.exists("data")) dir.create("data", recursive = TRUE)
-  if (!dir.exists("app"))  dir.create("app",  recursive = TRUE)
+  if (!dir.exists(repo_file("data"))) dir.create(repo_file("data"), recursive = TRUE)
+  if (!dir.exists(repo_file("app")))  dir.create(repo_file("app"),  recursive = TRUE)
 
   # ── Step 1: Yahoo Finance baseline (price, 52w range, basic PE/EPS) ────────
   get_yahoo_base <- function(sym) {
@@ -339,7 +358,7 @@ run_module1 <- function(tickers = NULL) {
         filter(!symbol %in% fresh_df$symbol) %>%
         bind_rows(fresh_df) %>%
         arrange(symbol)
-      write_csv(av_cache, AV_CACHE)
+      write_csv(av_cache, repo_file(AV_CACHE))
       message(glue::glue("AV cache updated: {nrow(av_cache)} tickers cached."))
     } else {
       # warning(), not message(): warnings are collected and echoed at the end
@@ -484,8 +503,8 @@ run_module1 <- function(tickers = NULL) {
                       "company_av", "sector_av"))) %>%
     arrange(desc(fundamental_score))
 
-  write_csv(merged, "data/fundamentals_scored.csv")
-  write_csv(merged, "app/fundamentals_scored.csv")
+  write_csv(merged, repo_file("data/fundamentals_scored.csv"))
+  write_csv(merged, repo_file("app/fundamentals_scored.csv"))
 
   message("\nSaved: data/fundamentals_scored.csv (", nrow(merged), " stocks)")
   message("AV-enriched: ", sum(!is.na(merged$pb_ratio)), "/", nrow(merged),

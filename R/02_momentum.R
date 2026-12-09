@@ -34,16 +34,22 @@ library(TTR); library(readr); library(glue); library(lubridate)
 # is the retired configuration; 21 is the rebalance cadence, not the horizon.)
 # Statistical power scales with the square root of that count, so the longer
 # window is what makes the validation worth running at all.
-if (!exists("corporate_action")) {
-  # Modules run from the repo root in production but from tests/testthat under
-  # testthat, so resolve rather than assuming the working directory.
-  .utils <- Filter(file.exists,
-                   c("R/00_utils.R", "../R/00_utils.R", "../../R/00_utils.R"))
-  if (length(.utils)) source(.utils[1]) else
-    stop("00_utils.R not found from ", getwd())
-}
-
 PRICE_LOOKBACK_DAYS <- 1095   # ~3 calendar years
+
+# Every path in this module resolves against the repository root through
+# repo_file() in R/00_utils.R, never against the working directory. That file
+# has to be found before it can be used, so it is found the way repo_file()
+# finds the root: the nearest R/00_utils.R at or above the working directory.
+# It also supplies corporate_action(), merge_history() and
+# write_history_or_keep().
+if (!exists("repo_file", mode = "function")) local({
+  d <- normalizePath(".", winslash = "/")
+  while (!file.exists(file.path(d, "R", "00_utils.R")) && dirname(d) != d) d <- dirname(d)
+  if (!file.exists(file.path(d, "R", "00_utils.R")))
+    stop("not inside an EdgeScreener checkout: no R/00_utils.R at or above ",
+         getwd(), call. = FALSE)
+  source(file.path(d, "R", "00_utils.R"))
+})
 
 # The most recent US equity session that has FINISHED, as at `now_utc`.
 #
@@ -91,8 +97,14 @@ safe_calc <- function(expr, n) {
 run_module2 <- function(tickers = NULL) {
   message("\n=== MODULE 2: MOMENTUM, TECHNICALS & ALPHA ===\n")
 
+  # Find the checkout before the price pull, not after it. When tickers are
+  # passed in, nothing below touches a file until the pull is done, so
+  # outside a checkout this would download three years of prices for the
+  # whole universe and only then find it has nowhere to write them.
+  find_repo_root()
+
   if (is.null(tickers)) {
-    fund   <- read_csv("data/fundamentals_scored.csv", show_col_types = FALSE)
+    fund   <- read_csv(repo_file("data/fundamentals_scored.csv"), show_col_types = FALSE)
     tickers <- fund$symbol
   }
   tickers <- unique(tickers)
@@ -434,14 +446,14 @@ run_module2 <- function(tickers = NULL) {
   # of a 4.7MB file that is rewritten and committed daily.  Dropping them is
   # what makes a multi-year window affordable.
   message("Rebuilding alpha history from the full price window...")
-  if (!dir.exists("data") ) dir.create("data", recursive = TRUE)
+  if (!dir.exists(repo_file("data"))) dir.create(repo_file("data"), recursive = TRUE)
 
   window_history <- tech %>%
     filter(!is.na(daily_alpha)) %>%
     select(date, symbol, daily_alpha) %>%
     mutate(date = as.Date(date))
 
-  history_path <- "data/alpha_history.csv"
+  history_path <- repo_file("data/alpha_history.csv")
   if (file.exists(history_path)) {
     existing <- tryCatch(
       read_csv(history_path, show_col_types = FALSE) %>%
@@ -619,7 +631,7 @@ run_module2 <- function(tickers = NULL) {
   summary_out <- summary_today %>%
     left_join(rolling_alpha, by = "symbol")
 
-  write_csv(summary_out, "data/momentum_scored.csv")
+  write_csv(summary_out, repo_file("data/momentum_scored.csv"))
 
   # Full price + indicator history for charting.
   #
@@ -634,7 +646,7 @@ run_module2 <- function(tickers = NULL) {
            ma20, ma50, ma200, rsi14, macd_line, macd_signal,
            macd_hist, bb_upper, bb_lower, bb_mid,
            daily_ret, spy_ret, daily_alpha, adj_factor)
-  wrote_hist <- write_history_or_keep(hist_out, "data/price_history.csv")
+  wrote_hist <- write_history_or_keep(hist_out, repo_file("data/price_history.csv"))
 
   message(if (isTRUE(wrote_hist))
             "Saved: data/momentum_scored.csv + data/price_history.csv"
@@ -654,7 +666,7 @@ run_module2 <- function(tickers = NULL) {
 
   # Pass merged result upstream
   fund_data <- tryCatch(
-    read_csv("data/fundamentals_scored.csv", show_col_types = FALSE),
+    read_csv(repo_file("data/fundamentals_scored.csv"), show_col_types = FALSE),
     error = function(e) NULL
   )
   if (!is.null(fund_data)) {
