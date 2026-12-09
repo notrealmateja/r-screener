@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-OKLO,Oklo Inc.,40716,1,6.64897,2,0,1,Very Bearish,2026-12-08T07:20:47Z
-LULU,Lululemon Athletica Inc,50717,2,5.21855,1,0,0,Neutral,2026-12-08T07:20:47Z
-HYPE.X,Hype,4972,3,4.96188,2,0,1,Very Bearish,2026-12-08T07:20:47Z
-ARKK,ARK Innovation ETF,49717,4,4.54969,0,0,0,Neutral,2026-12-08T07:20:47Z
-SKHY,SK Hynix Inc - ADR,19043,5,4.41788,0,0,0,Neutral,2026-12-08T07:20:47Z
-ALGO.X,Algorand,32668,6,4.00796,4,1,1,Neutral,2026-12-08T07:20:47Z
-CELH,Celsius Holdings Inc,31128,7,3.52844,0,0,0,Neutral,2026-12-08T07:20:47Z
-GLXY,Galaxy Digital Inc. - Ordinary Shares - Class A,18848,8,3.43556,0,0,0,Neutral,2026-12-08T07:20:47Z
-OPEAZZX.P,OpenAI,2546,9,3.25187,0,0,0,Neutral,2026-12-08T07:20:47Z
-ABCL,AbCellera Biologics Inc,9870,10,3.2307,0,0,0,Neutral,2026-12-08T07:20:47Z
-MU,Micron Technology Inc,224908,11,3.12741,2,2,0,Very Bullish,2026-12-08T07:20:47Z
-U,Unity Software Inc,37319,12,2.8369,0,0,0,Neutral,2026-12-08T07:20:47Z
-ABBV,Abbvie Inc,33191,13,2.8204,0,0,0,Neutral,2026-12-08T07:20:47Z
-UCO,ProShares Ultra Bloomberg Crude Oil,20203,14,2.8204,0,0,0,Neutral,2026-12-08T07:20:47Z
-STRK.X,Starknet,1808,15,2.72938,0,0,0,Neutral,2026-12-08T07:20:47Z
-TGTX,TG Therapeutics Inc,22017,16,2.57895,1,1,0,Very Bullish,2026-12-08T07:20:47Z
-AMD,Advanced Micro Devices Inc,570515,17,2.46066,2,2,0,Very Bullish,2026-12-08T07:20:47Z
-IBM,International Business Machines Corp.,69693,18,2.4167,0,0,0,Neutral,2026-12-08T07:20:47Z
-GBTC,Grayscale Bitcoin Trust,45728,19,2.33114,0,0,0,Neutral,2026-12-08T07:20:47Z
-COST,Costco Wholesale Corp,65923,20,2.3249,0,0,0,Neutral,2026-12-08T07:20:47Z
-BTC,Grayscale Bitcoin Mini Trust ETF,4950,21,2.27896,0,0,0,Neutral,2026-12-08T07:20:47Z
-IBB,iShares Biotechnology ETF,23816,22,2.08572,0,0,0,Neutral,2026-12-08T07:20:47Z
-LUNR,Intuitive Machines Inc,39385,23,2.01586,0,0,0,Neutral,2026-12-08T07:20:47Z
-AMZN,Amazon.com Inc,715951,24,1.82607,0,0,0,Neutral,2026-12-08T07:20:47Z
-RDW,Redwire Corp,24165,25,1.65174,1,1,0,Very Bullish,2026-12-08T07:20:47Z
-PYPL,PayPal Holdings Inc,165985,26,1.64766,1,0,0,Neutral,2026-12-08T07:20:47Z
-TSLA,Tesla Inc,1078308,27,1.60991,3,0,1,Very Bearish,2026-12-08T07:20:47Z
-RDDT,Reddit Inc,37823,28,1.57126,1,0,0,Neutral,2026-12-08T07:20:47Z
-GME,GameStop Corp,308113,29,1.56518,2,2,0,Very Bullish,2026-12-08T07:20:47Z
-NEAR.X,Near,5953,30,1.55443,1,1,0,Very Bullish,2026-12-08T07:20:47Z
+NVDA.X,NVIDIA Tokenized Stock (Robinhood),154,1,9.10564,3,2,0,Very Bullish,2026-12-09T06:09:32Z
+GME,GameStop Corp,308145,2,8.93242,3,1,0,Very Bullish,2026-12-09T06:09:32Z
+LULU,Lululemon Athletica Inc,50870,3,7.32323,1,0,1,Very Bearish,2026-12-09T06:09:32Z
+ALGO.X,Algorand,32674,4,6.03584,3,2,0,Very Bullish,2026-12-09T06:09:32Z
+AVAV,AeroVironment Inc.,14170,5,5.99563,0,0,0,Neutral,2026-12-09T06:09:32Z
+MOD,Modine Manufacturing Co.,3368,6,5.91612,1,0,0,Neutral,2026-12-09T06:09:32Z
+SCHD,Schwab US Dividend Equity ETF,25157,7,5.63151,1,0,0,Neutral,2026-12-09T06:09:32Z
+NET,Cloudflare Inc,36261,8,4.5318,0,0,0,Neutral,2026-12-09T06:09:32Z
+CRDO,Credo Technology Group Holding Ltd,14987,9,4.52297,0,0,0,Neutral,2026-12-09T06:09:32Z
+SNDK,Sandisk Corp,44001,10,4.13736,2,1,0,Very Bullish,2026-12-09T06:09:32Z
+CMPS,COMPASS Pathways,10209,11,3.91389,1,1,0,Very Bullish,2026-12-09T06:09:32Z
+CRMD,CorMedix Inc,23773,12,3.77197,0,0,0,Neutral,2026-12-09T06:09:32Z
+RBLX,Roblox Corp.,66195,13,3.56573,0,0,0,Neutral,2026-12-09T06:09:32Z
+SENS,Senseonics Holdings Inc,48354,14,3.52559,0,0,0,Neutral,2026-12-09T06:09:32Z
+CVNA,Carvana Co.,41321,15,3.49494,0,0,0,Neutral,2026-12-09T06:09:32Z
+NEM,Newmont Corp,13659,16,3.34046,0,0,0,Neutral,2026-12-09T06:09:32Z
+HL,Hecla Mining Co,9882,17,3.28969,1,0,0,Neutral,2026-12-09T06:09:32Z
+NN,NextNav Inc,1317,18,3.2307,0,0,0,Neutral,2026-12-09T06:09:32Z
+MAGS,Roundhill Magnificent Seven ETF,3908,19,3.2307,1,0,0,Neutral,2026-12-09T06:09:32Z
+WYFI,"WhiteFiber, Inc.",7160,20,3.18995,1,1,0,Very Bullish,2026-12-09T06:09:32Z
+AVGO,Broadcom Inc,78371,21,3.11045,0,0,0,Neutral,2026-12-09T06:09:32Z
+AUPH,Aurinia Pharmaceuticals Inc,46392,22,2.95647,0,0,0,Neutral,2026-12-09T06:09:32Z
+AG,First Majestic Silver Corporation,19912,23,2.8204,1,0,0,Neutral,2026-12-09T06:09:32Z
+CMG,Chipotle Mexican Grill,62375,24,2.8204,0,0,0,Neutral,2026-12-09T06:09:32Z
+TSLA,Tesla Inc,1078466,25,2.78318,2,1,0,Very Bullish,2026-12-09T06:09:32Z
+HYPE.X,Hyperliquid,4981,26,2.53738,0,0,0,Neutral,2026-12-09T06:09:32Z
+WFC,Wells Fargo & Co.,54797,27,2.47161,0,0,0,Neutral,2026-12-09T06:09:32Z
+SMCI,Super Micro Computer Inc,94584,28,2.29375,2,1,0,Very Bullish,2026-12-09T06:09:32Z
+HYMC,Hycroft Mining Holding Corp,20661,29,2.24598,1,0,0,Neutral,2026-12-09T06:09:32Z
+CDE,Coeur Mining Inc,6929,30,2.24598,1,0,0,Neutral,2026-12-09T06:09:32Z
