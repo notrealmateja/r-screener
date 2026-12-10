@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-NVDA.X,NVIDIA Tokenized Stock (Robinhood),154,1,9.10564,3,2,0,Very Bullish,2026-12-09T06:09:32Z
-GME,GameStop Corp,308145,2,8.93242,3,1,0,Very Bullish,2026-12-09T06:09:32Z
-LULU,Lululemon Athletica Inc,50870,3,7.32323,1,0,1,Very Bearish,2026-12-09T06:09:32Z
-ALGO.X,Algorand,32674,4,6.03584,3,2,0,Very Bullish,2026-12-09T06:09:32Z
-AVAV,AeroVironment Inc.,14170,5,5.99563,0,0,0,Neutral,2026-12-09T06:09:32Z
-MOD,Modine Manufacturing Co.,3368,6,5.91612,1,0,0,Neutral,2026-12-09T06:09:32Z
-SCHD,Schwab US Dividend Equity ETF,25157,7,5.63151,1,0,0,Neutral,2026-12-09T06:09:32Z
-NET,Cloudflare Inc,36261,8,4.5318,0,0,0,Neutral,2026-12-09T06:09:32Z
-CRDO,Credo Technology Group Holding Ltd,14987,9,4.52297,0,0,0,Neutral,2026-12-09T06:09:32Z
-SNDK,Sandisk Corp,44001,10,4.13736,2,1,0,Very Bullish,2026-12-09T06:09:32Z
-CMPS,COMPASS Pathways,10209,11,3.91389,1,1,0,Very Bullish,2026-12-09T06:09:32Z
-CRMD,CorMedix Inc,23773,12,3.77197,0,0,0,Neutral,2026-12-09T06:09:32Z
-RBLX,Roblox Corp.,66195,13,3.56573,0,0,0,Neutral,2026-12-09T06:09:32Z
-SENS,Senseonics Holdings Inc,48354,14,3.52559,0,0,0,Neutral,2026-12-09T06:09:32Z
-CVNA,Carvana Co.,41321,15,3.49494,0,0,0,Neutral,2026-12-09T06:09:32Z
-NEM,Newmont Corp,13659,16,3.34046,0,0,0,Neutral,2026-12-09T06:09:32Z
-HL,Hecla Mining Co,9882,17,3.28969,1,0,0,Neutral,2026-12-09T06:09:32Z
-NN,NextNav Inc,1317,18,3.2307,0,0,0,Neutral,2026-12-09T06:09:32Z
-MAGS,Roundhill Magnificent Seven ETF,3908,19,3.2307,1,0,0,Neutral,2026-12-09T06:09:32Z
-WYFI,"WhiteFiber, Inc.",7160,20,3.18995,1,1,0,Very Bullish,2026-12-09T06:09:32Z
-AVGO,Broadcom Inc,78371,21,3.11045,0,0,0,Neutral,2026-12-09T06:09:32Z
-AUPH,Aurinia Pharmaceuticals Inc,46392,22,2.95647,0,0,0,Neutral,2026-12-09T06:09:32Z
-AG,First Majestic Silver Corporation,19912,23,2.8204,1,0,0,Neutral,2026-12-09T06:09:32Z
-CMG,Chipotle Mexican Grill,62375,24,2.8204,0,0,0,Neutral,2026-12-09T06:09:32Z
-TSLA,Tesla Inc,1078466,25,2.78318,2,1,0,Very Bullish,2026-12-09T06:09:32Z
-HYPE.X,Hyperliquid,4981,26,2.53738,0,0,0,Neutral,2026-12-09T06:09:32Z
-WFC,Wells Fargo & Co.,54797,27,2.47161,0,0,0,Neutral,2026-12-09T06:09:32Z
-SMCI,Super Micro Computer Inc,94584,28,2.29375,2,1,0,Very Bullish,2026-12-09T06:09:32Z
-HYMC,Hycroft Mining Holding Corp,20661,29,2.24598,1,0,0,Neutral,2026-12-09T06:09:32Z
-CDE,Coeur Mining Inc,6929,30,2.24598,1,0,0,Neutral,2026-12-09T06:09:32Z
+ADBE,Adobe Inc,51216,1,8.72756,1,0,0,Neutral,2026-12-10T10:00:25Z
+PBYI,Puma Biotechnology Inc,6805,2,6.80675,7,5,0,Very Bullish,2026-12-10T10:00:25Z
+AVGO,Broadcom Inc,78874,3,6.65007,3,0,0,Neutral,2026-12-10T10:00:25Z
+AXSM,Axsome Therapeutics Inc,12079,4,5.97874,1,0,0,Neutral,2026-12-10T10:00:25Z
+VKTX,Viking Therapeutics Inc,40480,5,5.04624,1,0,0,Neutral,2026-12-10T10:00:25Z
+TSM,Taiwan Semiconductor Manufacturing - ADR,72045,6,4.87731,0,0,0,Neutral,2026-12-10T10:00:25Z
+LULU,Lululemon Athletica Inc,50956,7,4.65401,1,0,0,Neutral,2026-12-10T10:00:25Z
+FSLR,First Solar Inc,36057,8,4.58857,0,0,0,Neutral,2026-12-10T10:00:25Z
+BOIL,ProShares Ultra Bloomberg Natural Gas,17351,9,4.58102,1,0,0,Neutral,2026-12-10T10:00:25Z
+MRNA,Moderna Inc,117771,10,4.53963,0,0,0,Neutral,2026-12-10T10:00:25Z
+RIVN,Rivian Automotive Inc,88599,11,4.44048,0,0,0,Neutral,2026-12-10T10:00:25Z
+SPCX,SpaceX,116566,12,3.65498,3,2,0,Very Bullish,2026-12-10T10:00:25Z
+IBM,International Business Machines Corp.,69748,13,3.55635,2,1,0,Very Bullish,2026-12-10T10:00:25Z
+AMKR,AMKOR Technology Inc.,6564,14,3.33812,0,0,0,Neutral,2026-12-10T10:00:25Z
+TGTX,TG Therapeutics Inc,22017,15,3.03087,0,0,0,Neutral,2026-12-10T10:00:25Z
+GM,General Motors Company,50634,16,2.95981,1,0,0,Neutral,2026-12-10T10:00:25Z
+SNAP,Snap Inc,234210,17,2.8204,0,0,0,Neutral,2026-12-10T10:00:25Z
+VG,Venture Global Inc,4854,18,2.53738,1,0,0,Neutral,2026-12-10T10:00:25Z
+DRAM,Roundhill ETF Trust - Roundhill Memory ETF,15322,19,2.53738,0,0,0,Neutral,2026-12-10T10:00:25Z
+BTC,Grayscale Bitcoin Mini Trust ETF,4956,20,2.50488,0,0,0,Neutral,2026-12-10T10:00:25Z
+CIFR,Cipher Digital Inc.,24761,21,2.43993,0,0,0,Neutral,2026-12-10T10:00:25Z
+F,Ford Motor Co,186192,22,2.33886,0,0,0,Neutral,2026-12-10T10:00:25Z
+LKNCY,Luckin Coffee Inc - ADR,40107,23,2.3249,1,1,0,Very Bullish,2026-12-10T10:00:25Z
+NOW,ServiceNow Inc,45772,24,2.31039,1,0,0,Neutral,2026-12-10T10:00:25Z
+PYPL,PayPal Holdings Inc,165970,25,2.2349,0,0,0,Neutral,2026-12-10T10:00:25Z
+ASST,Strive Inc.,20063,26,2.21863,1,1,0,Very Bullish,2026-12-10T10:00:25Z
+FUBO,fuboTV Inc,67495,27,2.178,1,0,0,Neutral,2026-12-10T10:00:25Z
+ETH,Grayscale Ethereum Mini Trust,3043,28,2.15595,0,0,0,Neutral,2026-12-10T10:00:25Z
+TSLA,Tesla Inc,1078621,29,2.14357,2,1,0,Very Bullish,2026-12-10T10:00:25Z
+GME,GameStop Corp,308180,30,2.04589,0,0,0,Neutral,2026-12-10T10:00:25Z
