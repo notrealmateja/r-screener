@@ -516,7 +516,7 @@
         "Package": "curl",
         "Type": "Package",
         "Title": "A Modern and Flexible Web Client for R",
-        "Version": "8.2.0",
+        "Version": "8.3.0",
         "Authors@R": "c(\n    person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n      comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Hadley\", \"Wickham\", role = \"ctb\"),\n    person(\"Posit Software, PBC\", role = \"cph\"))",
         "Description": "Bindings to 'libcurl' <https://curl.se/libcurl/> for performing fully\n    configurable HTTP/FTP requests where responses can be processed in memory, on\n    disk, or streaming via the callback or connection interfaces. Some knowledge\n    of 'libcurl' is recommended; for a more-user-friendly web client see the \n    'httr2' package which builds on this package with http specific tools and logic.",
         "License": "MIT + file LICENSE",
@@ -530,12 +530,12 @@
         "Language": "en-US",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-23 18:28:09 UTC; jeroen",
+        "Packaged": "2026-12-10 18:09:42 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Hadley Wickham [ctb],\n  Posit Software, PBC [cph]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
-        "Date/Publication": "2026-11-23 21:50:08 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-11-24 04:27:48 UTC; unix"
+        "Date/Publication": "2026-12-11 17:42:06 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-12 03:25:05 UTC; unix"
       }
     },
     "data.table": {
@@ -2574,85 +2574,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "52008ff1d9734ec27eff24753b8603d3"
+      "checksum": "d12531059e4eb240b7f1c74a8919d8ab"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "191323afaa2c38de5d74ec93e63cbdad"
+      "checksum": "655a6e280964a6888774aee68587c499"
     },
     "backtest_equity.csv": {
-      "checksum": "c598d13e8e6d3a78b954fb106650cae8"
+      "checksum": "7a6d158f0e6cc43fcbd75a0eb20e79ba"
     },
     "backtest_headline.csv": {
-      "checksum": "9eb20780198ef8ee8f1449102262074f"
+      "checksum": "5575ff657186d99ad3b659b795b12e96"
     },
     "backtest_ic.csv": {
-      "checksum": "eebfec56c11c0a8038f8195a153050ac"
+      "checksum": "a5fceeae163ec587687e675fd878171f"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "2376622aed911acffed29dd790781ac9"
+      "checksum": "e662c966b6cc38cbcf9517c2f1ec8906"
     },
     "backtest_summary.csv": {
-      "checksum": "5454c93649d9e00f665603ed02846985"
+      "checksum": "3fe82ab76ea17c44589d7588810c607f"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "35aaea2fbe821b8d12ad690b183c6234"
+      "checksum": "d7888666fdee4da47fe9ae086109be81"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "a8050cb50c81bfc07b0304139252fa49"
+      "checksum": "f546a4458d8f6c36040952581e0e6368"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "194b387f8b035a412c20de5d73a78592"
+      "checksum": "69a94185f860cd5e9c7438b05381310c"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "859bf90b3b2907b049151c6146055dbe"
+      "checksum": "411be12c4a0e8655d70dc7c1da1fe59a"
     },
     "meta.rds": {
-      "checksum": "35aaea2fbe821b8d12ad690b183c6234"
+      "checksum": "d7888666fdee4da47fe9ae086109be81"
     },
     "price_history.csv": {
-      "checksum": "2376e663421b386480e9cc3477dd4b52"
+      "checksum": "b51a61f16d796269cc95d847eb2af286"
     },
     "reversal_results.csv": {
-      "checksum": "0dffdbbc0b713736b8f365adc52366d2"
+      "checksum": "637085d9c6c3d424500b1eacb35dd530"
     },
     "score_history.csv": {
-      "checksum": "f4e3ca0f2df10a4f671c97d839204155"
+      "checksum": "2e4d46a159ae80b49628947bd367d804"
     },
     "sec_filings.csv": {
-      "checksum": "d1acb354bb79cb3197d37ea49c305942"
+      "checksum": "5804eed60fa01f0762aa4e86a19630c3"
     },
     "sector_performance.csv": {
-      "checksum": "89eef811d38e33fb453125f574316738"
+      "checksum": "654dc31a121846579f763ae3e29055e5"
     },
     "stock_news.csv": {
-      "checksum": "b8a670982719c83a773e195885d16200"
+      "checksum": "78c8c967e17e67833e2557c1e539efe7"
     },
     "stocktwits_trending.csv": {
-      "checksum": "1f65ba5b85e69cba3cd649f792377419"
+      "checksum": "a2a5564c517b6b192e89181b4f19db7b"
     },
     "top15_sweetspot.csv": {
-      "checksum": "3fdb93951c27d09ad7f42e66e277fc73"
+      "checksum": "7b0a82aaa4d57384065c80756007fe19"
     },
     "top15_unicorns.csv": {
-      "checksum": "14859352a91d83edcf8b8e4b2071e87c"
+      "checksum": "502e027f03296f18e53ad103e7ef234d"
     },
     "tv_channels.csv": {
-      "checksum": "28aa7584809fab66c2f0a5582664e983"
+      "checksum": "8f53c7c2c90769d024d291e2e5d8ba44"
     },
     "wsb_trending.csv": {
-      "checksum": "a97b7175631fbb4dd1281eb86bfa82a2"
+      "checksum": "631c2c7ae0b86cca96be94699cc2cab2"
     }
   },
   "users": null
