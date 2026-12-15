@@ -1,51 +1,51 @@
 rank,ticker,name,mentions,upvotes,rank_24h_ago,mentions_24h_ago,mentions_chg,rank_chg,momentum
-1,NVDA,NVIDIA,210,1672,1,98,112,0,Steady
-2,SPY,SPDR S&amp;P 500 ETF Trust,70,182,2,32,38,0,Steady
-3,MU,Micron Technology,48,170,7,13,35,4,Rising
-4,QQQ,Invesco QQQ ETF,31,101,3,21,10,-1,Steady
-5,AMD,AMD,20,37,18,6,14,13,Surging
-6,ORCL,Oracle,18,46,4,15,3,-2,Fading
-7,DTE,DTE Energy,16,84,6,8,8,-1,Steady
-8,MSTR,MicroStrategy,16,39,5,11,5,-3,Fading
-9,SOXL,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share,14,45,36,3,11,27,Surging
-10,SPCX,SpaceX,12,32,13,7,5,3,Rising
-11,ASTS,AST SpaceMobile,12,28,39,2,10,28,Surging
-12,SNDK,Sandisk,12,26,57,2,10,45,Surging
-13,GOOGL,Alphabet (Google),10,40,29,4,6,16,Surging
-14,META,Meta Platforms (Facebook),9,33,541,1,8,527,Surging
-15,AVGO,Broadcom,8,25,46,2,6,31,Surging
-16,NBIS,Nebius Group,8,29,25,4,4,9,Surging
-17,GOOG,Alphabet (Google),7,25,12,7,0,-5,Falling
-18,TSLA,Tesla,7,14,10,10,-3,-8,Falling
-19,VOO,Vanguard S&amp;P 500 ETF,7,44,356,1,6,337,Surging
-20,GME,GameStop,7,20,38,3,4,18,Surging
-21,CRWV,CoreWeave,7,17,8,10,-3,-13,Falling
-22,RKLB,Rocket Lab USA,6,19,19,4,2,-3,Fading
-23,ALL,Allstate,5,-52,32,2,3,9,Surging
-24,IP,International Paper,5,103,50,2,3,26,Surging
-25,IQ,iQIYI,5,1,23,3,2,-2,Fading
-26,PR,Permian Resources,5,9,552,1,4,526,Surging
-27,NFLX,Netflix,4,15,71,1,3,44,Surging
-28,GL,Globe Life,4,240,108,NA,NA,80,Surging
-29,NOW,ServiceNow,4,14,21,3,1,-8,Falling
-30,AGI,Alamos Gold,4,8,9,3,1,-21,Falling
-31,PLTR,Palantir,4,21,315,1,3,284,Surging
-32,YOU,CLEAR Secure,4,13,16,6,-2,-16,Falling
-33,FOR,Forestar Group,4,86,477,1,3,444,Surging
-34,IREN,Iris Energy,4,19,55,2,2,21,Surging
-35,COST,Costco,3,10,75,1,2,40,Surging
-36,ICE,Intercontinental Exchange,3,0,49,1,2,13,Surging
-37,SO,Southern Company,3,18,26,2,1,-11,Falling
-38,IT,Gartner,3,7,11,5,-2,-27,Falling
-39,VC,Visteon,3,20,175,1,2,136,Surging
-40,NYT,New York Times,3,14,228,1,2,188,Surging
-41,HBM,Hudbay Minerals,3,24,283,1,2,242,Surging
-42,QTUM,ETF Series Solutions Trust - Defiance Quantum ETF,3,9,317,1,2,275,Surging
-43,MAGA,ETF Series Solutions Trust - Point Bridge GOP Stock Tracker ETF,3,-8,348,2,1,305,Surging
-44,SGOV,iShares Trust - iShares 0-3 Month Treasury Bond ETF,3,6,414,1,2,370,Surging
-45,OPEN,Opendoor,3,54,54,2,1,9,Surging
-46,DNUT,Krispy Kreme,3,10,466,1,2,420,Surging
-47,API,Agora.io,3,11,549,1,2,502,Surging
-48,GRND,Grindr,3,77,0,NA,NA,-48,Falling
-49,MSFT,Microsoft,2,5,15,7,-5,-34,Falling
-50,INTC,Intel,2,4,63,1,1,13,Surging
+1,NVDA,NVIDIA,683,2254,1,340,343,0,Steady
+2,SPY,SPDR S&amp;P 500 ETF Trust,417,959,2,100,317,0,Steady
+3,ORCL,Oracle,395,1232,5,40,355,2,Rising
+4,QQQ,Invesco QQQ ETF,124,339,4,34,90,0,Steady
+5,MU,Micron Technology,108,201,3,101,7,-2,Fading
+6,TSLA,Tesla,78,257,19,8,70,13,Surging
+7,AMD,AMD,55,150,6,27,28,-1,Steady
+8,DTE,DTE Energy,52,367,7,18,34,-1,Steady
+9,MSTR,MicroStrategy,46,92,9,21,25,0,Steady
+10,SPCX,SpaceX,44,101,12,14,30,2,Rising
+11,MSFT,Microsoft,32,66,37,9,23,26,Surging
+12,IT,Gartner,29,86,43,3,26,31,Surging
+13,VOO,Vanguard S&amp;P 500 ETF,26,63,17,8,18,4,Rising
+14,GOOGL,Alphabet (Google),26,61,11,18,8,-3,Fading
+15,ET,Energy Transfer Partners,25,35,216,16,9,201,Surging
+16,GOOG,Alphabet (Google),23,56,14,19,4,-2,Fading
+17,SNDK,Sandisk,22,46,13,24,-2,-4,Fading
+18,FCF,First Commonwealth Financial Corp,21,168,307,1,20,289,Surging
+19,INTC,Intel,20,126,51,2,18,32,Surging
+20,SOXL,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share,18,27,8,23,-5,-12,Falling
+21,AAPL,Apple,16,23,69,4,12,48,Surging
+22,AM,Antero Midstream,16,34,59,17,-1,37,Surging
+23,ASTS,AST SpaceMobile,16,40,10,11,5,-13,Falling
+24,AMZN,Amazon,15,24,70,1,14,46,Surging
+25,IQ,iQIYI,15,45,26,5,10,1,Steady
+26,NBIS,Nebius Group,15,23,18,11,4,-8,Falling
+27,CRWV,CoreWeave,14,35,22,9,5,-5,Falling
+28,AVGO,Broadcom,13,35,16,13,0,-12,Falling
+29,NOW,ServiceNow,13,20,32,3,10,3,Rising
+30,EWY,BlackRock Institutional Trust Company N.A. - iShares MSCI South Korea,13,25,244,1,12,214,Surging
+31,GLD,SSgA SPDR Gold Shares,13,14,255,6,7,224,Surging
+32,META,Meta Platforms (Facebook),12,31,15,9,3,-17,Falling
+33,EU,enCore Energy,11,21,379,2,9,346,Surging
+34,RDDT,Reddit,11,20,65,1,10,31,Surging
+35,BYND,Beyond Meat,10,13,192,1,9,157,Surging
+36,NET,Cloudflare,10,16,219,2,8,183,Surging
+37,YOU,CLEAR Secure,10,22,28,6,4,-9,Falling
+38,RKLB,Rocket Lab USA,10,19,21,12,-2,-17,Falling
+39,NFLX,Netflix,9,18,23,7,2,-16,Falling
+40,ALL,Allstate,8,15,24,6,2,-16,Falling
+41,VC,Visteon,8,20,44,5,3,3,Rising
+42,SOXX,BlackRock Institutional Trust Company N.A. - BTC iShares PHLX Semicond,8,460,60,2,6,18,Surging
+43,GME,GameStop,8,9,20,7,1,-23,Falling
+44,FOR,Forestar Group,8,13,29,5,3,-15,Falling
+45,CD,Chindata,8,19,352,3,5,307,Surging
+46,IQMX,IQM Quantum Computers,8,13,423,5,3,377,Surging
+47,MRVL,Marvell Technology Group,7,22,0,NA,NA,-47,Falling
+48,HR,Healthcare Realty,7,45,174,1,6,126,Surging
+49,SSTK,Shutterstock,7,9,0,NA,NA,-49,Falling
+50,AGI,Alamos Gold,7,17,34,3,4,-16,Falling

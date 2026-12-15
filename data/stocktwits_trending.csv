@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-PFG,Principal Financial Group Inc - Registered Shares,1009,1,6.8012,1,0,1,Very Bearish,2026-12-14T09:48:36Z
-HIMS,Hims & Hers Health Inc,58223,2,6.7274,4,1,0,Very Bullish,2026-12-14T09:48:36Z
-RYTM,Rhythm Pharmaceuticals Inc.,2276,3,5.21059,1,1,0,Very Bullish,2026-12-14T09:48:36Z
-AGXI,Ace Green Holdings Inc.,272,4,4.94627,2,2,0,Very Bullish,2026-12-14T09:48:36Z
-AZN,AstraZeneca PLC,19181,5,3.45692,0,0,0,Neutral,2026-12-14T09:48:36Z
-BA,Boeing Co,198185,6,3.31209,2,0,0,Neutral,2026-12-14T09:48:36Z
-HIMX,"Himax Technologies, Inc.",18637,7,3.24098,0,0,0,Neutral,2026-12-14T09:48:36Z
-SBUX,Starbucks Corp,118427,8,3.24081,1,0,0,Neutral,2026-12-14T09:48:36Z
-SNOW,Snowflake Inc,59598,9,3.2307,0,0,0,Neutral,2026-12-14T09:48:36Z
-BTC,Grayscale Bitcoin Mini Trust ETF,4951,10,3.0466,0,0,0,Neutral,2026-12-14T09:48:36Z
-GBTC,Grayscale Bitcoin Trust,45716,11,2.88438,0,0,0,Neutral,2026-12-14T09:48:36Z
-META,Meta Platforms Inc,622116,12,2.86937,0,0,0,Neutral,2026-12-14T09:48:36Z
-PLTR,Palantir Technologies Inc,326232,13,2.83261,1,0,0,Neutral,2026-12-14T09:48:36Z
-KOD,Kodiak Sciences Inc,4903,14,2.6755,1,0,0,Neutral,2026-12-14T09:48:36Z
-MSFT,Microsoft Corp,562017,15,2.51482,0,0,0,Neutral,2026-12-14T09:48:36Z
-GME,GameStop Corp,308271,16,2.38525,3,1,0,Very Bullish,2026-12-14T09:48:36Z
-NOW,ServiceNow Inc,45954,17,2.22059,2,2,0,Very Bullish,2026-12-14T09:48:36Z
-BB,BlackBerry Ltd,152033,18,2.12247,3,2,0,Very Bullish,2026-12-14T09:48:36Z
-JASMY.X,JasmyCoin,25351,19,2.01091,0,0,0,Neutral,2026-12-14T09:48:36Z
-SOXX,iShares Semiconductor ETF,12600,20,1.98201,0,0,0,Neutral,2026-12-14T09:48:36Z
-ORCL,Oracle Corp.,74570,21,1.95866,1,0,0,Neutral,2026-12-14T09:48:36Z
-ICP.X,Internet Computer,12391,22,1.92589,1,0,1,Very Bearish,2026-12-14T09:48:36Z
-TLT,iShares 20+ Year Treasury Bond ETF,31810,23,1.85344,1,0,0,Neutral,2026-12-14T09:48:36Z
-GLXY,Galaxy Digital Inc. - Ordinary Shares - Class A,18887,24,1.84016,1,0,0,Neutral,2026-12-14T09:48:36Z
-JD,JD.com Inc - ADR,65979,25,1.84016,1,0,0,Neutral,2026-12-14T09:48:36Z
-VNDA,Vanda Pharmaceuticals Inc,6215,26,1.83385,1,1,0,Very Bullish,2026-12-14T09:48:36Z
-XAUUSD,Gold U.S. Dollar,18290,27,1.72223,0,0,0,Neutral,2026-12-14T09:48:36Z
-QBTS,D-Wave Quantum Inc,56212,28,1.49569,1,0,0,Neutral,2026-12-14T09:48:36Z
-BIDU,Baidu Inc - ADR,66541,29,1.49477,0,0,0,Neutral,2026-12-14T09:48:36Z
-CRWV,CoreWeave Inc,56040,30,1.4856,0,0,0,Neutral,2026-12-14T09:48:36Z
+ORCL,Oracle Corp.,75546,1,19.7598,3,1,0,Very Bullish,2026-12-15T15:45:30Z
+NVAX,Novavax Inc,108180,2,13.9025,1,1,0,Very Bullish,2026-12-15T15:45:30Z
+SLS,SELLAS Life Sciences Group Inc,65810,3,12.7739,5,1,1,Neutral,2026-12-15T15:45:30Z
+PFE,Pfizer Inc,114900,4,12.3144,0,0,0,Neutral,2026-12-15T15:45:30Z
+ABSI,Absci Corp,3799,5,11.5245,0,0,0,Neutral,2026-12-15T15:45:30Z
+CMPS,COMPASS Pathways,10286,6,10.5492,0,0,0,Neutral,2026-12-15T15:45:30Z
+RDDT,Reddit Inc,37821,7,10.3407,0,0,0,Neutral,2026-12-15T15:45:30Z
+UBER,Uber Technologies Inc,132460,8,10.2826,0,0,0,Neutral,2026-12-15T15:45:30Z
+FIG,Figma,16695,9,9.52804,0,0,0,Neutral,2026-12-15T15:45:30Z
+NET,Cloudflare Inc,36462,10,9.08844,0,0,0,Neutral,2026-12-15T15:45:30Z
+KTOS,Kratos Defense & Security Solutions Inc,22109,11,9.05287,0,0,0,Neutral,2026-12-15T15:45:30Z
+GOOG,Alphabet Inc - Ordinary Shares - Class C,315982,12,8.91611,0,0,0,Neutral,2026-12-15T15:45:30Z
+SPY,SPDR S&P 500 ETF Trust,641956,13,8.77603,5,2,1,Bullish,2026-12-15T15:45:30Z
+KOD,Kodiak Sciences Inc,4979,14,8.32241,0,0,0,Neutral,2026-12-15T15:45:30Z
+AAOI,Applied Optoelectronics Inc,27710,15,7.53167,0,0,0,Neutral,2026-12-15T15:45:30Z
+XERS,Xeris Biopharma Holdings Inc,10998,16,7.33917,1,0,0,Neutral,2026-12-15T15:45:30Z
+NVDA,NVIDIA Corp,703376,17,7.12867,6,2,0,Very Bullish,2026-12-15T15:45:30Z
+BB,BlackBerry Ltd,152046,18,6.84327,4,3,0,Very Bullish,2026-12-15T15:45:30Z
+AMAT,Applied Materials Inc.,36688,19,6.8308,0,0,0,Neutral,2026-12-15T15:45:30Z
+ANT,Anthropic,51950,20,6.55651,2,0,2,Very Bearish,2026-12-15T15:45:30Z
+NFLX,Netflix Inc,524090,21,6.47128,2,0,1,Very Bearish,2026-12-15T15:45:30Z
+AUDCAD,Australian Dollar / Canadian Dollar,1659,22,6.38527,0,0,0,Neutral,2026-12-15T15:45:30Z
+KODK,Eastman Kodak Co.,37409,23,6.29273,0,0,0,Neutral,2026-12-15T15:45:30Z
+TRLV,Trulieve Cannabis Corp ,7853,24,6.1815,0,0,0,Neutral,2026-12-15T15:45:30Z
+ZBCN.X,Zebec Network,5957,25,6.11355,0,0,0,Neutral,2026-12-15T15:45:30Z
+MLTX,MoonLake Immunotherapeutics,6813,26,5.99816,0,0,0,Neutral,2026-12-15T15:45:30Z
+SOFI,SoFi Technologies Inc,157590,27,5.82678,0,0,0,Neutral,2026-12-15T15:45:30Z
+AMKR,AMKOR Technology Inc.,6560,28,5.69244,0,0,0,Neutral,2026-12-15T15:45:30Z
+RTX,Raytheon Technologies Corporation,24599,29,5.6534,0,0,0,Neutral,2026-12-15T15:45:30Z
+AZN,AstraZeneca PLC,19182,30,5.64512,0,0,0,Neutral,2026-12-15T15:45:30Z

@@ -342,6 +342,36 @@
         "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:05 UTC; unix"
       }
     },
+    "carrier": {
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "description": {
+        "Package": "carrier",
+        "Title": "Isolate Functions for Remote Execution",
+        "Version": "0.4.0",
+        "Authors@R": "c(\n    person(\"Lionel\", \"Henry\", , \"lionel@posit.co\", role = c(\"aut\", \"cre\")),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
+        "Description": "Sending functions to remote processes can be wasteful of\n    resources because they carry their environments with them. With the\n    carrier package, it is easy to create functions that are isolated from\n    their environment. These isolated functions, also called crates, print\n    at the console with their total size and can be easily tested locally\n    before being sent to a remote.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://github.com/r-lib/carrier",
+        "BugReports": "https://github.com/r-lib/carrier/issues",
+        "Depends": "R (>= 4.1)",
+        "Imports": "lobstr, rlang (>= 1.0.1)",
+        "Suggests": "testthat (>= 3.0.0)",
+        "ByteCompile": "true",
+        "Config/roxygen2/markdown": "TRUE",
+        "Config/roxygen2/version": "8.1.0",
+        "Config/testthat/edition": "3",
+        "Config/usethis/last-upkeep": "2025-06-16",
+        "Encoding": "UTF-8",
+        "NeedsCompilation": "no",
+        "Packaged": "2026-10-27 19:19:42 UTC; cg334",
+        "Author": "Lionel Henry [aut, cre],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
+        "Maintainer": "Lionel Henry <lionel@posit.co>",
+        "Repository": "RSPM",
+        "Date/Publication": "2026-10-28 10:40:02 UTC",
+        "Built": "R 4.4.0; ; 2026-10-29 03:38:44 UTC; unix"
+      }
+    },
     "cli": {
       "Source": "RSPM",
       "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
@@ -1313,6 +1343,36 @@
         "Built": "R 4.4.0; ; 2026-08-12 19:08:14 UTC; unix"
       }
     },
+    "lobstr": {
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "description": {
+        "Package": "lobstr",
+        "Title": "Visualize R Data Structures with Trees",
+        "Version": "1.2.2",
+        "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\")),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"))\n  )",
+        "Description": "A set of tools for inspecting and understanding R data\n    structures inspired by str(). Includes ast() for visualizing abstract\n    syntax trees, ref() for showing shared references, cst() for showing\n    call stack trees, and obj_size() for computing object sizes.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://lobstr.r-lib.org/, https://github.com/r-lib/lobstr",
+        "BugReports": "https://github.com/r-lib/lobstr/issues",
+        "Depends": "R (>= 3.6.0)",
+        "Imports": "crayon, methods, prettyunits, rlang (>= 1.0.0)",
+        "Suggests": "covr, pillar, pkgdown, testthat (>= 3.0.0)",
+        "LinkingTo": "cpp11 (>= 0.4.2)",
+        "Config/build/compilation-database": "true",
+        "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/roxygen2/version": "8.1.0",
+        "Config/testthat/edition": "3",
+        "Encoding": "UTF-8",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-08-31 23:00:22 UTC; hadleywickham",
+        "Author": "Hadley Wickham [aut, cre],\n  Posit Software, PBC [cph, fnd]",
+        "Maintainer": "Hadley Wickham <hadley@posit.co>",
+        "Repository": "RSPM",
+        "Date/Publication": "2026-09-01 02:20:10 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-09-01 03:47:05 UTC; unix"
+      }
+    },
     "lubridate": {
       "Source": "RSPM",
       "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
@@ -1424,6 +1484,73 @@
         "Repository": "RSPM",
         "Date/Publication": "2025-03-17 20:20:02 UTC",
         "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:27 UTC; unix"
+      }
+    },
+    "mirai": {
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "description": {
+        "Type": "Package",
+        "Package": "mirai",
+        "Title": "Minimalist Async Evaluation Framework for R",
+        "Version": "2.7.4",
+        "Authors@R": "c(\n    person(\"Charlie\", \"Gao\", , \"charlie.gao@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-0750-061X\")),\n    person(\"Joe\", \"Cheng\", , \"joe@posit.co\", role = \"ctb\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\")),\n    person(\"Hibiki AI Limited\", role = \"cph\")\n  )",
+        "Description": "Evaluates R expressions asynchronously and in parallel,\n    locally or distributed across networks. An official parallel cluster\n    type for R. Built on 'nanonext' and 'NNG', its non-polling,\n    event-driven architecture scales from a laptop to thousands of\n    processes across high-performance computing clusters and cloud\n    platforms. Features FIFO scheduling with task cancellation and bounded\n    queues, promises for reactive programming, 'OpenTelemetry' distributed\n    tracing, and custom serialization for cross-language data types.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://mirai.r-lib.org, https://github.com/r-lib/mirai",
+        "BugReports": "https://github.com/r-lib/mirai/issues",
+        "Depends": "R (>= 3.6)",
+        "Imports": "nanonext (>= 1.10.4)",
+        "Suggests": "cli, litedown, mori, otel, otelsdk, secretbase",
+        "Enhances": "parallel, promises",
+        "VignetteBuilder": "litedown",
+        "Config/Needs/coverage": "rlang",
+        "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/roxygen2/markdown": "TRUE",
+        "Config/roxygen2/version": "8.1.1",
+        "Config/usethis/last-upkeep": "2026-07-11",
+        "Encoding": "UTF-8",
+        "NeedsCompilation": "no",
+        "Packaged": "2026-11-02 08:36:53 UTC; cg334",
+        "Author": "Charlie Gao [aut, cre] (ORCID: <https://orcid.org/0000-0002-0750-061X>),\n  Joe Cheng [ctb],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  Hibiki AI Limited [cph]",
+        "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
+        "Repository": "RSPM",
+        "Date/Publication": "2026-11-02 10:00:02 UTC",
+        "Built": "R 4.4.0; ; 2026-11-03 04:00:31 UTC; unix"
+      }
+    },
+    "nanonext": {
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "description": {
+        "Type": "Package",
+        "Package": "nanonext",
+        "Title": "Lightweight Toolkit for Messaging, Concurrency and the Web",
+        "Version": "1.10.4",
+        "Authors@R": "c(\n    person(\"Charlie\", \"Gao\", , \"charlie.gao@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-0750-061X\")),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\")),\n    person(\"Hibiki AI Limited\", role = \"cph\"),\n    person(\"Staysail Systems, Inc.\", role = \"cph\",\n           comment = \"NNG library\"),\n    person(\"Capitar IT Group BV\", role = \"cph\",\n           comment = \"NNG library\"),\n    person(\"The Mbed TLS Contributors\", role = \"cph\",\n           comment = \"Mbed TLS library\"),\n    person(\"Pierre\", \"L'Ecuyer\", role = \"cph\",\n           comment = \"RngStreams library\"),\n    person(\"sakura authors\", role = \"cph\",\n           comment = \"Serialization hooks\"),\n    person(\"R Consortium\", role = \"fnd\",\n           comment = c(ROR = \"01z833950\"))\n  )",
+        "Description": "R binding for NNG (Nanomsg Next Gen), a successor to ZeroMQ.\n    A toolkit for messaging, concurrency and the web. High-performance\n    socket messaging over in-process, IPC, TCP, WebSocket and secure TLS\n    transports implements 'Scalability Protocols', a standard for common\n    communications patterns including publish/subscribe, request/reply and\n    survey. A threaded concurrency framework with intuitive 'aio' objects\n    that resolve automatically upon completion of asynchronous operations,\n    and synchronisation primitives that allow R to wait on events\n    signalled by concurrent threads. A unified HTTP server hosting REST\n    endpoints, WebSocket connections and streaming on a single port, with\n    a built-in HTTP client.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://nanonext.r-lib.org, https://github.com/r-lib/nanonext",
+        "BugReports": "https://github.com/r-lib/nanonext/issues",
+        "Depends": "R (>= 3.6)",
+        "Suggests": "later, litedown, yaml",
+        "Enhances": "promises",
+        "VignetteBuilder": "litedown",
+        "Biarch": "true",
+        "Config/build/compilation-database": "true",
+        "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/roxygen2/markdown": "TRUE",
+        "Config/roxygen2/version": "8.1.0",
+        "Config/usethis/last-upkeep": "2026-07-11",
+        "Encoding": "UTF-8",
+        "SystemRequirements": "'libnng' >= 1.12 and 'libmbedtls' >= 3.0 (optional,\nbundled sources compiled otherwise)",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-10-29 19:25:46 UTC; cg334",
+        "Author": "Charlie Gao [aut, cre] (ORCID: <https://orcid.org/0000-0002-0750-061X>),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  Hibiki AI Limited [cph],\n  Staysail Systems, Inc. [cph] (NNG library),\n  Capitar IT Group BV [cph] (NNG library),\n  The Mbed TLS Contributors [cph] (Mbed TLS library),\n  Pierre L'Ecuyer [cph] (RngStreams library),\n  sakura authors [cph] (Serialization hooks),\n  R Consortium [fnd] (ROR: <https://ror.org/01z833950>)",
+        "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
+        "Repository": "RSPM",
+        "Date/Publication": "2026-10-30 10:40:02 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-10-31 03:44:06 UTC; unix"
       }
     },
     "openssl": {
@@ -1652,36 +1779,36 @@
       }
     },
     "purrr": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "purrr",
         "Title": "Functional Programming Tools",
-        "Version": "1.2.2",
+        "Version": "1.3.0",
         "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0003-4757-117X\")),\n    person(\"Lionel\", \"Henry\", , \"lionel@posit.co\", role = \"aut\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"https://ror.org/03wc8by49\"))\n  )",
         "Description": "A complete and consistent functional programming toolkit for\n    R.",
         "License": "MIT + file LICENSE",
         "URL": "https://purrr.tidyverse.org/, https://github.com/tidyverse/purrr",
         "BugReports": "https://github.com/tidyverse/purrr/issues",
         "Depends": "R (>= 4.1)",
-        "Imports": "cli (>= 3.6.1), lifecycle (>= 1.0.3), magrittr (>= 1.5.0),\nrlang (>= 1.1.1), vctrs (>= 0.6.3)",
-        "Suggests": "carrier (>= 0.3.0), covr, dplyr (>= 0.7.8), httr, knitr,\nlubridate, mirai (>= 2.5.1), rmarkdown, testthat (>= 3.0.0),\ntibble, tidyselect",
+        "Imports": "carrier (>= 0.4.0), cli (>= 3.6.1), lifecycle (>= 1.0.3),\nmagrittr (>= 1.5.0), mirai (>= 2.7.4), rlang (>= 1.3.0), vctrs\n(>= 0.6.3)",
+        "Suggests": "covr, dplyr (>= 0.7.8), httr, knitr, lubridate, rmarkdown,\ntestthat (>= 3.0.0), tibble",
         "LinkingTo": "cli",
         "VignetteBuilder": "knitr",
         "Biarch": "true",
         "Config/build/compilation-database": "true",
         "Config/Needs/website": "tidyverse/tidytemplate, tidyr",
+        "Config/roxygen2/version": "8.1.1",
         "Config/testthat/edition": "3",
         "Config/testthat/parallel": "TRUE",
         "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.3",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-04-10 10:15:54 UTC; lionel",
+        "Packaged": "2026-12-14 14:41:22 UTC; hadleywickham",
         "Author": "Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>),\n  Lionel Henry [aut],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-04-10 17:00:09 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:09:02 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-15 07:40:02 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 15:34:25 UTC; unix"
       }
     },
     "quantmod": {
@@ -2574,85 +2701,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "d12531059e4eb240b7f1c74a8919d8ab"
+      "checksum": "3ce4329a818c7da4f15353e2520f1928"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "44faafe2db19cf6967ef6fb4cc734a13"
+      "checksum": "ad9eb43650ee78e982d6095ca925e906"
     },
     "backtest_equity.csv": {
-      "checksum": "13e332630f8c5cf138d77a32d9870823"
+      "checksum": "609b5bf4ec0d067d27ea107b0e1f44a5"
     },
     "backtest_headline.csv": {
-      "checksum": "3da8ffe76a96f37c8fb2ae66269f61f5"
+      "checksum": "fb723b054b49cb3164650d7b4a3e3204"
     },
     "backtest_ic.csv": {
-      "checksum": "a5fceeae163ec587687e675fd878171f"
+      "checksum": "5ca7888a12ace5254c17606b2edd4ff6"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "727b8fd65f445636ba78b8d69646430c"
+      "checksum": "9449a6d0b0e5c0fc7cc873efaaefa03a"
     },
     "backtest_summary.csv": {
-      "checksum": "be08a18ecfaafe95522ba56ec96ea4d8"
+      "checksum": "3a7e69e4f4648192edc39ebf9ffe95c9"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "138c31c11e218d2a87623c11493d5de9"
+      "checksum": "78f88b701bd4b3e1a14a3bdc913833f1"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "d21a0685f4a805e9ab73610975044c09"
+      "checksum": "5024212230b82f011679c858096ed9dd"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "ea8507ce072c256d2d7ebfeac408e39f"
+      "checksum": "70909792453ff61695834fe56d6b53a4"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "ceb91ef791e673212e313491b3086073"
+      "checksum": "c5f4230cabfc6a42f95a531e38cb9300"
     },
     "meta.rds": {
-      "checksum": "138c31c11e218d2a87623c11493d5de9"
+      "checksum": "78f88b701bd4b3e1a14a3bdc913833f1"
     },
     "price_history.csv": {
-      "checksum": "da3ce550922aff4c2b85fde0b96c4243"
+      "checksum": "e838e105087228700e63bf956875266b"
     },
     "reversal_results.csv": {
-      "checksum": "c6289f716bc6d1b53cba0fcc12a8f454"
+      "checksum": "828ba878f5bed3720ce80bc079ac5ac3"
     },
     "score_history.csv": {
-      "checksum": "2e4d46a159ae80b49628947bd367d804"
+      "checksum": "5dae0926ec03942be7a669978b8b7f12"
     },
     "sec_filings.csv": {
-      "checksum": "059e577c598334180228896a8bd40352"
+      "checksum": "7906643d3471e53eea4b9eeba5f87faa"
     },
     "sector_performance.csv": {
-      "checksum": "654dc31a121846579f763ae3e29055e5"
+      "checksum": "84c3782e2d8ef13ff5c74db4bb3a6a9d"
     },
     "stock_news.csv": {
-      "checksum": "489f34412bcc6b4f314a79e4237db8ee"
+      "checksum": "06ef36139a843ba8938320fde0e6bb9c"
     },
     "stocktwits_trending.csv": {
-      "checksum": "4e659dbef6430b1d76c039e248001568"
+      "checksum": "7dad71670d41d15e4c693accb121e9e6"
     },
     "top15_sweetspot.csv": {
-      "checksum": "9206f31a1887403c736bec0226b623d1"
+      "checksum": "bafb6a4bae0e1336b145549fbadd27f3"
     },
     "top15_unicorns.csv": {
-      "checksum": "95d88dbef0cf9128d214d059e9b811e2"
+      "checksum": "e6b6238031e2b0d4989630bb3cfd309e"
     },
     "tv_channels.csv": {
-      "checksum": "a6939968987671c63a555ce5714b987d"
+      "checksum": "baabf8471474997ad29fc8711fc5d282"
     },
     "wsb_trending.csv": {
-      "checksum": "165cb182d7b2f56ddfbfb459a88f45b4"
+      "checksum": "d2549012a40568865efd9c33076bcaed"
     }
   },
   "users": null
