@@ -34,7 +34,7 @@
         "Maintainer": "Garrick Aden-Buie <garrick@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-09-02 22:00:06 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:12:09 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:31:25 UTC; unix"
       }
     },
     "R6": {
@@ -61,7 +61,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-02-15 00:50:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:45:23 UTC; unix"
       }
     },
     "RColorBrewer": {
@@ -83,7 +83,7 @@
         "Repository": "RSPM",
         "Date/Publication": "2022-04-03 19:20:13 UTC",
         "Encoding": "UTF-8",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:45:23 UTC; unix"
       }
     },
     "Rcpp": {
@@ -111,7 +111,7 @@
         "Maintainer": "Dirk Eddelbuettel <edd@debian.org>",
         "Repository": "RSPM",
         "Date/Publication": "2026-07-05 08:30:08 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:24 UTC; unix"
       }
     },
     "S7": {
@@ -143,7 +143,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-12-04 23:10:13 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-05 03:37:07 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:01 UTC; unix"
       }
     },
     "TTR": {
@@ -197,7 +197,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2024-10-04 07:20:03 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:24 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:06:36 UTC; unix"
       }
     },
     "base64enc": {
@@ -221,7 +221,7 @@
         "Repository": "RSPM",
         "Date/Publication": "2026-02-02 06:31:10 UTC",
         "Encoding": "UTF-8",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:36 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:24 UTC; unix"
       }
     },
     "bit": {
@@ -249,7 +249,7 @@
         "Maintainer": "Michael Chirico <MichaelChirico4@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2025-03-06 10:50:01 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:46 UTC; unix"
       }
     },
     "bit64": {
@@ -279,7 +279,7 @@
         "Maintainer": "Michael Chirico <michaelchirico4@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-09-01 09:30:09 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-09-02 03:40:22 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:48:32 UTC; unix"
       }
     },
     "bslib": {
@@ -312,7 +312,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-08-04 00:40:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:10:10 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:16:02 UTC; unix"
       }
     },
     "cachem": {
@@ -339,7 +339,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2024-05-16 09:50:11 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:05 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:05:57 UTC; unix"
       }
     },
     "carrier": {
@@ -398,7 +398,7 @@
         "Maintainer": "Gábor Csárdi <gabor@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-04-09 09:50:18 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:46:12 UTC; unix"
       }
     },
     "clipr": {
@@ -427,7 +427,7 @@
         "Maintainer": "Matthew Lincoln <matthew.d.lincoln@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-05-25 05:50:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:33 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:46:00 UTC; unix"
       }
     },
     "commonmark": {
@@ -453,7 +453,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2025-07-07 13:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:13 UTC; unix"
       }
     },
     "cpp11": {
@@ -482,7 +482,7 @@
         "Maintainer": "Davis Vaughan <davis@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-05-06 14:40:12 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:45:55 UTC; unix"
       }
     },
     "crayon": {
@@ -509,7 +509,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2024-06-20 13:00:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:45:46 UTC; unix"
       }
     },
     "crosstalk": {
@@ -536,7 +536,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-08-26 23:50:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:32 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:10:34 UTC; unix"
       }
     },
     "curl": {
@@ -565,7 +565,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-12-11 17:42:06 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-12 03:25:05 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:09 UTC; unix"
       }
     },
     "data.table": {
@@ -592,7 +592,7 @@
         "Maintainer": "Tyson Barrett <t.barrett88@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-08-24 08:40:13 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-25 04:05:36 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:58 UTC; unix"
       }
     },
     "digest": {
@@ -619,7 +619,7 @@
         "Maintainer": "Dirk Eddelbuettel <edd@debian.org>",
         "Repository": "RSPM",
         "Date/Publication": "2025-11-19 13:20:08 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:32 UTC; unix"
       }
     },
     "dplyr": {
@@ -651,7 +651,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-04-03 07:30:08 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:09:29 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:19:56 UTC; unix"
       }
     },
     "evaluate": {
@@ -679,7 +679,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-08-27 16:40:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:45:28 UTC; unix"
       }
     },
     "farver": {
@@ -705,7 +705,7 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2024-05-13 09:33:09 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:39 UTC; unix"
       }
     },
     "fastmap": {
@@ -729,7 +729,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2024-05-15 09:00:07 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:44 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:45:10 UTC; unix"
       }
     },
     "fontawesome": {
@@ -758,7 +758,7 @@
         "Maintainer": "Richard Iannone <rich@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2024-11-16 17:30:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:25 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:10:31 UTC; unix"
       }
     },
     "fs": {
@@ -791,7 +791,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-04-18 15:10:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:52 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:49:11 UTC; unix"
       }
     },
     "generics": {
@@ -819,7 +819,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-05-09 23:50:06 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:49:08 UTC; unix"
       }
     },
     "ggplot2": {
@@ -852,7 +852,7 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-12-03 13:50:12 UTC",
-        "Built": "R 4.4.0; ; 2026-12-04 03:47:03 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:13:28 UTC; unix"
       }
     },
     "glue": {
@@ -883,7 +883,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-04-17 05:11:01 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:44 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:49:14 UTC; unix"
       }
     },
     "gtable": {
@@ -913,7 +913,7 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2024-10-25 13:20:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:31 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:10:31 UTC; unix"
       }
     },
     "highr": {
@@ -941,7 +941,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
         "Date/Publication": "2026-03-06 06:30:47 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:09 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:07:20 UTC; unix"
       }
     },
     "hms": {
@@ -969,7 +969,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "RSPM",
         "Date/Publication": "2025-10-17 05:10:11 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:09:03 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:13:24 UTC; unix"
       }
     },
     "htmltools": {
@@ -1000,7 +1000,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-12-04 11:50:09 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:07 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:05:58 UTC; unix"
       }
     },
     "htmlwidgets": {
@@ -1028,7 +1028,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2023-12-06 06:00:06 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:11:27 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:27:52 UTC; unix"
       }
     },
     "httpuv": {
@@ -1061,7 +1061,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-03-18 06:12:59 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:09:06 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:13:32 UTC; unix"
       }
     },
     "httr": {
@@ -1089,7 +1089,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-09-01 13:20:02 UTC",
-        "Built": "R 4.4.0; ; 2026-09-02 03:41:10 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:13:54 UTC; unix"
       }
     },
     "isoband": {
@@ -1120,7 +1120,7 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-12-07 06:10:07 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:56 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:05:57 UTC; unix"
       }
     },
     "jquerylib": {
@@ -1144,7 +1144,7 @@
         "Maintainer": "Carson Sievert <carson@rstudio.com>",
         "Repository": "RSPM",
         "Date/Publication": "2021-04-26 17:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:28 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:10:31 UTC; unix"
       }
     },
     "jsonlite": {
@@ -1170,7 +1170,7 @@
         "Author": "Jeroen Ooms [aut, cre] (<https://orcid.org/0000-0002-4035-0289>),\n  Duncan Temple Lang [ctb],\n  Lloyd Hilaiel [cph] (author of bundled libyajl)",
         "Repository": "RSPM",
         "Date/Publication": "2025-03-27 06:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:50:47 UTC; unix"
       }
     },
     "knitr": {
@@ -1200,7 +1200,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
         "Date/Publication": "2026-09-06 19:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-09-07 03:43:21 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:11:29 UTC; unix"
       }
     },
     "labeling": {
@@ -1223,7 +1223,7 @@
         "Repository": "RSPM",
         "Date/Publication": "2023-08-29 22:20:02 UTC",
         "Encoding": "UTF-8",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:29 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:50:47 UTC; unix"
       }
     },
     "later": {
@@ -1256,7 +1256,7 @@
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-03-05 07:50:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:03 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:05:59 UTC; unix"
       }
     },
     "lattice": {
@@ -1311,7 +1311,7 @@
         "Repository": "RSPM",
         "Date/Publication": "2026-04-04 05:10:53 UTC",
         "Encoding": "UTF-8",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:11 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:05:57 UTC; unix"
       }
     },
     "lifecycle": {
@@ -1340,7 +1340,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-01-08 08:00:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:14 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:05:56 UTC; unix"
       }
     },
     "lobstr": {
@@ -1404,7 +1404,7 @@
         "Author": "Vitalie Spinu [aut, cre],\n  Garrett Grolemund [aut],\n  Hadley Wickham [aut],\n  Davis Vaughan [ctb],\n  Ian Lyttle [ctb],\n  Imanuel Costigan [ctb],\n  Jason Law [ctb],\n  Doug Mitarotonda [ctb],\n  Joseph Larmarange [ctb],\n  Jonathan Boiser [ctb],\n  Chel Hee Lee [ctb]",
         "Repository": "RSPM",
         "Date/Publication": "2026-02-04 09:00:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:11 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:00:43 UTC; unix"
       }
     },
     "magrittr": {
@@ -1433,7 +1433,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-04-04 08:00:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:51:08 UTC; unix"
       }
     },
     "memoise": {
@@ -1458,7 +1458,7 @@
         "Maintainer": "Winston Chang <winston@rstudio.com>",
         "Repository": "RSPM",
         "Date/Publication": "2021-11-26 16:11:10 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:25 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:10:30 UTC; unix"
       }
     },
     "mime": {
@@ -1483,7 +1483,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
         "Date/Publication": "2025-03-17 20:20:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:27 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:51:19 UTC; unix"
       }
     },
     "mirai": {
@@ -1516,7 +1516,7 @@
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-11-02 10:00:02 UTC",
-        "Built": "R 4.4.0; ; 2026-11-03 04:00:31 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:59:46 UTC; unix"
       }
     },
     "nanonext": {
@@ -1550,7 +1550,7 @@
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-10-30 10:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-10-31 03:44:06 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:51:48 UTC; unix"
       }
     },
     "openssl": {
@@ -1578,7 +1578,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-12-07 05:00:03 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-08 03:34:21 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:11:06 UTC; unix"
       }
     },
     "otel": {
@@ -1605,7 +1605,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-11-07 15:20:02 UTC",
-        "Built": "R 4.4.0; ; 2026-11-08 03:47:32 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:53:02 UTC; unix"
       }
     },
     "pillar": {
@@ -1638,7 +1638,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "RSPM",
         "Date/Publication": "2025-09-17 11:20:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:57 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:13:22 UTC; unix"
       }
     },
     "pkgconfig": {
@@ -1662,7 +1662,7 @@
         "Packaged": "2019-09-22 08:42:40 UTC; gaborcsardi",
         "Repository": "RSPM",
         "Date/Publication": "2019-09-22 09:20:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:28 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:56:44 UTC; unix"
       }
     },
     "plotly": {
@@ -1690,7 +1690,7 @@
         "Maintainer": "Carson Sievert <cpsievert1@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-07-22 06:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:12:29 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:39:08 UTC; unix"
       }
     },
     "prettyunits": {
@@ -1715,7 +1715,7 @@
         "Maintainer": "Gabor Csardi <csardi.gabor@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2023-09-24 21:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:32 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 21:57:20 UTC; unix"
       }
     },
     "progress": {
@@ -1743,7 +1743,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2023-12-06 10:30:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:09:18 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:16:51 UTC; unix"
       }
     },
     "promises": {
@@ -1775,12 +1775,12 @@
         "Maintainer": "Barret Schloerke <barret@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-11-01 06:30:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:08:46 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:10:33 UTC; unix"
       }
     },
     "purrr": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "description": {
         "Package": "purrr",
         "Title": "Functional Programming Tools",
@@ -1806,9 +1806,9 @@
         "Packaged": "2026-12-14 14:41:22 UTC; hadleywickham",
         "Author": "Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>),\n  Lionel Henry [aut],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-15 07:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 15:34:25 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-16 03:32:43 UTC; unix"
       }
     },
     "quantmod": {
@@ -1865,7 +1865,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-01-17 08:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:35 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:59:03 UTC; unix"
       }
     },
     "readr": {
@@ -1898,7 +1898,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-02-19 18:10:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:10:47 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:28:04 UTC; unix"
       }
     },
     "rlang": {
@@ -1931,7 +1931,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-07-05 08:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:30 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:59:13 UTC; unix"
       }
     },
     "rmarkdown": {
@@ -1961,7 +1961,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
         "Date/Publication": "2026-09-01 13:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-09-02 03:41:10 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:23:44 UTC; unix"
       }
     },
     "sass": {
@@ -1990,7 +1990,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-11-20 08:50:18 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-11-21 04:01:49 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:10:45 UTC; unix"
       }
     },
     "scales": {
@@ -2020,7 +2020,7 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-04-24 11:00:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:09:05 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:10:34 UTC; unix"
       }
     },
     "shiny": {
@@ -2050,7 +2050,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-12-10 16:10:08 UTC",
-        "Built": "R 4.4.0; ; 2026-12-11 03:27:49 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:23:34 UTC; unix"
       }
     },
     "sourcetools": {
@@ -2075,7 +2075,7 @@
         "Author": "Kevin Ushey [aut, cre]",
         "Repository": "RSPM",
         "Date/Publication": "2026-03-28 06:10:35 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:34 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:59:25 UTC; unix"
       }
     },
     "stringi": {
@@ -2105,7 +2105,7 @@
         "License_is_FOSS": "yes",
         "Repository": "RSPM",
         "Date/Publication": "2026-08-04 16:30:03 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:43 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:00:02 UTC; unix"
       }
     },
     "stringr": {
@@ -2136,7 +2136,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-11-04 14:00:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:09:02 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:13:32 UTC; unix"
       }
     },
     "sys": {
@@ -2162,7 +2162,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2024-10-04 09:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:37 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:00:12 UTC; unix"
       }
     },
     "tibble": {
@@ -2197,7 +2197,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-01-11 10:10:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:09:11 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:16:47 UTC; unix"
       }
     },
     "tidyr": {
@@ -2229,7 +2229,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-12-19 09:20:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:10:03 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:24:14 UTC; unix"
       }
     },
     "tidyselect": {
@@ -2259,7 +2259,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2024-03-11 14:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:09:03 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:13:22 UTC; unix"
       }
     },
     "timechange": {
@@ -2286,7 +2286,7 @@
         "Maintainer": "Vitalie Spinu <spinuvit@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-01-29 22:20:08 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:41 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:52:42 UTC; unix"
       }
     },
     "tinytex": {
@@ -2312,7 +2312,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
         "Date/Publication": "2026-11-25 04:30:02 UTC",
-        "Built": "R 4.4.0; ; 2026-11-26 03:53:30 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:07:20 UTC; unix"
       }
     },
     "tzdb": {
@@ -2341,7 +2341,7 @@
         "Maintainer": "Davis Vaughan <davis@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-03-15 22:50:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:42 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:52:42 UTC; unix"
       }
     },
     "utf8": {
@@ -2368,7 +2368,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "RSPM",
         "Date/Publication": "2025-06-08 19:00:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:41 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:00:51 UTC; unix"
       }
     },
     "vctrs": {
@@ -2401,7 +2401,7 @@
         "Maintainer": "Davis Vaughan <davis@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-12-10 22:00:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-11 03:30:28 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:10:31 UTC; unix"
       }
     },
     "viridisLite": {
@@ -2428,7 +2428,7 @@
         "Author": "Simon Garnier [aut, cre],\n  Noam Ross [ctb, cph],\n  Bob Rudis [ctb, cph],\n  Marco Sciaini [ctb, cph],\n  Antônio Pedro Camargo [ctb, cph],\n  Cédric Scherer [ctb, cph]",
         "Repository": "RSPM",
         "Date/Publication": "2026-02-04 06:40:10 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:45 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:01:10 UTC; unix"
       }
     },
     "vroom": {
@@ -2463,7 +2463,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-03-31 05:10:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:09:37 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:21:53 UTC; unix"
       }
     },
     "watcher": {
@@ -2496,7 +2496,7 @@
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-12-03 04:00:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-04 03:44:19 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:10:35 UTC; unix"
       }
     },
     "withr": {
@@ -2526,7 +2526,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-06-19 05:30:02 UTC",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:41 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:01:18 UTC; unix"
       }
     },
     "xfun": {
@@ -2552,7 +2552,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
         "Date/Publication": "2026-11-30 04:50:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-01 16:21:14 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:01:33 UTC; unix"
       }
     },
     "xml2": {
@@ -2583,7 +2583,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-06-22 15:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:08:31 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:06:03 UTC; unix"
       }
     },
     "xtable": {
@@ -2609,7 +2609,7 @@
         "Author": "David B. Dahl [aut],\n  David Scott [aut, cre],\n  Charles Roosen [aut],\n  Arni Magnusson [aut],\n  Jonathan Swinton [aut],\n  Ajay Shah [ctb],\n  Arne Henningsen [ctb],\n  Benno Puetz [ctb],\n  Bernhard Pfaff [ctb],\n  Claudio Agostinelli [ctb],\n  Claudius Loehnert [ctb],\n  David Mitchell [ctb],\n  David Whiting [ctb],\n  Fernando da Rosa [ctb],\n  Guido Gay [ctb],\n  Guido Schulz [ctb],\n  Ian Fellows [ctb],\n  Jeff Laake [ctb],\n  John Walker [ctb],\n  Jun Yan [ctb],\n  Liviu Andronic [ctb],\n  Markus Loecher [ctb],\n  Martin Gubri [ctb],\n  Matthieu Stigler [ctb],\n  Robert Castelo [ctb],\n  Seth Falcon [ctb],\n  Stefan Edwards [ctb],\n  Sven Garbade [ctb],\n  Uwe Ligges [ctb]",
         "Date/Publication": "2026-02-22 11:20:02 UTC",
         "Encoding": "UTF-8",
-        "Built": "R 4.4.0; ; 2026-08-12 19:07:41 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-15 22:02:30 UTC; unix"
       }
     },
     "xts": {
@@ -2637,7 +2637,7 @@
         "Maintainer": "Joshua M. Ulrich <josh.m.ulrich@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2026-09-08 16:50:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-09-26 03:55:21 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:05:36 UTC; unix"
       }
     },
     "yaml": {
@@ -2665,7 +2665,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2025-12-10 07:00:01 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-08-12 19:07:45 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:02:30 UTC; unix"
       }
     },
     "zoo": {
@@ -2692,7 +2692,7 @@
         "Repository": "RSPM",
         "Date/Publication": "2026-09-25 09:10:02 UTC",
         "Encoding": "UTF-8",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-09-26 03:52:43 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:58:56 UTC; unix"
       }
     }
   },
@@ -2701,85 +2701,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "3ce4329a818c7da4f15353e2520f1928"
+      "checksum": "c73e712cfae87eb490a7d7db1744a822"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "ad9eb43650ee78e982d6095ca925e906"
+      "checksum": "8b27859eccd7f80acf1996ecdf5045fc"
     },
     "backtest_equity.csv": {
-      "checksum": "609b5bf4ec0d067d27ea107b0e1f44a5"
+      "checksum": "1104ef986ae575a33185e798bc69fec0"
     },
     "backtest_headline.csv": {
-      "checksum": "fb723b054b49cb3164650d7b4a3e3204"
+      "checksum": "56207157bb34c54fa7e99990dac91b1b"
     },
     "backtest_ic.csv": {
-      "checksum": "5ca7888a12ace5254c17606b2edd4ff6"
+      "checksum": "edb5a75529f6f8c58e18bd4b8542cd81"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "9449a6d0b0e5c0fc7cc873efaaefa03a"
+      "checksum": "409b18406ea25b1db60fc013a0a63c00"
     },
     "backtest_summary.csv": {
-      "checksum": "3a7e69e4f4648192edc39ebf9ffe95c9"
+      "checksum": "e1678f84d101601ae9517089a6db9147"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "78f88b701bd4b3e1a14a3bdc913833f1"
+      "checksum": "f76563f51cdf2b7470f6c85bf750403c"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "5024212230b82f011679c858096ed9dd"
+      "checksum": "a01be04ae5fb16d477711eed868bbb1c"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "70909792453ff61695834fe56d6b53a4"
+      "checksum": "2de591cbd29a4df8cf4f2706590f1f86"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "c5f4230cabfc6a42f95a531e38cb9300"
+      "checksum": "96267df120e3fe4fa83e35e12db3421a"
     },
     "meta.rds": {
-      "checksum": "78f88b701bd4b3e1a14a3bdc913833f1"
+      "checksum": "f76563f51cdf2b7470f6c85bf750403c"
     },
     "price_history.csv": {
-      "checksum": "e838e105087228700e63bf956875266b"
+      "checksum": "7b7c6ece4c2ea6309fcb5562f9f95115"
     },
     "reversal_results.csv": {
-      "checksum": "828ba878f5bed3720ce80bc079ac5ac3"
+      "checksum": "7f14e89d665cf3eef077ff69b87711ae"
     },
     "score_history.csv": {
-      "checksum": "5dae0926ec03942be7a669978b8b7f12"
+      "checksum": "ce89afd1576eab51c24407bcabca0ff9"
     },
     "sec_filings.csv": {
-      "checksum": "7906643d3471e53eea4b9eeba5f87faa"
+      "checksum": "9e64e1b1c059850301c947a39af5c2d1"
     },
     "sector_performance.csv": {
-      "checksum": "84c3782e2d8ef13ff5c74db4bb3a6a9d"
+      "checksum": "134838fd13befd18bcf41e88e9328c44"
     },
     "stock_news.csv": {
-      "checksum": "06ef36139a843ba8938320fde0e6bb9c"
+      "checksum": "471732a6dfddf063821546a0c485b942"
     },
     "stocktwits_trending.csv": {
-      "checksum": "7dad71670d41d15e4c693accb121e9e6"
+      "checksum": "bcb429142e109f2c81fd70c543943019"
     },
     "top15_sweetspot.csv": {
-      "checksum": "bafb6a4bae0e1336b145549fbadd27f3"
+      "checksum": "7e615254229a3a78d2bd16d3ed9846a2"
     },
     "top15_unicorns.csv": {
-      "checksum": "e6b6238031e2b0d4989630bb3cfd309e"
+      "checksum": "883bddb067c3f7470da7068003b83072"
     },
     "tv_channels.csv": {
-      "checksum": "baabf8471474997ad29fc8711fc5d282"
+      "checksum": "f6de7fd839263f03dcc96f7c1b66c5e2"
     },
     "wsb_trending.csv": {
-      "checksum": "d2549012a40568865efd9c33076bcaed"
+      "checksum": "0c083e6e95550a6cad08370f5fdd5678"
     }
   },
   "users": null
