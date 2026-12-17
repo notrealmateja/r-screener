@@ -1089,7 +1089,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-09-01 13:20:02 UTC",
-        "Built": "R 4.4.0; ; 2026-12-15 22:13:54 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-16 03:36:03 UTC; unix"
       }
     },
     "isoband": {
@@ -1743,7 +1743,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "RSPM",
         "Date/Publication": "2023-12-06 10:30:02 UTC",
-        "Built": "R 4.4.0; ; 2026-12-15 22:16:51 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-16 03:39:15 UTC; unix"
       }
     },
     "promises": {
@@ -1961,7 +1961,7 @@
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "RSPM",
         "Date/Publication": "2026-09-01 13:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-12-15 22:23:44 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-16 03:43:18 UTC; unix"
       }
     },
     "sass": {
@@ -2024,13 +2024,13 @@
       }
     },
     "shiny": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Type": "Package",
         "Package": "shiny",
         "Title": "Web Application Framework for R",
-        "Version": "1.16.0",
+        "Version": "1.16.1",
         "Authors@R": "c(\n    person(\"Winston\", \"Chang\", , \"winston@posit.co\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-1576-2126\")),\n    person(\"Joe\", \"Cheng\", , \"joe@posit.co\", role = \"aut\"),\n    person(\"JJ\", \"Allaire\", , \"jj@posit.co\", role = \"aut\"),\n    person(\"Carson\", \"Sievert\", , \"carson@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-4958-2844\")),\n    person(\"Barret\", \"Schloerke\", , \"barret@posit.co\", role = \"aut\",\n           comment = c(ORCID = \"0000-0001-9986-114X\")),\n    person(\"Garrick\", \"Aden-Buie\", , \"garrick@adenbuie.com\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-7111-0077\")),\n    person(\"Yihui\", \"Xie\", , \"yihui@posit.co\", role = \"aut\"),\n    person(\"Jeff\", \"Allen\", role = \"aut\"),\n    person(\"Jonathan\", \"McPherson\", , \"jonathan@posit.co\", role = \"aut\"),\n    person(\"Alan\", \"Dipert\", role = \"aut\"),\n    person(\"Barbara\", \"Borges\", role = \"aut\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\")),\n    person(, \"jQuery Foundation\", role = \"cph\",\n           comment = \"jQuery library and jQuery UI library\"),\n    person(, \"jQuery contributors\", role = c(\"ctb\", \"cph\"),\n           comment = \"jQuery library; authors listed in inst/www/shared/jquery-AUTHORS.txt\"),\n    person(, \"jQuery UI contributors\", role = c(\"ctb\", \"cph\"),\n           comment = \"jQuery UI library; authors listed in inst/www/shared/jqueryui/AUTHORS.txt\"),\n    person(\"Mark\", \"Otto\", role = \"ctb\",\n           comment = \"Bootstrap library\"),\n    person(\"Jacob\", \"Thornton\", role = \"ctb\",\n           comment = \"Bootstrap library\"),\n    person(, \"Bootstrap contributors\", role = \"ctb\",\n           comment = \"Bootstrap library\"),\n    person(, \"Twitter, Inc\", role = \"cph\",\n           comment = \"Bootstrap library\"),\n    person(\"Prem Nawaz\", \"Khan\", role = \"ctb\",\n           comment = \"Bootstrap accessibility plugin\"),\n    person(\"Victor\", \"Tsaran\", role = \"ctb\",\n           comment = \"Bootstrap accessibility plugin\"),\n    person(\"Dennis\", \"Lembree\", role = \"ctb\",\n           comment = \"Bootstrap accessibility plugin\"),\n    person(\"Srinivasu\", \"Chakravarthula\", role = \"ctb\",\n           comment = \"Bootstrap accessibility plugin\"),\n    person(\"Cathy\", \"O'Connor\", role = \"ctb\",\n           comment = \"Bootstrap accessibility plugin\"),\n    person(, \"PayPal, Inc\", role = \"cph\",\n           comment = \"Bootstrap accessibility plugin\"),\n    person(\"Stefan\", \"Petre\", role = c(\"ctb\", \"cph\"),\n           comment = \"Bootstrap-datepicker library\"),\n    person(\"Andrew\", \"Rowls\", role = c(\"ctb\", \"cph\"),\n           comment = \"Bootstrap-datepicker library\"),\n    person(\"Brian\", \"Reavis\", role = c(\"ctb\", \"cph\"),\n           comment = \"selectize.js library\"),\n    person(\"Salmen\", \"Bejaoui\", role = c(\"ctb\", \"cph\"),\n           comment = \"selectize-plugin-a11y library\"),\n    person(\"Denis\", \"Ineshin\", role = c(\"ctb\", \"cph\"),\n           comment = \"ion.rangeSlider library\"),\n    person(\"Sami\", \"Samhuri\", role = c(\"ctb\", \"cph\"),\n           comment = \"Javascript strftime library\"),\n    person(, \"SpryMedia Limited\", role = c(\"ctb\", \"cph\"),\n           comment = \"DataTables library\"),\n    person(\"Ivan\", \"Sagalaev\", role = c(\"ctb\", \"cph\"),\n           comment = \"highlight.js library\"),\n    person(\"R Core Team\", role = c(\"ctb\", \"cph\"),\n           comment = \"tar implementation from R\")\n  )",
         "Description": "Makes it incredibly easy to build interactive web\n    applications with R. Automatic \"reactive\" binding between inputs and\n    outputs and extensive prebuilt widgets make it possible to build\n    beautiful, responsive, and powerful applications with minimal effort.",
         "License": "MIT + file LICENSE",
@@ -2045,12 +2045,12 @@
         "Encoding": "UTF-8",
         "Collate": "'app-handle.R' 'globals.R' 'app-state.R' 'app_template.R'\n'bind-cache.R' 'bind-event.R' 'bookmark-state-local.R'\n'bookmark-state.R' 'bootstrap-deprecated.R'\n'bootstrap-layout.R' 'conditions.R' 'map.R' 'utils.R'\n'bootstrap.R' 'busy-indicators-spinners.R' 'busy-indicators.R'\n'cache-utils.R' 'deprecated.R' 'devmode.R' 'diagnose.R'\n'extended-task.R' 'fileupload.R' 'graph.R' 'reactives.R'\n'reactive-domains.R' 'history.R' 'hooks.R' 'html-deps.R'\n'image-interact-opts.R' 'image-interact.R' 'imageutils.R'\n'input-action.R' 'input-checkbox.R' 'input-checkboxgroup.R'\n'input-date.R' 'input-daterange.R' 'input-file.R'\n'input-numeric.R' 'input-password.R' 'input-radiobuttons.R'\n'input-select.R' 'input-slider.R' 'input-submit.R'\n'input-text.R' 'input-textarea.R' 'input-utils.R'\n'insert-tab.R' 'insert-ui.R' 'jqueryui.R' 'knitr.R'\n'middleware-shiny.R' 'middleware.R' 'timer.R' 'shiny.R'\n'mock-session.R' 'modal.R' 'modules.R' 'notifications.R'\n'otel-attr-srcref.R' 'otel-collect.R' 'otel-enable.R'\n'otel-error.R' 'otel-label.R' 'otel-reactive-update.R'\n'otel-session.R' 'otel-shiny.R' 'otel-with.R' 'priorityqueue.R'\n'progress.R' 'react.R' 'reexports.R' 'render-cached-plot.R'\n'render-plot.R' 'render-table.R' 'run-url.R' 'runapp.R'\n'serializers.R' 'server-input-handlers.R'\n'server-resource-paths.R' 'server.R' 'shiny-options.R'\n'shiny-package.R' 'shinyapp.R' 'shinyui.R' 'shinywrappers.R'\n'showcase.R' 'snapshot.R' 'staticimports.R' 'tar.R'\n'test-export.R' 'test-server.R' 'test.R' 'update-input.R'\n'utils-lang.R' 'utils-tags.R' 'version_bs_date_picker.R'\n'version_ion_range_slider.R' 'version_jquery.R'\n'version_jqueryui.R' 'version_selectize.R' 'version_strftime.R'\n'viewer.R' 'websocket-origin.R'",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-09 23:42:42 UTC; cpsievert",
+        "Packaged": "2026-12-15 22:53:56 UTC; cpsievert",
         "Author": "Winston Chang [aut] (ORCID: <https://orcid.org/0000-0002-1576-2126>),\n  Joe Cheng [aut],\n  JJ Allaire [aut],\n  Carson Sievert [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-4958-2844>),\n  Barret Schloerke [aut] (ORCID: <https://orcid.org/0000-0001-9986-114X>),\n  Garrick Aden-Buie [aut] (ORCID:\n    <https://orcid.org/0000-0002-7111-0077>),\n  Yihui Xie [aut],\n  Jeff Allen [aut],\n  Jonathan McPherson [aut],\n  Alan Dipert [aut],\n  Barbara Borges [aut],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  jQuery Foundation [cph] (jQuery library and jQuery UI library),\n  jQuery contributors [ctb, cph] (jQuery library; authors listed in\n    inst/www/shared/jquery-AUTHORS.txt),\n  jQuery UI contributors [ctb, cph] (jQuery UI library; authors listed in\n    inst/www/shared/jqueryui/AUTHORS.txt),\n  Mark Otto [ctb] (Bootstrap library),\n  Jacob Thornton [ctb] (Bootstrap library),\n  Bootstrap contributors [ctb] (Bootstrap library),\n  Twitter, Inc [cph] (Bootstrap library),\n  Prem Nawaz Khan [ctb] (Bootstrap accessibility plugin),\n  Victor Tsaran [ctb] (Bootstrap accessibility plugin),\n  Dennis Lembree [ctb] (Bootstrap accessibility plugin),\n  Srinivasu Chakravarthula [ctb] (Bootstrap accessibility plugin),\n  Cathy O'Connor [ctb] (Bootstrap accessibility plugin),\n  PayPal, Inc [cph] (Bootstrap accessibility plugin),\n  Stefan Petre [ctb, cph] (Bootstrap-datepicker library),\n  Andrew Rowls [ctb, cph] (Bootstrap-datepicker library),\n  Brian Reavis [ctb, cph] (selectize.js library),\n  Salmen Bejaoui [ctb, cph] (selectize-plugin-a11y library),\n  Denis Ineshin [ctb, cph] (ion.rangeSlider library),\n  Sami Samhuri [ctb, cph] (Javascript strftime library),\n  SpryMedia Limited [ctb, cph] (DataTables library),\n  Ivan Sagalaev [ctb, cph] (highlight.js library),\n  R Core Team [ctb, cph] (tar implementation from R)",
         "Maintainer": "Carson Sievert <carson@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-12-10 16:10:08 UTC",
-        "Built": "R 4.4.0; ; 2026-12-15 22:23:34 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-16 11:30:02 UTC",
+        "Built": "R 4.4.0; ; 2026-12-17 01:54:34 UTC; unix"
       }
     },
     "sourcetools": {
@@ -2701,85 +2701,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "c73e712cfae87eb490a7d7db1744a822"
+      "checksum": "f41f931e21c63f96b200e1c3a7bbd2ff"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "8b27859eccd7f80acf1996ecdf5045fc"
+      "checksum": "6a47eac1d8c9dc4a55e21f93c92ae51d"
     },
     "backtest_equity.csv": {
-      "checksum": "1104ef986ae575a33185e798bc69fec0"
+      "checksum": "cb6cf4cb51955a85e7b5eef4850157a0"
     },
     "backtest_headline.csv": {
-      "checksum": "56207157bb34c54fa7e99990dac91b1b"
+      "checksum": "df3c8820c35e69240e9aee0870723154"
     },
     "backtest_ic.csv": {
-      "checksum": "edb5a75529f6f8c58e18bd4b8542cd81"
+      "checksum": "94d2f640022e39c52e048f986f6564d0"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "409b18406ea25b1db60fc013a0a63c00"
+      "checksum": "c06fcda9be2ebfb668e9f10d6189e096"
     },
     "backtest_summary.csv": {
-      "checksum": "e1678f84d101601ae9517089a6db9147"
+      "checksum": "87895ab1b842e0c76850b8c20fb8721e"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "f76563f51cdf2b7470f6c85bf750403c"
+      "checksum": "e496c076a5500ccec348d00e335764db"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "a01be04ae5fb16d477711eed868bbb1c"
+      "checksum": "54bc1111156eacd41a20fc6c8e200f6d"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "2de591cbd29a4df8cf4f2706590f1f86"
+      "checksum": "e1f711b0451f51ceb7900504b0aca346"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "96267df120e3fe4fa83e35e12db3421a"
+      "checksum": "12f9496ca9d145d9351517fbfba829f4"
     },
     "meta.rds": {
-      "checksum": "f76563f51cdf2b7470f6c85bf750403c"
+      "checksum": "e496c076a5500ccec348d00e335764db"
     },
     "price_history.csv": {
-      "checksum": "7b7c6ece4c2ea6309fcb5562f9f95115"
+      "checksum": "baffcaaf81d60c5574337251af8069c9"
     },
     "reversal_results.csv": {
-      "checksum": "7f14e89d665cf3eef077ff69b87711ae"
+      "checksum": "a1f1e0087295c9997c7166c494e22d44"
     },
     "score_history.csv": {
-      "checksum": "ce89afd1576eab51c24407bcabca0ff9"
+      "checksum": "e966df253b14d5230a2247e013c7fb15"
     },
     "sec_filings.csv": {
-      "checksum": "9e64e1b1c059850301c947a39af5c2d1"
+      "checksum": "a5b0b9363306f5d5b3db609a6d8f60f5"
     },
     "sector_performance.csv": {
-      "checksum": "134838fd13befd18bcf41e88e9328c44"
+      "checksum": "87b4c6d4b6e39d24808f5443f40b14cb"
     },
     "stock_news.csv": {
-      "checksum": "471732a6dfddf063821546a0c485b942"
+      "checksum": "7d913403170c956b8c4e0859aa908e7d"
     },
     "stocktwits_trending.csv": {
-      "checksum": "bcb429142e109f2c81fd70c543943019"
+      "checksum": "26f60c44f71747ca0a1c43d0184e4f20"
     },
     "top15_sweetspot.csv": {
-      "checksum": "7e615254229a3a78d2bd16d3ed9846a2"
+      "checksum": "4bdf27f11fa9e8753261fd8c8fe0b6ec"
     },
     "top15_unicorns.csv": {
-      "checksum": "883bddb067c3f7470da7068003b83072"
+      "checksum": "fe414db7186deb316088d38c14b632c5"
     },
     "tv_channels.csv": {
-      "checksum": "f6de7fd839263f03dcc96f7c1b66c5e2"
+      "checksum": "4580ca02badd0a257f3bf7aba905e47d"
     },
     "wsb_trending.csv": {
-      "checksum": "0c083e6e95550a6cad08370f5fdd5678"
+      "checksum": "8811efdb060fe9cec5af7df2c4ad9ccf"
     }
   },
   "users": null
