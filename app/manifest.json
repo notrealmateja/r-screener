@@ -2024,8 +2024,8 @@
       }
     },
     "shiny": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "description": {
         "Type": "Package",
         "Package": "shiny",
@@ -2048,9 +2048,9 @@
         "Packaged": "2026-12-15 22:53:56 UTC; cpsievert",
         "Author": "Winston Chang [aut] (ORCID: <https://orcid.org/0000-0002-1576-2126>),\n  Joe Cheng [aut],\n  JJ Allaire [aut],\n  Carson Sievert [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-4958-2844>),\n  Barret Schloerke [aut] (ORCID: <https://orcid.org/0000-0001-9986-114X>),\n  Garrick Aden-Buie [aut] (ORCID:\n    <https://orcid.org/0000-0002-7111-0077>),\n  Yihui Xie [aut],\n  Jeff Allen [aut],\n  Jonathan McPherson [aut],\n  Alan Dipert [aut],\n  Barbara Borges [aut],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  jQuery Foundation [cph] (jQuery library and jQuery UI library),\n  jQuery contributors [ctb, cph] (jQuery library; authors listed in\n    inst/www/shared/jquery-AUTHORS.txt),\n  jQuery UI contributors [ctb, cph] (jQuery UI library; authors listed in\n    inst/www/shared/jqueryui/AUTHORS.txt),\n  Mark Otto [ctb] (Bootstrap library),\n  Jacob Thornton [ctb] (Bootstrap library),\n  Bootstrap contributors [ctb] (Bootstrap library),\n  Twitter, Inc [cph] (Bootstrap library),\n  Prem Nawaz Khan [ctb] (Bootstrap accessibility plugin),\n  Victor Tsaran [ctb] (Bootstrap accessibility plugin),\n  Dennis Lembree [ctb] (Bootstrap accessibility plugin),\n  Srinivasu Chakravarthula [ctb] (Bootstrap accessibility plugin),\n  Cathy O'Connor [ctb] (Bootstrap accessibility plugin),\n  PayPal, Inc [cph] (Bootstrap accessibility plugin),\n  Stefan Petre [ctb, cph] (Bootstrap-datepicker library),\n  Andrew Rowls [ctb, cph] (Bootstrap-datepicker library),\n  Brian Reavis [ctb, cph] (selectize.js library),\n  Salmen Bejaoui [ctb, cph] (selectize-plugin-a11y library),\n  Denis Ineshin [ctb, cph] (ion.rangeSlider library),\n  Sami Samhuri [ctb, cph] (Javascript strftime library),\n  SpryMedia Limited [ctb, cph] (DataTables library),\n  Ivan Sagalaev [ctb, cph] (highlight.js library),\n  R Core Team [ctb, cph] (tar implementation from R)",
         "Maintainer": "Carson Sievert <carson@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-16 11:30:02 UTC",
-        "Built": "R 4.4.0; ; 2026-12-17 01:54:34 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-17 03:37:09 UTC; unix"
       }
     },
     "sourcetools": {
@@ -2530,13 +2530,13 @@
       }
     },
     "xfun": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "xfun",
         "Type": "Package",
         "Title": "Supporting Functions for Packages Maintained by 'Yihui Xie'",
-        "Version": "0.63",
+        "Version": "0.64",
         "Authors@R": "c(\n  person(\"Yihui\", \"Xie\", role = c(\"aut\", \"cre\", \"cph\"), email = \"xie@yihui.name\", comment = c(ORCID = \"0000-0003-0645-5666\", URL = \"https://yihui.org\")),\n  person(\"Wush\", \"Wu\", role = \"ctb\"),\n  person(\"Daijiang\", \"Li\", role = \"ctb\"),\n  person(\"Xianying\", \"Tan\", role = \"ctb\"),\n  person(\"Salim\", \"Brüggemann\", role = \"ctb\", email = \"salim-b@pm.me\", comment = c(ORCID = \"0000-0002-5329-5987\")),\n  person(\"Christophe\", \"Dervieux\", role = \"ctb\"),\n  person()\n  )",
         "Description": "Miscellaneous functions commonly used in other packages maintained by 'Yihui Xie'.",
         "Depends": "R (>= 3.2.0)",
@@ -2545,14 +2545,14 @@
         "URL": "https://github.com/yihui/xfun",
         "BugReports": "https://github.com/yihui/xfun/issues",
         "Encoding": "UTF-8",
-        "Config/roxygen2/version": "8.1.1",
+        "Config/roxygen2/version": "8.1.2",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-30 03:56:56 UTC; yihui",
+        "Packaged": "2026-12-17 06:21:46 UTC; yihui",
         "Author": "Yihui Xie [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0003-0645-5666>, URL: https://yihui.org),\n  Wush Wu [ctb],\n  Daijiang Li [ctb],\n  Xianying Tan [ctb],\n  Salim Brüggemann [ctb] (ORCID: <https://orcid.org/0000-0002-5329-5987>),\n  Christophe Dervieux [ctb]",
         "Maintainer": "Yihui Xie <xie@yihui.name>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-11-30 04:50:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 22:01:33 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-17 07:10:02 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-18 00:54:17 UTC; unix"
       }
     },
     "xml2": {
@@ -2704,82 +2704,82 @@
       "checksum": "f41f931e21c63f96b200e1c3a7bbd2ff"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "6a47eac1d8c9dc4a55e21f93c92ae51d"
+      "checksum": "cafed34a3d7d4bd1741bb4ad1ce454d3"
     },
     "backtest_equity.csv": {
-      "checksum": "cb6cf4cb51955a85e7b5eef4850157a0"
+      "checksum": "6d87223693c7f7e667154fa3ebec26c4"
     },
     "backtest_headline.csv": {
-      "checksum": "df3c8820c35e69240e9aee0870723154"
+      "checksum": "a92e2189f8e88d44bb34a76facd5caf4"
     },
     "backtest_ic.csv": {
       "checksum": "94d2f640022e39c52e048f986f6564d0"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "c06fcda9be2ebfb668e9f10d6189e096"
+      "checksum": "0c23eefe256c54f5104942a9c3f71dfc"
     },
     "backtest_summary.csv": {
-      "checksum": "87895ab1b842e0c76850b8c20fb8721e"
+      "checksum": "72d891cac285d79a3b94c86eb6fc96ea"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "e496c076a5500ccec348d00e335764db"
+      "checksum": "b026bee5ed1d98b432cd5fbeed29fd90"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "54bc1111156eacd41a20fc6c8e200f6d"
+      "checksum": "074b78fda805e93cbde44077d7b7a3df"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "e1f711b0451f51ceb7900504b0aca346"
+      "checksum": "cc174bfcdd7d35692a2d2f784cf9276b"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "12f9496ca9d145d9351517fbfba829f4"
+      "checksum": "a8e98cefe1d1e115657139524edca191"
     },
     "meta.rds": {
-      "checksum": "e496c076a5500ccec348d00e335764db"
+      "checksum": "b026bee5ed1d98b432cd5fbeed29fd90"
     },
     "price_history.csv": {
-      "checksum": "baffcaaf81d60c5574337251af8069c9"
+      "checksum": "95f2e9044af45ecfaa18c5bbf8c9bf7e"
     },
     "reversal_results.csv": {
-      "checksum": "a1f1e0087295c9997c7166c494e22d44"
+      "checksum": "53a000eca7913fcfd4f313600bc30b07"
     },
     "score_history.csv": {
-      "checksum": "e966df253b14d5230a2247e013c7fb15"
+      "checksum": "c248f1ad14a593765a7e4684d175a616"
     },
     "sec_filings.csv": {
-      "checksum": "a5b0b9363306f5d5b3db609a6d8f60f5"
+      "checksum": "1cbab226f7b345079f954df97a7150b5"
     },
     "sector_performance.csv": {
-      "checksum": "87b4c6d4b6e39d24808f5443f40b14cb"
+      "checksum": "553420aa44d92f1b27d863f88509e045"
     },
     "stock_news.csv": {
-      "checksum": "7d913403170c956b8c4e0859aa908e7d"
+      "checksum": "bc8baf7f2bc1faa7de913e29525affea"
     },
     "stocktwits_trending.csv": {
-      "checksum": "26f60c44f71747ca0a1c43d0184e4f20"
+      "checksum": "bb46cb7df2b522a002ae9f4bcdad6031"
     },
     "top15_sweetspot.csv": {
-      "checksum": "4bdf27f11fa9e8753261fd8c8fe0b6ec"
+      "checksum": "334138581be45fadb3ca12e56e4511f0"
     },
     "top15_unicorns.csv": {
-      "checksum": "fe414db7186deb316088d38c14b632c5"
+      "checksum": "128f62863eb0531c67ee3ea896d33f8a"
     },
     "tv_channels.csv": {
-      "checksum": "4580ca02badd0a257f3bf7aba905e47d"
+      "checksum": "c4fad5284f18116543dca7947fbfc6c3"
     },
     "wsb_trending.csv": {
-      "checksum": "8811efdb060fe9cec5af7df2c4ad9ccf"
+      "checksum": "5ee37de0b7ca5214168a12d59e375810"
     }
   },
   "users": null
