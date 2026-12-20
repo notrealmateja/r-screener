@@ -2530,8 +2530,8 @@
       }
     },
     "xfun": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "description": {
         "Package": "xfun",
         "Type": "Package",
@@ -2550,9 +2550,9 @@
         "Packaged": "2026-12-17 06:21:46 UTC; yihui",
         "Author": "Yihui Xie [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0003-0645-5666>, URL: https://yihui.org),\n  Wush Wu [ctb],\n  Daijiang Li [ctb],\n  Xianying Tan [ctb],\n  Salim Brüggemann [ctb] (ORCID: <https://orcid.org/0000-0002-5329-5987>),\n  Christophe Dervieux [ctb]",
         "Maintainer": "Yihui Xie <xie@yihui.name>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-17 07:10:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-18 00:54:17 UTC; unix"
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-18 03:34:58 UTC; unix"
       }
     },
     "xml2": {
@@ -2701,85 +2701,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "f41f931e21c63f96b200e1c3a7bbd2ff"
+      "checksum": "43770c620ba9bbad6659e1bccec0de2a"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "cafed34a3d7d4bd1741bb4ad1ce454d3"
+      "checksum": "190b3a2de3cbc2a4ba715054eb71f31e"
     },
     "backtest_equity.csv": {
-      "checksum": "6d87223693c7f7e667154fa3ebec26c4"
+      "checksum": "32e708980b662f83949f035b01ae7081"
     },
     "backtest_headline.csv": {
-      "checksum": "a92e2189f8e88d44bb34a76facd5caf4"
+      "checksum": "a3987304c88c3b65715255c7d8eca60b"
     },
     "backtest_ic.csv": {
-      "checksum": "94d2f640022e39c52e048f986f6564d0"
+      "checksum": "60dc7f0388acd19ea51bff9aaad2f756"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "0c23eefe256c54f5104942a9c3f71dfc"
+      "checksum": "1113422d0dd2c5a67b5aabd2fe56ef61"
     },
     "backtest_summary.csv": {
-      "checksum": "72d891cac285d79a3b94c86eb6fc96ea"
+      "checksum": "670e38a94e6d04a1a3f6085a0c8dcf85"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "b026bee5ed1d98b432cd5fbeed29fd90"
+      "checksum": "3ec21b3cd83f7d0c22e283c09540b236"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "074b78fda805e93cbde44077d7b7a3df"
+      "checksum": "7e46bd3ec678de82299852606cea1ebb"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "cc174bfcdd7d35692a2d2f784cf9276b"
+      "checksum": "da42bded4163c083a4f9c49c51286c10"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "a8e98cefe1d1e115657139524edca191"
+      "checksum": "ea1f50bdff218a36a8746acc010c6a2c"
     },
     "meta.rds": {
-      "checksum": "b026bee5ed1d98b432cd5fbeed29fd90"
+      "checksum": "3ec21b3cd83f7d0c22e283c09540b236"
     },
     "price_history.csv": {
-      "checksum": "95f2e9044af45ecfaa18c5bbf8c9bf7e"
+      "checksum": "4582e2cf1813ceab8db11916ab18aaf0"
     },
     "reversal_results.csv": {
-      "checksum": "53a000eca7913fcfd4f313600bc30b07"
+      "checksum": "085991113fd6d0ed5b24efb567debfd4"
     },
     "score_history.csv": {
-      "checksum": "c248f1ad14a593765a7e4684d175a616"
+      "checksum": "ed2d3ed6e7dc4a220362d72d5261a7c2"
     },
     "sec_filings.csv": {
-      "checksum": "1cbab226f7b345079f954df97a7150b5"
+      "checksum": "debab48b5bd6683835a43741dc63641e"
     },
     "sector_performance.csv": {
-      "checksum": "553420aa44d92f1b27d863f88509e045"
+      "checksum": "15ef01dd6e70979b41201912318abac5"
     },
     "stock_news.csv": {
-      "checksum": "bc8baf7f2bc1faa7de913e29525affea"
+      "checksum": "5158372eae064d3378e44f6e21992a15"
     },
     "stocktwits_trending.csv": {
-      "checksum": "bb46cb7df2b522a002ae9f4bcdad6031"
+      "checksum": "8347d425527f140c93d37d8ff4caf2e7"
     },
     "top15_sweetspot.csv": {
-      "checksum": "334138581be45fadb3ca12e56e4511f0"
+      "checksum": "0d13add533c558c66768a4bd11a230f7"
     },
     "top15_unicorns.csv": {
-      "checksum": "128f62863eb0531c67ee3ea896d33f8a"
+      "checksum": "6625b7355a0550a4a246ccd2dd8aec93"
     },
     "tv_channels.csv": {
-      "checksum": "c4fad5284f18116543dca7947fbfc6c3"
+      "checksum": "0aacde1358ce2362a58a879e4d5c2393"
     },
     "wsb_trending.csv": {
-      "checksum": "5ee37de0b7ca5214168a12d59e375810"
+      "checksum": "1aca98a9fee79f847bf8873cf2a27759"
     }
   },
   "users": null

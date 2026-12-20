@@ -1,51 +1,51 @@
 rank,ticker,name,mentions,upvotes,rank_24h_ago,mentions_24h_ago,mentions_chg,rank_chg,momentum
-1,MU,Micron Technology,944,2595,3,277,667,2,Rising
-2,NVDA,NVIDIA,726,2090,1,859,-133,-1,Steady
-3,SPY,SPDR S&amp;P 500 ETF Trust,409,894,2,350,59,-1,Steady
-4,QQQ,Invesco QQQ ETF,143,254,4,150,-7,0,Steady
-5,AMD,AMD,112,477,5,92,20,0,Steady
-6,MRNA,Moderna,74,185,298,1,73,292,Surging
-7,SNDK,Sandisk,58,142,17,23,35,10,Surging
-8,DTE,DTE Energy,53,260,9,45,8,1,Steady
-9,SOXL,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share,47,92,15,35,12,6,Surging
-10,ET,Energy Transfer Partners,41,56,14,40,1,4,Rising
-11,GOOG,Alphabet (Google),36,73,6,62,-26,-5,Falling
-12,NKE,Nike,31,44,220,1,30,208,Surging
-13,NBIS,Nebius Group,31,29,26,17,14,13,Surging
-14,IT,Gartner,27,68,18,27,0,4,Rising
-15,AM,Antero Midstream,24,41,19,29,-5,4,Rising
-16,MSTR,MicroStrategy,22,28,7,69,-47,-9,Falling
-17,GOOGL,Alphabet (Google),20,39,8,47,-27,-9,Falling
-18,SO,Southern Company,16,33,35,14,2,17,Surging
-19,NFLX,Netflix,14,30,161,1,13,142,Surging
-20,YOU,CLEAR Secure,14,35,25,20,-6,5,Surging
-21,NOW,ServiceNow,13,13,60,8,5,39,Surging
-22,SPCX,SpaceX,13,23,10,31,-18,-12,Falling
-23,WOLF,Wolfspeed,13,58,585,1,12,562,Surging
-24,AAPL,Apple,12,23,31,10,2,7,Surging
-25,UP,Wheels Up,12,14,51,7,5,26,Surging
-26,RDDT,Reddit,12,31,45,9,3,19,Surging
-27,TSLA,Tesla,11,16,11,23,-12,-16,Falling
-28,INTC,Intel,11,13,21,19,-8,-7,Falling
-29,ORCL,Oracle,11,16,12,25,-14,-17,Falling
-30,ON,ON Semiconductor,11,21,36,10,1,6,Surging
-31,BB,BlackBerry,11,20,81,5,6,50,Surging
-32,HOOD,Robinhood,10,19,69,4,6,37,Surging
-33,API,Agora.io,10,15,53,10,0,20,Surging
-34,MSFT,Microsoft,9,10,13,23,-14,-21,Falling
-35,AVGO,Broadcom,9,23,32,14,-5,-3,Fading
-36,IQ,iQIYI,9,17,37,6,3,1,Steady
-37,SOXS,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bear 3X Share,9,19,38,6,3,1,Steady
-38,PUMP,ProPetro,9,29,39,11,-2,1,Steady
-39,DC,Dakota Gold,9,30,56,7,2,17,Surging
-40,ALL,Allstate,8,16,47,10,-2,7,Surging
-41,JUST,Goldman Sachs ETF Trust - Goldman Sachs Just Us Large Cap Equity ETF,8,19,108,6,2,67,Surging
-42,RKLB,Rocket Lab USA,8,14,20,24,-16,-22,Falling
-43,SMA,SmartStop Self Storage REIT,8,9,85,2,6,42,Surging
-44,JPM,JPMorgan Chase,7,16,23,20,-13,-21,Falling
-45,MRVL,Marvell Technology Group,7,13,27,16,-9,-18,Falling
-46,CC,Chemours,7,54,105,4,3,59,Surging
-47,HBM,Hudbay Minerals,7,16,107,4,3,60,Surging
-48,TLT,BlackRock Institutional Trust Company N.A. - BTC iShares 20+ Year Trea,7,11,138,2,5,90,Surging
-49,GME,GameStop,7,7,44,8,-1,-5,Falling
-50,ASTS,AST SpaceMobile,7,10,33,13,-6,-17,Falling
+1,NVDA,NVIDIA,54,163,2,347,-293,1,Steady
+2,SPY,SPDR S&amp;P 500 ETF Trust,36,89,3,346,-310,1,Steady
+3,MU,Micron Technology,31,58,1,771,-740,-2,Fading
+4,QQQ,Invesco QQQ ETF,21,42,4,140,-119,0,Steady
+5,IBKR,Interactive Brokers,14,37,95,3,11,90,Surging
+6,TSLA,Tesla,13,23,6,64,-51,0,Steady
+7,RDDT,Reddit,12,27,15,32,-20,8,Surging
+8,MSTR,MicroStrategy,11,18,22,21,-10,14,Surging
+9,DTE,DTE Energy,10,36,10,39,-29,1,Steady
+10,AMZN,Amazon,8,83,39,12,-4,29,Surging
+11,JUST,Goldman Sachs ETF Trust - Goldman Sachs Just Us Large Cap Equity ETF,8,26,61,4,4,50,Surging
+12,SPCX,SpaceX,8,14,7,61,-53,-5,Falling
+13,SOFI,SoFi,8,53,65,4,4,52,Surging
+14,SNDK,Sandisk,8,11,5,57,-49,-9,Falling
+15,GOOG,Alphabet (Google),6,14,12,40,-34,-3,Fading
+16,GM,General Motors,6,25,18,20,-14,2,Rising
+17,GOOGL,Alphabet (Google),6,17,8,56,-50,-9,Falling
+18,AMD,AMD,5,10,9,38,-33,-9,Falling
+19,ET,Energy Transfer Partners,5,7,14,31,-26,-5,Falling
+20,VOO,Vanguard S&amp;P 500 ETF,5,12,32,12,-7,12,Surging
+21,MSFT,Microsoft,4,6,19,18,-14,-2,Fading
+22,ORCL,Oracle,4,6,31,11,-7,9,Surging
+23,IP,International Paper,4,6,163,1,3,140,Surging
+24,AM,Antero Midstream,4,14,16,23,-19,-8,Falling
+25,PLTR,Palantir,4,11,21,17,-13,-4,Fading
+26,AAPL,Apple,3,71,25,16,-13,-1,Steady
+27,ES,Eversource Energy,3,6,59,4,-1,32,Surging
+28,IQ,iQIYI,3,8,35,11,-8,7,Surging
+29,OPEN,Opendoor,3,5,44,8,-5,15,Surging
+30,YOU,CLEAR Secure,3,9,23,17,-14,-7,Falling
+31,CD,Chindata,3,3,516,1,2,485,Surging
+32,NKE,Nike,2,12,13,17,-15,-19,Falling
+33,SO,Southern Company,2,-3,48,4,-2,15,Surging
+34,VC,Visteon,2,5,93,1,1,59,Surging
+35,CC,Chemours,2,3,42,5,-3,7,Surging
+36,RTX,Raytheon Technologies,2,0,76,4,-2,40,Surging
+37,OR,Osisko Gold Royalties,2,7,294,1,1,257,Surging
+38,BE,Bloom Energy,2,5,60,4,-2,22,Surging
+39,MAGA,ETF Series Solutions Trust - Point Bridge GOP Stock Tracker ETF,2,2,361,1,1,322,Surging
+40,HIMS,Hims &amp; Hers Health,2,-2,519,NA,NA,479,Surging
+41,API,Agora.io,2,2,109,3,-1,68,Surging
+42,ASST,Asset Entities,2,3,541,NA,NA,499,Surging
+43,ATS,ATS Automation,2,8,0,NA,NA,-43,Falling
+44,ONDS,Ondas Holdings,2,-44,84,3,-1,40,Surging
+45,TE,T1 Energy,2,2,27,12,-10,-18,Falling
+46,JNJ,Johnson & Johnson,1,1,114,1,0,68,Surging
+47,WMT,Walmart,1,2,115,1,0,68,Surging
+48,MA,Mastercard,1,1,72,3,-2,24,Surging
+49,PG,Procter & Gamble,1,4,0,NA,NA,-49,Falling
+50,BAC,Bank of America,1,3,116,NA,NA,66,Surging
