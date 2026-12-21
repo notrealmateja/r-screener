@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-ANTT,Tradr 2X Long Anthropic Daily ETF,5001,1,5.65331,0,0,0,Neutral,2026-12-20T00:07:09Z
-ICP.X,Internet Computer,12398,2,4.89882,2,0,2,Very Bearish,2026-12-20T00:07:09Z
-QUBT,Quantum Computing Inc,33660,3,2.71388,2,2,0,Very Bullish,2026-12-20T00:07:09Z
-XE,X-Energy Inc,4400,4,2.53738,1,0,0,Neutral,2026-12-20T00:07:09Z
-AMP.X,Amp,22165,5,2.50609,1,0,0,Neutral,2026-12-20T00:07:09Z
-ACN,Accenture plc - Ordinary Shares - Class A,8989,6,2.3249,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-KLAC,KLA Corp.,6855,7,2.08572,1,0,0,Neutral,2026-12-20T00:07:09Z
-NU,Nu Holdings Ltd,17459,8,2.01586,0,0,0,Neutral,2026-12-20T00:07:09Z
-LEGN,Legend Biotech,1624,9,1.95331,1,0,0,Neutral,2026-12-20T00:07:09Z
-BIDU,Baidu Inc - ADR,66522,10,1.84016,1,0,0,Neutral,2026-12-20T00:07:09Z
-QQQI,NEOS Nasdaq 100 High Income ETF,6358,11,1.79999,0,0,0,Neutral,2026-12-20T00:07:09Z
-PEPE.X,Pepe,25363,12,1.75105,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-CRO.X,Cronos,37139,13,1.74084,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-AAL,American Airlines Group Inc,109848,14,1.74084,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-LINK.X,Chainlink,38830,15,1.65747,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-DKNG,DraftKings Inc,120264,16,1.5637,1,0,0,Neutral,2026-12-20T00:07:09Z
-XPEV,XPeng Inc - ADR,57093,17,1.42369,0,0,0,Neutral,2026-12-20T00:07:09Z
-BONK.X,Bonk,15618,18,0.961221,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-WDAY,Workday Inc,15178,19,0.960031,0,0,0,Neutral,2026-12-20T00:07:09Z
-CMG,Chipotle Mexican Grill,62400,20,0.731486,1,0,0,Neutral,2026-12-20T00:07:09Z
-AUPH,Aurinia Pharmaceuticals Inc,46378,21,0.722648,1,0,0,Neutral,2026-12-20T00:07:09Z
-COHR,Coherent Corp,12444,22,0.714562,1,0,0,Neutral,2026-12-20T00:07:09Z
-WULF,TeraWulf Inc,32849,23,0.690766,3,1,0,Very Bullish,2026-12-20T00:07:09Z
-JPM,JPMorgan Chase & Co,98957,24,0.687717,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-SNAP,Snap Inc,234149,25,0.67427,1,0,0,Neutral,2026-12-20T00:07:09Z
-OKLO,Oklo Inc.,40762,26,0.546056,1,0,0,Neutral,2026-12-20T00:07:09Z
-FUN,Six Flags Entertainment Corp,7159,27,0.454546,0,0,0,Neutral,2026-12-20T00:07:09Z
-MELANIA.X,Official Melania Meme,3738,28,0.337433,0,0,0,Neutral,2026-12-20T00:07:09Z
-TRLV,Trulieve Cannabis Corp ,7912,29,0.290562,1,1,0,Very Bullish,2026-12-20T00:07:09Z
-TRUMP.X,OFFICIAL TRUMP,12852,30,0.260313,0,0,0,Neutral,2026-12-20T00:07:09Z
+GIS,"General Mills, Inc.",8049,1,6.69655,2,0,0,Neutral,2026-12-21T00:47:32Z
+AKAM,Akamai Technologies Inc,7478,2,5.95171,3,1,0,Very Bullish,2026-12-21T00:47:32Z
+V,Visa Inc,97293,3,5.26989,0,0,0,Neutral,2026-12-21T00:47:32Z
+PINS,Pinterest Inc,45311,4,5.19441,0,0,0,Neutral,2026-12-21T00:47:32Z
+MS,Morgan Stanley,15393,5,4.59558,0,0,0,Neutral,2026-12-21T00:47:32Z
+ANT,Anthropic,53754,6,3.81907,11,3,4,Bearish,2026-12-21T00:47:32Z
+ENPH,Enphase Energy Inc,49642,7,3.7605,0,0,0,Neutral,2026-12-21T00:47:32Z
+OUST,Ouster Inc - Ordinary Shares - Class A,17841,8,3.6741,0,0,0,Neutral,2026-12-21T00:47:32Z
+GILD,"Gilead Sciences, Inc.",77668,9,3.28414,1,0,0,Neutral,2026-12-21T00:47:32Z
+CVX,Chevron Corp.,37449,10,3.24815,1,0,0,Neutral,2026-12-21T00:47:32Z
+UPS,"United Parcel Service, Inc.",29565,11,3.2307,1,0,0,Neutral,2026-12-21T00:47:32Z
+CEG,Constellation Energy Corporation,13103,12,2.9838,1,0,0,Neutral,2026-12-21T00:47:32Z
+AMGN,AMGEN Inc.,15274,13,2.8204,1,0,0,Neutral,2026-12-21T00:47:32Z
+CVS,CVS Health Corp,29920,14,2.8204,1,0,0,Neutral,2026-12-21T00:47:32Z
+BOIL,ProShares Ultra Bloomberg Natural Gas,17329,15,2.8204,1,0,0,Neutral,2026-12-21T00:47:32Z
+IGV,iShares Expanded Tech-Software Sector ETF,5386,16,2.8204,0,0,0,Neutral,2026-12-21T00:47:32Z
+WFC,Wells Fargo & Co.,54829,17,2.58666,0,0,0,Neutral,2026-12-21T00:47:32Z
+WDC,Western Digital Corp.,22926,18,2.53738,0,0,0,Neutral,2026-12-21T00:47:32Z
+CSCO,"Cisco Systems, Inc.",62972,19,2.53738,0,0,0,Neutral,2026-12-21T00:47:32Z
+M,Macy's Inc,28917,20,2.53738,0,0,0,Neutral,2026-12-21T00:47:32Z
+JLHL,Julong Holding Ltd. - Ordinary Shares - Class A,1069,21,2.44867,0,0,0,Neutral,2026-12-21T00:47:32Z
+LINK.X,Chainlink,38833,22,2.35621,0,0,0,Neutral,2026-12-21T00:47:32Z
+QCOM,"Qualcomm, Inc.",78180,23,2.3249,1,0,0,Neutral,2026-12-21T00:47:32Z
+SNPS,Synopsys Inc,7913,24,2.24598,1,0,0,Neutral,2026-12-21T00:47:32Z
+AG,First Majestic Silver Corporation,20066,25,2.24598,0,0,0,Neutral,2026-12-21T00:47:32Z
+DG,Dollar General Corp.,14494,26,2.24598,1,0,0,Neutral,2026-12-21T00:47:32Z
+JPM,JPMorgan Chase & Co,98964,27,2.19558,0,0,0,Neutral,2026-12-21T00:47:32Z
+TDOC,Teladoc Health Inc,40150,28,2.11984,0,0,0,Neutral,2026-12-21T00:47:32Z
+NIGHT.X,Midnight,1594,29,2.08572,0,0,0,Neutral,2026-12-21T00:47:32Z
+STX,Seagate Technology Holdings Plc,15365,30,2.08572,1,0,0,Neutral,2026-12-21T00:47:32Z
