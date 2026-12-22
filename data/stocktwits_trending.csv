@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-GIS,"General Mills, Inc.",8049,1,6.69655,2,0,0,Neutral,2026-12-21T00:47:32Z
-AKAM,Akamai Technologies Inc,7478,2,5.95171,3,1,0,Very Bullish,2026-12-21T00:47:32Z
-V,Visa Inc,97293,3,5.26989,0,0,0,Neutral,2026-12-21T00:47:32Z
-PINS,Pinterest Inc,45311,4,5.19441,0,0,0,Neutral,2026-12-21T00:47:32Z
-MS,Morgan Stanley,15393,5,4.59558,0,0,0,Neutral,2026-12-21T00:47:32Z
-ANT,Anthropic,53754,6,3.81907,11,3,4,Bearish,2026-12-21T00:47:32Z
-ENPH,Enphase Energy Inc,49642,7,3.7605,0,0,0,Neutral,2026-12-21T00:47:32Z
-OUST,Ouster Inc - Ordinary Shares - Class A,17841,8,3.6741,0,0,0,Neutral,2026-12-21T00:47:32Z
-GILD,"Gilead Sciences, Inc.",77668,9,3.28414,1,0,0,Neutral,2026-12-21T00:47:32Z
-CVX,Chevron Corp.,37449,10,3.24815,1,0,0,Neutral,2026-12-21T00:47:32Z
-UPS,"United Parcel Service, Inc.",29565,11,3.2307,1,0,0,Neutral,2026-12-21T00:47:32Z
-CEG,Constellation Energy Corporation,13103,12,2.9838,1,0,0,Neutral,2026-12-21T00:47:32Z
-AMGN,AMGEN Inc.,15274,13,2.8204,1,0,0,Neutral,2026-12-21T00:47:32Z
-CVS,CVS Health Corp,29920,14,2.8204,1,0,0,Neutral,2026-12-21T00:47:32Z
-BOIL,ProShares Ultra Bloomberg Natural Gas,17329,15,2.8204,1,0,0,Neutral,2026-12-21T00:47:32Z
-IGV,iShares Expanded Tech-Software Sector ETF,5386,16,2.8204,0,0,0,Neutral,2026-12-21T00:47:32Z
-WFC,Wells Fargo & Co.,54829,17,2.58666,0,0,0,Neutral,2026-12-21T00:47:32Z
-WDC,Western Digital Corp.,22926,18,2.53738,0,0,0,Neutral,2026-12-21T00:47:32Z
-CSCO,"Cisco Systems, Inc.",62972,19,2.53738,0,0,0,Neutral,2026-12-21T00:47:32Z
-M,Macy's Inc,28917,20,2.53738,0,0,0,Neutral,2026-12-21T00:47:32Z
-JLHL,Julong Holding Ltd. - Ordinary Shares - Class A,1069,21,2.44867,0,0,0,Neutral,2026-12-21T00:47:32Z
-LINK.X,Chainlink,38833,22,2.35621,0,0,0,Neutral,2026-12-21T00:47:32Z
-QCOM,"Qualcomm, Inc.",78180,23,2.3249,1,0,0,Neutral,2026-12-21T00:47:32Z
-SNPS,Synopsys Inc,7913,24,2.24598,1,0,0,Neutral,2026-12-21T00:47:32Z
-AG,First Majestic Silver Corporation,20066,25,2.24598,0,0,0,Neutral,2026-12-21T00:47:32Z
-DG,Dollar General Corp.,14494,26,2.24598,1,0,0,Neutral,2026-12-21T00:47:32Z
-JPM,JPMorgan Chase & Co,98964,27,2.19558,0,0,0,Neutral,2026-12-21T00:47:32Z
-TDOC,Teladoc Health Inc,40150,28,2.11984,0,0,0,Neutral,2026-12-21T00:47:32Z
-NIGHT.X,Midnight,1594,29,2.08572,0,0,0,Neutral,2026-12-21T00:47:32Z
-STX,Seagate Technology Holdings Plc,15365,30,2.08572,1,0,0,Neutral,2026-12-21T00:47:32Z
+SPCX,SpaceX,117456,1,8.93011,7,6,1,Very Bullish,2026-12-22T02:57:58Z
+SKHY,SK Hynix Inc - ADR,19226,2,8.18484,0,0,0,Neutral,2026-12-22T02:57:58Z
+ONDO.X,Ondo,7316,3,7.11837,2,0,1,Very Bearish,2026-12-22T02:57:58Z
+PLTR,Palantir Technologies Inc,326407,4,6.59201,2,2,0,Very Bullish,2026-12-22T02:57:58Z
+B,Barrick Mining Corp,32349,5,5.45801,0,0,0,Neutral,2026-12-22T02:57:58Z
+PNUT.X,Peanut the Squirrel,1180,6,5.3535,0,0,0,Neutral,2026-12-22T02:57:58Z
+ASTS,AST SpaceMobile Inc,73183,7,5.24629,1,1,0,Very Bullish,2026-12-22T02:57:58Z
+DJIA,Global X Dow 30 Covered Call ETF,84281,8,4.8702,0,0,0,Neutral,2026-12-22T02:57:58Z
+BB,BlackBerry Ltd,152637,9,4.65535,3,3,0,Very Bullish,2026-12-22T02:57:58Z
+KODK,Eastman Kodak Co.,37637,10,4.5321,1,1,0,Very Bullish,2026-12-22T02:57:58Z
+ANET,Arista Networks Inc,21721,11,4.36542,0,0,0,Neutral,2026-12-22T02:57:58Z
+MCD,McDonald's Corp,42900,12,4.07467,1,0,1,Very Bearish,2026-12-22T02:57:58Z
+GLD,SPDR Gold Shares ETF,97845,13,3.93062,0,0,0,Neutral,2026-12-22T02:57:58Z
+LRCX,Lam Research Corp.,23210,14,3.67473,1,0,1,Very Bearish,2026-12-22T02:57:58Z
+VOYG,Voyager Technologies Inc. - Ordinary Shares - Class A,13527,15,3.62306,0,0,0,Neutral,2026-12-22T02:57:58Z
+TRLV,Trulieve Cannabis Corp ,7921,16,3.55986,1,1,0,Very Bullish,2026-12-22T02:57:58Z
+VKTX,Viking Therapeutics Inc,41113,17,3.46882,2,1,1,Neutral,2026-12-22T02:57:58Z
+NFLX,Netflix Inc,524168,18,3.45632,2,1,0,Very Bullish,2026-12-22T02:57:58Z
+RIVN,Rivian Automotive Inc,88674,19,3.33788,2,1,0,Very Bullish,2026-12-22T02:57:58Z
+GEV,GE Vernova Inc.,11725,20,3.2307,0,0,0,Neutral,2026-12-22T02:57:58Z
+AMAT,Applied Materials Inc.,36767,21,3.15105,1,0,0,Neutral,2026-12-22T02:57:58Z
+CEG,Constellation Energy Corporation,13108,22,3.08766,0,0,0,Neutral,2026-12-22T02:57:58Z
+AGLT,Agility Robotics Inc. - Ordinary Shares - Class A,15522,23,3.05507,0,0,0,Neutral,2026-12-22T02:57:58Z
+KLAC,KLA Corp.,6887,24,2.91738,0,0,0,Neutral,2026-12-22T02:57:58Z
+XAGUSD,Silver US Dollar,3695,25,2.82224,0,0,0,Neutral,2026-12-22T02:57:58Z
+GRAL,GRAIL Inc.,2842,26,2.8204,0,0,0,Neutral,2026-12-22T02:57:58Z
+PL,Planet Labs PBC,16691,27,2.75332,0,0,0,Neutral,2026-12-22T02:57:58Z
+SHOP,Shopify Inc,139369,28,2.69125,0,0,0,Neutral,2026-12-22T02:57:58Z
+IWM,iShares Russell 2000 ETF,50430,29,2.65226,0,0,0,Neutral,2026-12-22T02:57:58Z
+SCHW,Charles Schwab Corp.,12142,30,2.57959,0,0,0,Neutral,2026-12-22T02:57:58Z
