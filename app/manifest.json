@@ -1148,11 +1148,11 @@
       }
     },
     "jsonlite": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "jsonlite",
-        "Version": "2.0.0",
+        "Version": "2.1.0",
         "Title": "A Simple and Robust JSON Parser and Generator for R",
         "License": "MIT + file LICENSE",
         "Depends": "methods",
@@ -1160,17 +1160,17 @@
         "URL": "https://jeroen.r-universe.dev/jsonlite\nhttps://arxiv.org/abs/1403.2805",
         "BugReports": "https://github.com/jeroen/jsonlite/issues",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
-        "VignetteBuilder": "knitr, R.rsp",
-        "Description": "A reasonably fast JSON parser and generator, optimized for statistical \n    data and the web. Offers simple, flexible tools for working with JSON in R, and\n    is particularly powerful for building pipelines and interacting with a web API. \n    The implementation is based on the mapping described in the vignette (Ooms, 2014).\n    In addition to converting JSON data from/to R objects, 'jsonlite' contains \n    functions to stream, validate, and prettify JSON data. The unit tests included \n    with the package verify that all edge cases are encoded and decoded consistently \n    for use with dynamic data in systems and applications.",
-        "Suggests": "httr, vctrs, testthat, knitr, rmarkdown, R.rsp, sf",
+        "VignetteBuilder": "knitr",
+        "Description": "A reasonably fast JSON parser and generator, optimized for statistical \n    data and the web. Offers simple, flexible tools for working with JSON in R, and\n    is particularly powerful for building pipelines and interacting with a web API. \n    The implementation is based on the mapping described in the paper (Ooms, 2014) \n    <doi:10.48550/arXiv.1403.2805>. In addition to converting JSON data from/to R \n    objects, 'jsonlite' contains functions to stream, validate, and prettify JSON \n    data. The unit tests included with the package verify that all edge cases are\n    encoded and decoded consistently for use with dynamic data in systems and \n    applications.",
+        "Suggests": "vctrs, testthat, knitr, rmarkdown, sf",
         "RoxygenNote": "7.3.2",
         "Encoding": "UTF-8",
         "NeedsCompilation": "yes",
-        "Packaged": "2025-03-26 11:36:10 UTC; jeroen",
-        "Author": "Jeroen Ooms [aut, cre] (<https://orcid.org/0000-0002-4035-0289>),\n  Duncan Temple Lang [ctb],\n  Lloyd Hilaiel [cph] (author of bundled libyajl)",
-        "Repository": "RSPM",
-        "Date/Publication": "2025-03-27 06:40:02 UTC",
-        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-15 21:50:47 UTC; unix"
+        "Packaged": "2026-12-21 15:06:43 UTC; jeroen",
+        "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Duncan Temple Lang [ctb],\n  Lloyd Hilaiel [cph] (author of bundled libyajl)",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-22 17:20:02 UTC",
+        "Built": "R 4.4.0; x86_64-pc-linux-gnu; 2026-12-23 01:33:32 UTC; unix"
       }
     },
     "knitr": {
@@ -1935,13 +1935,13 @@
       }
     },
     "rmarkdown": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Type": "Package",
         "Package": "rmarkdown",
         "Title": "Dynamic Documents for R",
-        "Version": "2.32",
+        "Version": "2.33",
         "Authors@R": "c(\n    person(\"JJ\", \"Allaire\", , \"jj@posit.co\", role = \"aut\"),\n    person(\"Yihui\", \"Xie\", , \"xie@yihui.name\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0003-0645-5666\")),\n    person(\"Christophe\", \"Dervieux\", , \"cderv@posit.co\", role = \"aut\", comment = c(ORCID = \"0000-0003-4474-2498\")),\n    person(\"Jonathan\", \"McPherson\", , \"jonathan@posit.co\", role = \"aut\"),\n    person(\"Javier\", \"Luraschi\", role = \"aut\"),\n    person(\"Kevin\", \"Ushey\", , \"kevin@posit.co\", role = \"aut\"),\n    person(\"Aron\", \"Atkins\", , \"aron@posit.co\", role = \"aut\"),\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = \"aut\"),\n    person(\"Joe\", \"Cheng\", , \"joe@posit.co\", role = \"aut\"),\n    person(\"Winston\", \"Chang\", , \"winston@posit.co\", role = \"aut\"),\n    person(\"Richard\", \"Iannone\", , \"rich@posit.co\", role = \"aut\", comment = c(ORCID = \"0000-0003-3925-190X\")),\n    person(\"Andrew\", \"Dunning\", role = \"ctb\", comment = c(ORCID = \"0000-0003-0464-5036\")),\n    person(\"Atsushi\", \"Yasumoto\", role = c(\"ctb\", \"cph\"), comment = c(ORCID = \"0000-0002-8335-495X\", cph = \"Number sections Lua filter\")),\n    person(\"Barret\", \"Schloerke\", role = \"ctb\"),\n    person(\"Carson\", \"Sievert\", role = \"ctb\", comment = c(ORCID = \"0000-0002-4958-2844\")), \n    person(\"Devon\", \"Ryan\", , \"dpryan79@gmail.com\", role = \"ctb\", comment = c(ORCID = \"0000-0002-8549-0971\")),\n    person(\"Frederik\", \"Aust\", , \"frederik.aust@uni-koeln.de\", role = \"ctb\", comment = c(ORCID = \"0000-0003-4900-788X\")),\n    person(\"Jeff\", \"Allen\", , \"jeff@posit.co\", role = \"ctb\"), \n    person(\"JooYoung\", \"Seo\", role = \"ctb\", comment = c(ORCID = \"0000-0002-4064-6012\")),\n    person(\"Malcolm\", \"Barrett\", role = \"ctb\"),\n    person(\"Rob\", \"Hyndman\", , \"Rob.Hyndman@monash.edu\", role = \"ctb\"),\n    person(\"Romain\", \"Lesur\", role = \"ctb\"),\n    person(\"Roy\", \"Storey\", role = \"ctb\"),\n    person(\"Ruben\", \"Arslan\", , \"ruben.arslan@uni-goettingen.de\", role = \"ctb\"),\n    person(\"Sergio\", \"Oller\", role = \"ctb\"),\n    person(given = \"Posit Software, PBC\", role = c(\"cph\", \"fnd\")),\n    person(, \"jQuery UI contributors\", role = c(\"ctb\", \"cph\"), comment = \"jQuery UI library; authors listed in inst/rmd/h/jqueryui/AUTHORS.txt\"),\n    person(\"Mark\", \"Otto\", role = \"ctb\", comment = \"Bootstrap library\"),\n    person(\"Jacob\", \"Thornton\", role = \"ctb\", comment = \"Bootstrap library\"),\n    person(, \"Bootstrap contributors\", role = \"ctb\", comment = \"Bootstrap library\"),\n    person(, \"Twitter, Inc\", role = \"cph\", comment = \"Bootstrap library\"),\n    person(\"Alexander\", \"Farkas\", role = c(\"ctb\", \"cph\"), comment = \"html5shiv library\"),\n    person(\"Scott\", \"Jehl\", role = c(\"ctb\", \"cph\"), comment = \"Respond.js library\"),\n    person(\"Ivan\", \"Sagalaev\", role = c(\"ctb\", \"cph\"), comment = \"highlight.js library\"),\n    person(\"Greg\", \"Franko\", role = c(\"ctb\", \"cph\"), comment = \"tocify library\"),\n    person(\"John\", \"MacFarlane\", role = c(\"ctb\", \"cph\"), comment = \"Pandoc templates\"),\n    person(, \"Google, Inc.\", role = c(\"ctb\", \"cph\"), comment = \"ioslides library\"),\n    person(\"Dave\", \"Raggett\", role = \"ctb\", comment = \"slidy library\"),\n    person(, \"W3C\", role = \"cph\", comment = \"slidy library\"),\n    person(\"Dave\", \"Gandy\", role = c(\"ctb\", \"cph\"), comment = \"Font-Awesome\"),\n    person(\"Ben\", \"Sperry\", role = \"ctb\", comment = \"Ionicons\"),\n    person(, \"Drifty\", role = \"cph\", comment = \"Ionicons\"),\n    person(\"Aidan\", \"Lister\", role = c(\"ctb\", \"cph\"), comment = \"jQuery StickyTabs\"),\n    person(\"Benct Philip\", \"Jonsson\", role = c(\"ctb\", \"cph\"), comment = \"pagebreak Lua filter\"),\n    person(\"Albert\", \"Krewinkel\", role = c(\"ctb\", \"cph\"), comment = \"pagebreak Lua filter\")\n  )",
         "Description": "Convert R Markdown documents into a variety of formats.",
         "License": "MIT + file LICENSE",
@@ -1954,14 +1954,14 @@
         "Config/testthat/edition": "3",
         "Encoding": "UTF-8",
         "SystemRequirements": "pandoc (>= 2.8) - http://pandoc.org",
-        "Config/roxygen2/version": "8.1.0",
+        "Config/roxygen2/version": "8.1.2",
         "NeedsCompilation": "no",
-        "Packaged": "2026-08-28 14:24:20 UTC; yihui",
+        "Packaged": "2026-12-21 04:16:30 UTC; yihui",
         "Author": "JJ Allaire [aut],\n  Yihui Xie [aut, cre] (ORCID: <https://orcid.org/0000-0003-0645-5666>),\n  Christophe Dervieux [aut] (ORCID:\n    <https://orcid.org/0000-0003-4474-2498>),\n  Jonathan McPherson [aut],\n  Javier Luraschi [aut],\n  Kevin Ushey [aut],\n  Aron Atkins [aut],\n  Hadley Wickham [aut],\n  Joe Cheng [aut],\n  Winston Chang [aut],\n  Richard Iannone [aut] (ORCID: <https://orcid.org/0000-0003-3925-190X>),\n  Andrew Dunning [ctb] (ORCID: <https://orcid.org/0000-0003-0464-5036>),\n  Atsushi Yasumoto [ctb, cph] (ORCID:\n    <https://orcid.org/0000-0002-8335-495X>, cph: Number sections Lua\n    filter),\n  Barret Schloerke [ctb],\n  Carson Sievert [ctb] (ORCID: <https://orcid.org/0000-0002-4958-2844>),\n  Devon Ryan [ctb] (ORCID: <https://orcid.org/0000-0002-8549-0971>),\n  Frederik Aust [ctb] (ORCID: <https://orcid.org/0000-0003-4900-788X>),\n  Jeff Allen [ctb],\n  JooYoung Seo [ctb] (ORCID: <https://orcid.org/0000-0002-4064-6012>),\n  Malcolm Barrett [ctb],\n  Rob Hyndman [ctb],\n  Romain Lesur [ctb],\n  Roy Storey [ctb],\n  Ruben Arslan [ctb],\n  Sergio Oller [ctb],\n  Posit Software, PBC [cph, fnd],\n  jQuery UI contributors [ctb, cph] (jQuery UI library; authors listed in\n    inst/rmd/h/jqueryui/AUTHORS.txt),\n  Mark Otto [ctb] (Bootstrap library),\n  Jacob Thornton [ctb] (Bootstrap library),\n  Bootstrap contributors [ctb] (Bootstrap library),\n  Twitter, Inc [cph] (Bootstrap library),\n  Alexander Farkas [ctb, cph] (html5shiv library),\n  Scott Jehl [ctb, cph] (Respond.js library),\n  Ivan Sagalaev [ctb, cph] (highlight.js library),\n  Greg Franko [ctb, cph] (tocify library),\n  John MacFarlane [ctb, cph] (Pandoc templates),\n  Google, Inc. [ctb, cph] (ioslides library),\n  Dave Raggett [ctb] (slidy library),\n  W3C [cph] (slidy library),\n  Dave Gandy [ctb, cph] (Font-Awesome),\n  Ben Sperry [ctb] (Ionicons),\n  Drifty [cph] (Ionicons),\n  Aidan Lister [ctb, cph] (jQuery StickyTabs),\n  Benct Philip Jonsson [ctb, cph] (pagebreak Lua filter),\n  Albert Krewinkel [ctb, cph] (pagebreak Lua filter)",
         "Maintainer": "Yihui Xie <xie@yihui.name>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-09-01 13:10:02 UTC",
-        "Built": "R 4.4.0; ; 2026-12-16 03:43:18 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-22 15:40:02 UTC",
+        "Built": "R 4.4.0; ; 2026-12-23 01:34:43 UTC; unix"
       }
     },
     "sass": {
@@ -2701,85 +2701,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "423e63d487814ce053fd9720683075b5"
+      "checksum": "c3364bb60ea0d9b457a2d0d12bac3551"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "714e9a3e8251970c207945b5ef8b6073"
+      "checksum": "95677614633a795eab4919227297dbdc"
     },
     "backtest_equity.csv": {
-      "checksum": "c113c9da745fe2bf6c96d4fed6926403"
+      "checksum": "b2c23be80ca4139bf2bd8c6d0db96e36"
     },
     "backtest_headline.csv": {
-      "checksum": "d5c912b8a02a4c09fdaeb2e115fff07b"
+      "checksum": "11311776d979614db0134eaeb565bd82"
     },
     "backtest_ic.csv": {
-      "checksum": "334a3c78015776f52cc7eeb815368740"
+      "checksum": "596feb9e018efb150c35d47e4f979b29"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "f9bb8481c781fcda17cfaa392dfc05f0"
+      "checksum": "ee6bd4d24584b9d762f45b75f0a62973"
     },
     "backtest_summary.csv": {
-      "checksum": "6ab4f80c5dc1437912c4213774dbcb13"
+      "checksum": "6f7c001d63b9fbb6416239fc3e83b9e5"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "4a634d4d208454b986b4b1641920b4ee"
+      "checksum": "df53fb123be5013647cc0fd950a0bbfe"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "93cd2a2a56711b62eb822ba7024ac8e8"
+      "checksum": "47ecd5292905a1cadf3e44c504eccbc1"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "d77cee36ee77099cf5763c9751156a16"
+      "checksum": "088ac020a67db3d2069a7b06bea28094"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "040d9f26da86620800e4742073b5c7e2"
+      "checksum": "d6383f2dcb5f8e0f2430e98f5b4a24d2"
     },
     "meta.rds": {
-      "checksum": "4a634d4d208454b986b4b1641920b4ee"
+      "checksum": "df53fb123be5013647cc0fd950a0bbfe"
     },
     "price_history.csv": {
-      "checksum": "596fb7fe06c587639e15bc27ce609cff"
+      "checksum": "e6039f1953290a836251d74f45291fa9"
     },
     "reversal_results.csv": {
-      "checksum": "0a659d24984ad49417ff6e57b08df72c"
+      "checksum": "f75ceb6f423af82470805c61ceabd887"
     },
     "score_history.csv": {
       "checksum": "efc4d1df7a24d927460519bdfb94ccd2"
     },
     "sec_filings.csv": {
-      "checksum": "97d75d2e0265db43beb47deb4e69c7e8"
+      "checksum": "7e4f2bbc28d9176efa63256088b2f05a"
     },
     "sector_performance.csv": {
       "checksum": "35ae31ad67dee4776b238f3ff00fb2b1"
     },
     "stock_news.csv": {
-      "checksum": "4054e889d6c059e4867da5e645db9629"
+      "checksum": "1d88d8dc64c67348ba7cdaa1ca7beff1"
     },
     "stocktwits_trending.csv": {
-      "checksum": "c6596b719a84b7fc63d9067bf2079b42"
+      "checksum": "749afac0a1c9d04e6266a669ad217c2a"
     },
     "top15_sweetspot.csv": {
-      "checksum": "2c8d335b127ac0a5a217ffd763db8b50"
+      "checksum": "7aa675c50936bf4989ec5b6da51f9e76"
     },
     "top15_unicorns.csv": {
-      "checksum": "2662cdee41cebf61b615a3318bc76034"
+      "checksum": "2d6629cb93c44f3f48a976767ccfc473"
     },
     "tv_channels.csv": {
-      "checksum": "7160df5b4a5b9167bd55875b2aeb3b34"
+      "checksum": "818fef6ef9d8d3d4b243e9ae6f139b43"
     },
     "wsb_trending.csv": {
-      "checksum": "f50da621809b605390cc6a7e40c4199e"
+      "checksum": "1c47a11b1af3d14e0d1cdf293d0ce376"
     }
   },
   "users": null
