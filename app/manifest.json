@@ -1174,8 +1174,8 @@
       }
     },
     "knitr": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "description": {
         "Package": "knitr",
         "Type": "Package",
@@ -1198,9 +1198,9 @@
         "Packaged": "2026-12-21 15:21:04 UTC; yihui",
         "Author": "Yihui Xie [aut, cre] (ORCID: <https://orcid.org/0000-0003-0645-5666>,\n    URL: https://yihui.org),\n  Abhraneel Sarma [ctb],\n  Adam Vogt [ctb],\n  Alastair Andrew [ctb],\n  Alex Zvoleff [ctb],\n  Amar Al-Zubaidi [ctb],\n  Andre Simon [ctb] (the CSS files under inst/themes/ were derived from\n    the Highlight package https://gitlab.com/saalen/highlight),\n  Aron Atkins [ctb],\n  Aaron Wolen [ctb],\n  Ashley Manton [ctb],\n  Atsushi Yasumoto [ctb] (ORCID: <https://orcid.org/0000-0002-8335-495X>),\n  Ben Baumer [ctb],\n  Brian Diggs [ctb],\n  Brian Zhang [ctb],\n  Bulat Yapparov [ctb],\n  Cassio Pereira [ctb],\n  Christophe Dervieux [ctb],\n  David Hall [ctb],\n  David Hugh-Jones [ctb],\n  David Robinson [ctb],\n  Doug Hemken [ctb],\n  Duncan Murdoch [ctb],\n  Elio Campitelli [ctb],\n  Ellis Hughes [ctb],\n  Emily Riederer [ctb],\n  Fabian Hirschmann [ctb],\n  Fitch Simeon [ctb],\n  Forest Fang [ctb],\n  Frank E Harrell Jr [ctb] (the Sweavel package at inst/misc/Sweavel.sty),\n  Garrick Aden-Buie [ctb],\n  Gregoire Detrez [ctb],\n  Hadley Wickham [ctb],\n  Hao Zhu [ctb],\n  Heewon Jeon [ctb],\n  Henrik Bengtsson [ctb],\n  Hiroaki Yutani [ctb],\n  Ian Lyttle [ctb],\n  Hodges Daniel [ctb],\n  Jacob Bien [ctb],\n  Jake Burkhead [ctb],\n  James Manton [ctb],\n  Jared Lander [ctb],\n  Jason Punyon [ctb],\n  Javier Luraschi [ctb],\n  Jeff Arnold [ctb],\n  Jenny Bryan [ctb],\n  Jeremy Ashkenas [ctb, cph] (the CSS file at\n    inst/misc/docco-classic.css),\n  Jeremy Stephens [ctb],\n  Jim Hester [ctb],\n  Joe Cheng [ctb],\n  Johan Larsson [ctb],\n  Johannes Ranke [ctb],\n  John Honaker [ctb],\n  John Muschelli [ctb],\n  Jonathan Keane [ctb],\n  JJ Allaire [ctb],\n  Johan Toloe [ctb],\n  Jonathan Sidi [ctb],\n  Joseph Larmarange [ctb],\n  Julien Barnier [ctb],\n  Kaiyin Zhong [ctb],\n  Kamil Slowikowski [ctb],\n  Karl Forner [ctb],\n  Kevin K. Smith [ctb],\n  Kirill Mueller [ctb],\n  Kohske Takahashi [ctb],\n  Leonidas Zhak [ctb],\n  Lorenz Walthert [ctb],\n  Lucas Gallindo [ctb],\n  Marius Hofert [ctb],\n  Martin Modrák [ctb],\n  Michael Chirico [ctb],\n  Michael Friendly [ctb],\n  Michal Bojanowski [ctb],\n  Michel Kuhlmann [ctb],\n  Miller Patrick [ctb],\n  Nacho Caballero [ctb],\n  Nick Salkowski [ctb],\n  Niels Richard Hansen [ctb],\n  Noam Ross [ctb],\n  Obada Mahdi [ctb],\n  Pavel N. Krivitsky [ctb] (ORCID:\n    <https://orcid.org/0000-0002-9101-3362>),\n  Pedro Faria [ctb],\n  Peter DeWitt [ctb],\n  Qiang Li [ctb],\n  Ramnath Vaidyanathan [ctb],\n  Richard Cotton [ctb],\n  Robert Krzyzanowski [ctb],\n  Rodrigo Copetti [ctb],\n  Romain Francois [ctb],\n  Ruaridh Williamson [ctb],\n  Sagiru Mati [ctb] (ORCID: <https://orcid.org/0000-0003-1413-3974>),\n  Scott Kostyshak [ctb],\n  Sebastian Meyer [ctb],\n  Sietse Brouwer [ctb],\n  Simon de Bernard [ctb],\n  Sylvain Rousseau [ctb],\n  Taiyun Wei [ctb],\n  Thibaut Assus [ctb],\n  Thibaut Lamadon [ctb],\n  Thomas Leeper [ctb],\n  Tim Mastny [ctb],\n  Tom Torsney-Weir [ctb],\n  Trevor Davis [ctb],\n  Viktoras Veitas [ctb],\n  Weicheng Zhu [ctb],\n  Wush Wu [ctb],\n  Zachary Foster [ctb],\n  Zhian N. Kamvar [ctb] (ORCID: <https://orcid.org/0000-0003-1458-7108>),\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Yihui Xie <xie@yihui.name>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-23 13:00:02 UTC",
-        "Built": "R 4.4.0; ; 2026-12-24 01:42:49 UTC; unix"
+        "Built": "R 4.4.0; ; 2026-12-24 03:31:01 UTC; unix"
       }
     },
     "labeling": {
@@ -2701,85 +2701,85 @@
       "checksum": "362920d6edd8760a556f75df175f14cb"
     },
     "backtest_components.csv": {
-      "checksum": "a6cebb7d390fb448b0df810a958a8689"
+      "checksum": "a79699650ff85dddd07c5dba70c60351"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "804373ef0a16caf42d21af01dac3f6a1"
+      "checksum": "f8c3e08eb6f8cc0b66ea7a428bb8ec9a"
     },
     "backtest_equity.csv": {
-      "checksum": "c4d53edb1f920d80af1cde4fbffac305"
+      "checksum": "da38edd744de3513d4016def63bfaa06"
     },
     "backtest_headline.csv": {
-      "checksum": "e0b10e58de147d852ccfcf601898e655"
+      "checksum": "169838ba0a86df1d85f49c00fcb1ef19"
     },
     "backtest_ic.csv": {
-      "checksum": "e9bdd7f5786749213d13f6f0558a5fcd"
+      "checksum": "399453c764b4328e3b68493c97433ae0"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "ceadfa7787da2fcd635066f29b574348"
+      "checksum": "19e94fb9b1dadbc2e2f6b415210d097b"
     },
     "backtest_summary.csv": {
-      "checksum": "53b5d7dee804459b79fe695e19db8b08"
+      "checksum": "1fd12e31e6b4266852a32ca61c1f8fb4"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "0662107177360487c7b278ef0ddda2ef"
+      "checksum": "8a976a14907ea03bd61aff3ea6eb49a0"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "830c47a42f50e896c39d341c0403f161"
+      "checksum": "1f068175104e4f7542f6530a49e8b3b2"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "c81068bae5b1bff198fa742b9a43ca27"
+      "checksum": "946ccea4d5c5f82b742a79f5a11599f5"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "29de6dcaab85db233644cab1d3278203"
+      "checksum": "03ecf1d2b99045b59499e05dc5cacc06"
     },
     "meta.rds": {
-      "checksum": "0662107177360487c7b278ef0ddda2ef"
+      "checksum": "8a976a14907ea03bd61aff3ea6eb49a0"
     },
     "price_history.csv": {
-      "checksum": "744dd3357092e336576f18c8075c5370"
+      "checksum": "13f90c3ee0f581270389e57b33c68afb"
     },
     "reversal_results.csv": {
-      "checksum": "da56d9bd3d3b026a38bb5909dc811948"
+      "checksum": "506c98cc9bc588501bd278f13edb03ad"
     },
     "score_history.csv": {
-      "checksum": "0fe2fa3a143ae583f2c03c6177d85ef9"
+      "checksum": "788d99c40ca0ad4621511a2ea0c99499"
     },
     "sec_filings.csv": {
-      "checksum": "cf2a1496a9d73405e764a9f0057a6ffe"
+      "checksum": "eeb7135c77009a1db56ee0e12a001207"
     },
     "sector_performance.csv": {
-      "checksum": "22c03208b73273b18660c07b97fac730"
+      "checksum": "5e0250aa00dae631a6f1cadba4ff343b"
     },
     "stock_news.csv": {
-      "checksum": "5a26426f441cd3d5be4b9d2fefac7a51"
+      "checksum": "a6351faeee72113eaa5d4591e2b06a1c"
     },
     "stocktwits_trending.csv": {
-      "checksum": "de2f435f70ec10c81b588798bc5ff3a1"
+      "checksum": "8c75950d29b27a2825c48d552f4ee660"
     },
     "top15_sweetspot.csv": {
-      "checksum": "fbf65a1705e951e3b5f75b823499d75e"
+      "checksum": "9eb016c7281e8cfe870f6752d81bdcc8"
     },
     "top15_unicorns.csv": {
-      "checksum": "4647fa02dde37f177813a2088e8bb390"
+      "checksum": "181cfeb64ba0e4ddc6f08a31c33a17a0"
     },
     "tv_channels.csv": {
-      "checksum": "2e0547fd4fc4cf6a70a3683479bc119e"
+      "checksum": "b7f11f56db323cd8fadea53dedd92387"
     },
     "wsb_trending.csv": {
-      "checksum": "de88088d7714ff485b9c43dd9b830ca3"
+      "checksum": "b7b2e079229c372cf91f1290a492c596"
     }
   },
   "users": null

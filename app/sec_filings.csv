@@ -154,11 +154,6 @@ JBSS,8-K,2026-10-30,8-K,https://www.sec.gov/Archives/edgar/data/880117/000119312
 JBSS,10-Q,2026-10-28,10-Q,https://www.sec.gov/Archives/edgar/data/880117/000119312526436164/jbss-20260924.htm,17,FALSE,11
 JBSS,8-K,2026-10-28,8-K,https://www.sec.gov/Archives/edgar/data/880117/000119312526436158/jbss-20261028.htm,17,FALSE,11
 JBSS,8-K,2026-10-02,8-K,https://www.sec.gov/Archives/edgar/data/880117/000119312526412309/jbss-20261001.htm,17,FALSE,11
-WLDN,10-Q,2026-11-06,10-Q,https://www.sec.gov/Archives/edgar/data/1370450/000110465926123492/wldn-20261002x10q.htm,0,FALSE,7
-WLDN,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1370450/000110465926123346/wldn-20261105x8k.htm,0,FALSE,7
-WLDN,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1370450/000110465926123327/wldn-20261030x8k.htm,0,FALSE,7
-WLDN,8-K,2026-09-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1370450/000110465926110002/tm2625947d1_8k.htm,0,FALSE,7
-WLDN,10-Q,2026-08-07,10-Q,https://www.sec.gov/Archives/edgar/data/1370450/000110465926092196/wldn-20260703x10q.htm,0,FALSE,7
 IBM,8-K,2026-11-19,FORM 8-K,https://www.sec.gov/Archives/edgar/data/51143/000110465926130189/tm2630132d1_8k.htm,13,FALSE,14
 IBM,10-Q,2026-10-22,10-Q,https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm,13,FALSE,14
 IBM,8-K,2026-10-21,8-K,https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021.htm,13,FALSE,14
@@ -174,6 +169,11 @@ PEP,8-K,2026-10-08,8-K,https://www.sec.gov/Archives/edgar/data/77476/00000774762
 PEP,10-Q,2026-10-08,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm,20,FALSE,9
 PEP,8-K,2026-09-17,8-K,https://www.sec.gov/Archives/edgar/data/77476/000007747626000042/pep-20260917.htm,20,FALSE,9
 PEP,8-K,2026-07-09,8-K,https://www.sec.gov/Archives/edgar/data/77476/000007747626000037/pep-20260709.htm,20,FALSE,9
+WLDN,10-Q,2026-11-06,10-Q,https://www.sec.gov/Archives/edgar/data/1370450/000110465926123492/wldn-20261002x10q.htm,0,FALSE,7
+WLDN,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1370450/000110465926123346/wldn-20261105x8k.htm,0,FALSE,7
+WLDN,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1370450/000110465926123327/wldn-20261030x8k.htm,0,FALSE,7
+WLDN,8-K,2026-09-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1370450/000110465926110002/tm2625947d1_8k.htm,0,FALSE,7
+WLDN,10-Q,2026-08-07,10-Q,https://www.sec.gov/Archives/edgar/data/1370450/000110465926092196/wldn-20260703x10q.htm,0,FALSE,7
 MSFT,8-K,2026-12-09,8-K,https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm,33,FALSE,11
 MSFT,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm,33,FALSE,11
 MSFT,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm,33,FALSE,11
@@ -184,6 +184,11 @@ PG,8-K,2026-11-02,8-K,https://www.sec.gov/Archives/edgar/data/80424/000162828026
 PG,8-K,2026-10-30,8-K,https://www.sec.gov/Archives/edgar/data/80424/000162828026068591/pg-20261030.htm,54,FALSE,17
 PG,10-Q,2026-10-22,FY2627 Q1 JAS 10-Q,https://www.sec.gov/Archives/edgar/data/80424/000008042426000256/pg-20260930.htm,54,FALSE,17
 PG,8-K,2026-10-22,8-K,https://www.sec.gov/Archives/edgar/data/80424/000008042426000252/pg-20261022.htm,54,FALSE,17
+QCOM,8-K,2026-11-24,8-K,https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm,38,FALSE,11
+QCOM,8-K,2026-11-13,FORM 8-K,https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/tm2629667d1_8k.htm,38,FALSE,11
+QCOM,10-K,2026-11-04,10-K,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm,38,FALSE,11
+QCOM,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom-20261104.htm,38,FALSE,11
+QCOM,8-K,2026-09-08,FORM 8-K,https://www.sec.gov/Archives/edgar/data/804328/000110465926105718/tm2623289d1_8k.htm,38,FALSE,11
 OLLI,10-Q,2026-12-08,10-Q,https://www.sec.gov/Archives/edgar/data/1639300/000110465926135593/olli-20261031x10q.htm,3,FALSE,7
 OLLI,8-K,2026-12-08,8-K,https://www.sec.gov/Archives/edgar/data/1639300/000114036126047283/ef20087253_8k.htm,3,FALSE,7
 OLLI,8-K,2026-10-13,CURRENT REPORT FILING,https://www.sec.gov/Archives/edgar/data/1639300/000114036126039374/ef20083658_8k.htm,3,FALSE,7
@@ -194,11 +199,6 @@ CVX,8-K,2026-10-30,8-K,https://www.sec.gov/Archives/edgar/data/93410/00000934102
 CVX,8-K,2026-10-06,8-K,https://www.sec.gov/Archives/edgar/data/93410/000009341026000192/cvx-20261006.htm,16,FALSE,12
 CVX,8-K,2026-10-05,8-K,https://www.sec.gov/Archives/edgar/data/93410/000009341026000188/cvx-20260930.htm,16,FALSE,12
 CVX,10-Q,2026-08-06,10-Q,https://www.sec.gov/Archives/edgar/data/93410/000009341026000167/cvx-20260630.htm,16,FALSE,12
-QCOM,8-K,2026-11-24,8-K,https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm,39,FALSE,11
-QCOM,8-K,2026-11-13,FORM 8-K,https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/tm2629667d1_8k.htm,39,FALSE,11
-QCOM,10-K,2026-11-04,10-K,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm,39,FALSE,11
-QCOM,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom-20261104.htm,39,FALSE,11
-QCOM,8-K,2026-09-08,FORM 8-K,https://www.sec.gov/Archives/edgar/data/804328/000110465926105718/tm2623289d1_8k.htm,39,FALSE,11
 SPGI,8-K,2026-11-18,FORM 8-K,https://www.sec.gov/Archives/edgar/data/64040/000110465926129710/tm2629623d6_8k.htm,4,TRUE,17
 SPGI,8-K,2026-11-17,8-K,https://www.sec.gov/Archives/edgar/data/64040/000006404026000063/spgi-20261116.htm,4,TRUE,17
 SPGI,8-K,2026-11-17,FORM 8-K,https://www.sec.gov/Archives/edgar/data/64040/000110465926128718/tm2619719d1_8k.htm,4,TRUE,17
@@ -259,16 +259,16 @@ MA,8-K,2026-10-29,8-K,https://www.sec.gov/Archives/edgar/data/1141391/0001141391
 MA,10-Q,2026-07-30,10-Q,https://www.sec.gov/Archives/edgar/data/1141391/000114139126000083/ma-20260630.htm,10,FALSE,9
 MA,8-K,2026-07-30,8-K,https://www.sec.gov/Archives/edgar/data/1141391/000114139126000081/ma-20260730.htm,10,FALSE,9
 MA,8-K,2026-06-17,8-K,https://www.sec.gov/Archives/edgar/data/1141391/000114139126000041/ma-20260616.htm,10,FALSE,9
-FIVE,10-Q,2026-12-03,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000086/five-20261031.htm,15,FALSE,10
-FIVE,8-K,2026-12-02,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000083/five-20261202.htm,15,FALSE,10
-FIVE,8-K,2026-10-14,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000072/five-20261014.htm,15,FALSE,10
-FIVE,8-K,2026-09-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000050/five-20260921.htm,15,FALSE,10
-FIVE,10-Q,2026-09-03,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000027/five-20260801.htm,15,FALSE,10
 V,DEF 14A,2026-12-09,DEFINITIVE PROXY STATEMENT,https://www.sec.gov/Archives/edgar/data/1403161/000130817926000453/v-20261209.htm,26,TRUE,15
 V,8-K,2026-11-23,8-K,https://www.sec.gov/Archives/edgar/data/1403161/000140316126000143/v-20261118.htm,26,TRUE,15
 V,10-K,2026-11-05,10-K,https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm,26,TRUE,15
 V,8-K,2026-10-27,8-K,https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/v-20261027.htm,26,TRUE,15
 V,8-K,2026-09-23,8-K,https://www.sec.gov/Archives/edgar/data/1403161/000140316126000121/v-20260918.htm,26,TRUE,15
+FIVE,10-Q,2026-12-03,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000086/five-20261031.htm,10,FALSE,10
+FIVE,8-K,2026-12-02,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000083/five-20261202.htm,10,FALSE,10
+FIVE,8-K,2026-10-14,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000072/five-20261014.htm,10,FALSE,10
+FIVE,8-K,2026-09-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000050/five-20260921.htm,10,FALSE,10
+FIVE,10-Q,2026-09-03,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1177609/000117760926000027/five-20260801.htm,10,FALSE,10
 HD,10-Q,2026-11-20,10-Q,https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm,4,FALSE,8
 HD,8-K,2026-11-17,8-K,https://www.sec.gov/Archives/edgar/data/354950/000035495026000184/hd-20261117.htm,4,FALSE,8
 HD,8-K,2026-11-17,8-K,https://www.sec.gov/Archives/edgar/data/354950/000035495026000182/hd-20261113.htm,4,FALSE,8
@@ -289,21 +289,21 @@ HALO,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1159036/00011590
 HALO,8-K,2026-09-30,8-K,https://www.sec.gov/Archives/edgar/data/1159036/000115903626000128/halo-20260928.htm,8,FALSE,15
 HALO,8-K,2026-09-22,8-K,https://www.sec.gov/Archives/edgar/data/1159036/000119312526398015/d148460d8k.htm,8,FALSE,15
 HALO,8-K,2026-09-18,8-K,https://www.sec.gov/Archives/edgar/data/1159036/000115903626000126/halo-20260917.htm,8,FALSE,15
-LMB,8-K,2026-12-10,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026078399/lmb-20261209.htm,2,FALSE,12
-LMB,8-K,2026-11-16,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026074211/lmb-20261116.htm,2,FALSE,12
-LMB,10-Q,2026-11-03,10-Q,https://www.sec.gov/Archives/edgar/data/1606163/000162828026069590/lmb-20260930.htm,2,FALSE,12
-LMB,8-K,2026-11-03,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026069582/lmb-20261103.htm,2,FALSE,12
-LMB,8-K,2026-09-09,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026061042/lmb-20260909.htm,2,FALSE,12
-ARHS,8-K,2026-12-14,8-K,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000040/arhs-20261214.htm,8,FALSE,11
-ARHS,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000038/arhs-20260930.htm,8,FALSE,11
-ARHS,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000036/arhs-20261105.htm,8,FALSE,11
-ARHS,8-K,2026-09-30,8-K,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000032/arhs-20260930.htm,8,FALSE,11
-ARHS,10-Q,2026-08-06,10-Q,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000030/arhs-20260630.htm,8,FALSE,11
 AMKR,10-Q,2026-10-27,10-Q,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000052/amkr-20260930.htm,25,FALSE,11
 AMKR,8-K,2026-10-26,8-K,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000049/amkr-20261026.htm,25,FALSE,11
 AMKR,10-Q,2026-07-28,10-Q,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000046/amkr-20260630.htm,25,FALSE,11
 AMKR,8-K,2026-07-27,8-K,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000043/amkr-20260727.htm,25,FALSE,11
 AMKR,8-K,2026-05-21,8-K,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000036/amkr-20260521.htm,25,FALSE,11
+ARHS,8-K,2026-12-14,8-K,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000040/arhs-20261214.htm,8,FALSE,11
+ARHS,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000038/arhs-20260930.htm,8,FALSE,11
+ARHS,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000036/arhs-20261105.htm,8,FALSE,11
+ARHS,8-K,2026-09-30,8-K,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000032/arhs-20260930.htm,8,FALSE,11
+ARHS,10-Q,2026-08-06,10-Q,https://www.sec.gov/Archives/edgar/data/1875444/000187544426000030/arhs-20260630.htm,8,FALSE,11
+LMB,8-K,2026-12-10,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026078399/lmb-20261209.htm,2,FALSE,12
+LMB,8-K,2026-11-16,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026074211/lmb-20261116.htm,2,FALSE,12
+LMB,10-Q,2026-11-03,10-Q,https://www.sec.gov/Archives/edgar/data/1606163/000162828026069590/lmb-20260930.htm,2,FALSE,12
+LMB,8-K,2026-11-03,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026069582/lmb-20261103.htm,2,FALSE,12
+LMB,8-K,2026-09-09,8-K,https://www.sec.gov/Archives/edgar/data/1606163/000162828026061042/lmb-20260909.htm,2,FALSE,12
 CRM,10-Q,2026-12-03,10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,18,FALSE,14
 CRM,8-K,2026-12-02,8-K,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm,18,FALSE,14
 CRM,8-K,2026-10-20,8-K,https://www.sec.gov/Archives/edgar/data/1108524/000119312526425881/d516983d8k.htm,18,FALSE,14
@@ -359,11 +359,11 @@ IBKR,8-K,2026-10-15,8-K,https://www.sec.gov/Archives/edgar/data/1381197/00013811
 IBKR,10-Q,2026-08-06,10-Q,https://www.sec.gov/Archives/edgar/data/1381197/000138119726000147/ibkr-20260630.htm,4,FALSE,7
 IBKR,8-K,2026-07-31,8-K,https://www.sec.gov/Archives/edgar/data/1381197/000138119726000135/ibkr-20260731.htm,4,FALSE,7
 IBKR,8-K,2026-07-31,8-K,https://www.sec.gov/Archives/edgar/data/1381197/000138119726000130/ibkr-20260731.htm,4,FALSE,7
-AVGO,10-K,2026-12-16,10-K,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm,9,TRUE,13
-AVGO,8-K,2026-12-09,8-K,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm,9,TRUE,13
-AVGO,8-K,2026-10-27,8-K,https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm,9,TRUE,13
-AVGO,S-4,2026-09-10,S-4,https://www.sec.gov/Archives/edgar/data/1730168/000119312526387881/d154803ds4.htm,9,TRUE,13
-AVGO,10-Q,2026-09-10,10-Q,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm,9,TRUE,13
+AVGO,10-K,2026-12-16,10-K,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm,8,TRUE,13
+AVGO,8-K,2026-12-09,8-K,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm,8,TRUE,13
+AVGO,8-K,2026-10-27,8-K,https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm,8,TRUE,13
+AVGO,S-4,2026-09-10,S-4,https://www.sec.gov/Archives/edgar/data/1730168/000119312526387881/d154803ds4.htm,8,TRUE,13
+AVGO,10-Q,2026-09-10,10-Q,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm,8,TRUE,13
 GRMN,10-Q,2026-10-28,10-Q,https://www.sec.gov/Archives/edgar/data/1121788/000119312526435070/grmn-20260926.htm,21,FALSE,5
 GRMN,8-K,2026-10-28,8-K,https://www.sec.gov/Archives/edgar/data/1121788/000119312526435066/grmn-20261028.htm,21,FALSE,5
 GRMN,10-Q,2026-07-29,10-Q,https://www.sec.gov/Archives/edgar/data/1121788/000119312526322114/grmn-20260627.htm,21,FALSE,5
@@ -374,11 +374,11 @@ TXN,10-Q,2026-10-23,10-Q,https://www.sec.gov/Archives/edgar/data/97476/000009747
 TXN,8-K,2026-10-21,8-K,https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/txn-20261021.htm,7,FALSE,11
 TXN,8-K,2026-09-17,FORM 8-K,https://www.sec.gov/Archives/edgar/data/97476/000095010326014118/dp253473_8k.htm,7,FALSE,11
 TXN,10-Q,2026-07-24,10-Q,https://www.sec.gov/Archives/edgar/data/97476/000009747626000152/txn-20260630.htm,7,FALSE,11
-MEDP,10-Q,2026-10-22,10-Q,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000036/medp-20260930.htm,14,FALSE,6
-MEDP,8-K,2026-10-21,8-K,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000034/medp-20261020.htm,14,FALSE,6
-MEDP,10-Q,2026-07-23,10-Q,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000025/medp-20260630.htm,14,FALSE,6
-MEDP,8-K,2026-07-22,8-K,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000023/medp-20260722.htm,14,FALSE,6
-MEDP,8-K,2026-06-04,8-K,https://www.sec.gov/Archives/edgar/data/1668397/000119312526257387/d162455d8k.htm,14,FALSE,6
+MEDP,10-Q,2026-10-22,10-Q,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000036/medp-20260930.htm,13,FALSE,6
+MEDP,8-K,2026-10-21,8-K,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000034/medp-20261020.htm,13,FALSE,6
+MEDP,10-Q,2026-07-23,10-Q,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000025/medp-20260630.htm,13,FALSE,6
+MEDP,8-K,2026-07-22,8-K,https://www.sec.gov/Archives/edgar/data/1668397/000166839726000023/medp-20260722.htm,13,FALSE,6
+MEDP,8-K,2026-06-04,8-K,https://www.sec.gov/Archives/edgar/data/1668397/000119312526257387/d162455d8k.htm,13,FALSE,6
 IESC,8-K,2026-12-17,8-K,https://www.sec.gov/Archives/edgar/data/1048268/000104826826000219/iesc-20261216.htm,20,FALSE,8
 IESC,8-K,2026-11-20,8-K,https://www.sec.gov/Archives/edgar/data/1048268/000104826826000176/iesc-20261120.htm,20,FALSE,8
 IESC,10-K,2026-11-20,10-K,https://www.sec.gov/Archives/edgar/data/1048268/000104826826000175/iesc-20260930.htm,20,FALSE,8
@@ -439,16 +439,16 @@ MYRG,10-Q,2026-10-28,10-Q,https://www.sec.gov/Archives/edgar/data/700923/0000700
 MYRG,8-K,2026-10-28,8-K,https://www.sec.gov/Archives/edgar/data/700923/000070092326000051/myrg-20261028.htm,0,FALSE,12
 MYRG,8-K,2026-09-10,8-K,https://www.sec.gov/Archives/edgar/data/700923/000070092326000047/myrg-20260908.htm,0,FALSE,12
 MYRG,8-K,2026-08-07,8-K,https://www.sec.gov/Archives/edgar/data/700923/000070092326000044/myrg-20260807.htm,0,FALSE,12
-KEYS,10-K,2026-12-17,10-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000049/keys-20261031.htm,50,FALSE,10
-KEYS,8-K,2026-11-23,8-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000042/keys-20261118.htm,50,FALSE,10
-KEYS,8-K,2026-11-19,8-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000040/keys-20261119.htm,50,FALSE,10
-KEYS,8-K,2026-11-02,8-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000038/keys-20261029.htm,50,FALSE,10
-KEYS,10-Q,2026-09-02,10-Q,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000036/keys-20260731.htm,50,FALSE,10
-FTNT,10-Q,2026-10-30,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm,17,FALSE,5
-FTNT,8-K,2026-10-28,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000024/ftnt-20261028.htm,17,FALSE,5
-FTNT,10-Q,2026-07-30,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000021/ftnt-20260630.htm,17,FALSE,5
-FTNT,8-K,2026-07-29,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000018/ftnt-20260729.htm,17,FALSE,5
-FTNT,8-K,2026-06-16,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000015/ftnt-20260612.htm,17,FALSE,5
+KEYS,10-K,2026-12-17,10-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000049/keys-20261031.htm,49,FALSE,10
+KEYS,8-K,2026-11-23,8-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000042/keys-20261118.htm,49,FALSE,10
+KEYS,8-K,2026-11-19,8-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000040/keys-20261119.htm,49,FALSE,10
+KEYS,8-K,2026-11-02,8-K,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000038/keys-20261029.htm,49,FALSE,10
+KEYS,10-Q,2026-09-02,10-Q,https://www.sec.gov/Archives/edgar/data/1601046/000160104626000036/keys-20260731.htm,49,FALSE,10
+FTNT,10-Q,2026-10-30,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm,16,FALSE,5
+FTNT,8-K,2026-10-28,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000024/ftnt-20261028.htm,16,FALSE,5
+FTNT,10-Q,2026-07-30,FORM 10-Q,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000021/ftnt-20260630.htm,16,FALSE,5
+FTNT,8-K,2026-07-29,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000018/ftnt-20260729.htm,16,FALSE,5
+FTNT,8-K,2026-06-16,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1262039/000126203926000015/ftnt-20260612.htm,16,FALSE,5
 DOCN,10-Q,2026-11-03,10-Q,https://www.sec.gov/Archives/edgar/data/1582961/000162828026069141/docn-20260930.htm,12,FALSE,10
 DOCN,8-K,2026-11-03,8-K,https://www.sec.gov/Archives/edgar/data/1582961/000162828026069125/docn-20261103.htm,12,FALSE,10
 DOCN,8-K,2026-09-10,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1582961/000110465926106704/tm2625205d1_8k.htm,12,FALSE,10
@@ -649,21 +649,21 @@ SMPL,10-K,2026-10-27,10-K,https://www.sec.gov/Archives/edgar/data/1702744/000170
 SMPL,8-K,2026-10-27,8-K,https://www.sec.gov/Archives/edgar/data/1702744/000170274426000028/atk-20261027.htm,3,FALSE,7
 SMPL,10-Q,2026-07-09,10-Q,https://www.sec.gov/Archives/edgar/data/1702744/000170274426000023/atk-20260530.htm,3,FALSE,7
 SMPL,8-K,2026-07-09,8-K,https://www.sec.gov/Archives/edgar/data/1702744/000170274426000021/atk-20260709.htm,3,FALSE,7
-PINS,8-K,2026-11-23,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000162828026075546/pins-20261118.htm,31,FALSE,17
-PINS,10-Q,2026-10-29,10-Q,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000153/pins-20260930.htm,31,FALSE,17
-PINS,8-K,2026-10-29,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000151/pins-20261029.htm,31,FALSE,17
-PINS,8-K,2026-10-15,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000143/pins-20261015.htm,31,FALSE,17
-PINS,8-K,2026-10-05,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000139/pins-20261001.htm,31,FALSE,17
-BARK,8-K,2026-12-14,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000114036126047915/ef20087600_8k.htm,17,FALSE,19
-BARK,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1819574/000162828026071128/bark-20260930.htm,17,FALSE,19
-BARK,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000162828026071107/bark-20261105.htm,17,FALSE,19
-BARK,8-K,2026-10-09,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000162828026065536/bark-20261009.htm,17,FALSE,19
-BARK,8-K,2026-08-24,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000181957426000006/bark-20260819.htm,17,FALSE,19
 IONQ,8-K,2026-12-22,8-K,https://www.sec.gov/Archives/edgar/data/1824920/000119312526506080/ionq-20261222.htm,4,TRUE,20
 IONQ,8-K,2026-11-13,8-K,https://www.sec.gov/Archives/edgar/data/1824920/000119312526461016/ionq-20261110.htm,4,TRUE,20
 IONQ,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/ionq-20260930.htm,4,TRUE,20
 IONQ,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1824920/000119312526449779/ionq-20261103.htm,4,TRUE,20
 IONQ,8-K,2026-10-16,8-K,https://www.sec.gov/Archives/edgar/data/1824920/000119312526424230/ionq-20261014.htm,4,TRUE,20
+PINS,8-K,2026-11-23,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000162828026075546/pins-20261118.htm,30,FALSE,17
+PINS,10-Q,2026-10-29,10-Q,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000153/pins-20260930.htm,30,FALSE,17
+PINS,8-K,2026-10-29,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000151/pins-20261029.htm,30,FALSE,17
+PINS,8-K,2026-10-15,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000143/pins-20261015.htm,30,FALSE,17
+PINS,8-K,2026-10-05,8-K,https://www.sec.gov/Archives/edgar/data/1506293/000150629326000139/pins-20261001.htm,30,FALSE,17
+BARK,8-K,2026-12-14,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000114036126047915/ef20087600_8k.htm,17,FALSE,19
+BARK,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1819574/000162828026071128/bark-20260930.htm,17,FALSE,19
+BARK,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000162828026071107/bark-20261105.htm,17,FALSE,19
+BARK,8-K,2026-10-09,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000162828026065536/bark-20261009.htm,17,FALSE,19
+BARK,8-K,2026-08-24,8-K,https://www.sec.gov/Archives/edgar/data/1819574/000181957426000006/bark-20260819.htm,17,FALSE,19
 OLMA,8-K,2026-11-12,8-K,https://www.sec.gov/Archives/edgar/data/1750284/000119312526458572/olma-20261112.htm,0,FALSE,14
 OLMA,10-Q,2026-11-10,10-Q,https://www.sec.gov/Archives/edgar/data/1750284/000119312526454421/olma-20260930.htm,0,FALSE,14
 OLMA,8-K,2026-11-10,8-K,https://www.sec.gov/Archives/edgar/data/1750284/000119312526454403/olma-20261110.htm,0,FALSE,14
@@ -779,11 +779,11 @@ ALGM,8-K,2026-10-29,8-K,https://www.sec.gov/Archives/edgar/data/866291/000119312
 ALGM,8-K,2026-08-07,8-K,https://www.sec.gov/Archives/edgar/data/866291/000119312526339226/algm-20260805.htm,2,FALSE,9
 ALGM,10-Q,2026-07-31,10-Q,https://www.sec.gov/Archives/edgar/data/866291/000119312526327128/algm-20260626.htm,2,FALSE,9
 ALGM,8-K,2026-07-30,8-K,https://www.sec.gov/Archives/edgar/data/866291/000119312526324869/algm-20260730.htm,2,FALSE,9
-FSLY,10-Q,2026-11-04,10-Q,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000345/fsly-20260930.htm,24,FALSE,8
-FSLY,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000343/fsly-20261030.htm,24,FALSE,8
-FSLY,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000342/fsly-20261104.htm,24,FALSE,8
-FSLY,8-K,2026-08-17,8-K,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000238/fsly-20260817.htm,24,FALSE,8
-FSLY,10-Q,2026-08-05,10-Q,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000213/fsly-20260630.htm,24,FALSE,8
+FSLY,10-Q,2026-11-04,10-Q,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000345/fsly-20260930.htm,23,FALSE,8
+FSLY,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000343/fsly-20261030.htm,23,FALSE,8
+FSLY,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000342/fsly-20261104.htm,23,FALSE,8
+FSLY,8-K,2026-08-17,8-K,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000238/fsly-20260817.htm,23,FALSE,8
+FSLY,10-Q,2026-08-05,10-Q,https://www.sec.gov/Archives/edgar/data/1517413/000151741326000213/fsly-20260630.htm,23,FALSE,8
 SNAP,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1564408/000156440826000067/snap-20260930.htm,13,FALSE,9
 SNAP,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1564408/000156440826000063/snap-20261104.htm,13,FALSE,9
 SNAP,8-K,2026-09-08,8-K,https://www.sec.gov/Archives/edgar/data/1564408/000119312526385199/d129201d8k.htm,13,FALSE,9
@@ -834,11 +834,11 @@ MDB,8-K,2026-12-01,8-K,https://www.sec.gov/Archives/edgar/data/1441816/000162828
 MDB,8-K,2026-11-17,8-K,https://www.sec.gov/Archives/edgar/data/1441816/000162828026074373/mdb-20261117.htm,13,FALSE,9
 MDB,8-K,2026-10-15,8-K,https://www.sec.gov/Archives/edgar/data/1441816/000162828026065934/mdb-20261012.htm,13,FALSE,9
 MDB,8-K,2026-09-29,8-K,https://www.sec.gov/Archives/edgar/data/1441816/000162828026063850/mdb-20260925.htm,13,FALSE,9
-DDOG,10-Q,2026-11-04,10-Q,https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm,19,FALSE,7
-DDOG,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1561550/000162828026069792/ddog-20261104.htm,19,FALSE,7
-DDOG,10-Q,2026-08-06,10-Q,https://www.sec.gov/Archives/edgar/data/1561550/000162828026054458/ddog-20260630.htm,19,FALSE,7
-DDOG,8-K,2026-08-06,8-K,https://www.sec.gov/Archives/edgar/data/1561550/000162828026053829/ddog-20260806.htm,19,FALSE,7
-DDOG,8-K,2026-06-16,8-K,https://www.sec.gov/Archives/edgar/data/1561550/000162828026043590/ddog-20260615.htm,19,FALSE,7
+DDOG,10-Q,2026-11-04,10-Q,https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm,18,FALSE,7
+DDOG,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1561550/000162828026069792/ddog-20261104.htm,18,FALSE,7
+DDOG,10-Q,2026-08-06,10-Q,https://www.sec.gov/Archives/edgar/data/1561550/000162828026054458/ddog-20260630.htm,18,FALSE,7
+DDOG,8-K,2026-08-06,8-K,https://www.sec.gov/Archives/edgar/data/1561550/000162828026053829/ddog-20260806.htm,18,FALSE,7
+DDOG,8-K,2026-06-16,8-K,https://www.sec.gov/Archives/edgar/data/1561550/000162828026043590/ddog-20260615.htm,18,FALSE,7
 LSCC,10-Q,2026-11-03,10-Q,https://www.sec.gov/Archives/edgar/data/855658/000119312526445613/d34154d10q.htm,29,FALSE,9
 LSCC,8-K,2026-11-02,FORM 8-K,https://www.sec.gov/Archives/edgar/data/855658/000143774926034452/lscc20260903_8k.htm,29,FALSE,9
 LSCC,8-K,2026-10-22,FORM 8-K,https://www.sec.gov/Archives/edgar/data/855658/000143774926033171/lscc20261021_8k.htm,29,FALSE,9
@@ -864,11 +864,11 @@ PANW,10-Q,2026-11-19,10-Q,https://www.sec.gov/Archives/edgar/data/1327567/000132
 PANW,8-K,2026-11-18,8-K,https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/panw-20261117.htm,28,FALSE,11
 PANW,DEF 14A,2026-10-27,DEFINITIVE PROXY STATEMENT,https://www.sec.gov/Archives/edgar/data/1327567/000130817926000432/panw-20261027.htm,28,FALSE,11
 PANW,10-K,2026-09-10,10-K,https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm,28,FALSE,11
-CRWD,8-K,2026-12-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/tm2632608d1_8k.htm,54,FALSE,10
-CRWD,10-Q,2026-11-23,10-Q,https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm,54,FALSE,10
-CRWD,8-K,2026-11-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm,54,FALSE,10
-CRWD,8-K,2026-11-23,8-K,https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123.htm,54,FALSE,10
-CRWD,10-Q,2026-08-27,10-Q,https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm,54,FALSE,10
+CRWD,8-K,2026-12-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/tm2632608d1_8k.htm,53,FALSE,10
+CRWD,10-Q,2026-11-23,10-Q,https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm,53,FALSE,10
+CRWD,8-K,2026-11-23,FORM 8-K,https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm,53,FALSE,10
+CRWD,8-K,2026-11-23,8-K,https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123.htm,53,FALSE,10
+CRWD,10-Q,2026-08-27,10-Q,https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm,53,FALSE,10
 INTA,8-K,2026-11-20,8-K,https://www.sec.gov/Archives/edgar/data/1565687/000114036126045086/ef20086008_8k.htm,38,FALSE,8
 INTA,10-Q,2026-10-27,10-Q,https://www.sec.gov/Archives/edgar/data/1565687/000156568726000128/inta-20260930.htm,38,FALSE,8
 INTA,8-K,2026-10-27,8-K,https://www.sec.gov/Archives/edgar/data/1565687/000156568726000125/inta-20261027.htm,38,FALSE,8
@@ -894,11 +894,11 @@ FROG,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1800667/00011931
 FROG,10-Q,2026-08-07,10-Q,https://www.sec.gov/Archives/edgar/data/1800667/000119312526340294/frog-20260630.htm,19,FALSE,6
 FROG,8-K,2026-08-06,8-K,https://www.sec.gov/Archives/edgar/data/1800667/000119312526337998/frog-20260806.htm,19,FALSE,6
 FROG,8-K,2026-05-22,8-K,https://www.sec.gov/Archives/edgar/data/1800667/000119312526236917/frog-20260520.htm,19,FALSE,6
-NTRA,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1604821/000162828026071145/ntra-20260930.htm,36,FALSE,9
-NTRA,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1604821/000160482126000032/ntra-20261105.htm,36,FALSE,9
-NTRA,10-Q,2026-08-07,10-Q,https://www.sec.gov/Archives/edgar/data/1604821/000162828026054525/ntra-20260630.htm,36,FALSE,9
-NTRA,8-K,2026-08-06,8-K,https://www.sec.gov/Archives/edgar/data/1604821/000160482126000015/ntra-20260806.htm,36,FALSE,9
-NTRA,8-K,2026-07-06,8-K,https://www.sec.gov/Archives/edgar/data/1604821/000160482126000005/ntra-20260701.htm,36,FALSE,9
+NTRA,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1604821/000162828026071145/ntra-20260930.htm,35,FALSE,9
+NTRA,8-K,2026-11-05,8-K,https://www.sec.gov/Archives/edgar/data/1604821/000160482126000032/ntra-20261105.htm,35,FALSE,9
+NTRA,10-Q,2026-08-07,10-Q,https://www.sec.gov/Archives/edgar/data/1604821/000162828026054525/ntra-20260630.htm,35,FALSE,9
+NTRA,8-K,2026-08-06,8-K,https://www.sec.gov/Archives/edgar/data/1604821/000160482126000015/ntra-20260806.htm,35,FALSE,9
+NTRA,8-K,2026-07-06,8-K,https://www.sec.gov/Archives/edgar/data/1604821/000160482126000005/ntra-20260701.htm,35,FALSE,9
 AMPL,10-Q,2026-11-05,10-Q,https://www.sec.gov/Archives/edgar/data/1866692/000119312526447817/ampl-20260930.htm,18,FALSE,7
 AMPL,8-K,2026-11-04,8-K,https://www.sec.gov/Archives/edgar/data/1866692/000119312526447218/ampl-20261104.htm,18,FALSE,7
 AMPL,8-K,2026-10-15,8-K,https://www.sec.gov/Archives/edgar/data/1866692/000119312526422944/d446234d8k.htm,18,FALSE,7
