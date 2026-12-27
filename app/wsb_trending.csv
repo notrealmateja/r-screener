@@ -1,51 +1,51 @@
 rank,ticker,name,mentions,upvotes,rank_24h_ago,mentions_24h_ago,mentions_chg,rank_chg,momentum
-1,SPY,SPDR S&amp;P 500 ETF Trust,27,43,1,172,-145,0,Steady
-2,NVDA,NVIDIA,23,62,2,117,-94,0,Steady
-3,AGI,Alamos Gold,17,79,41,6,11,38,Surging
-4,MSTR,MicroStrategy,14,26,6,26,-12,2,Rising
-5,AMD,AMD,13,362,10,23,-10,5,Surging
-6,IT,Gartner,13,104,11,20,-7,5,Surging
-7,GOOG,Alphabet (Google),10,178,8,19,-9,1,Steady
-8,SPCX,SpaceX,10,26,7,22,-12,-1,Steady
-9,QQQ,Invesco QQQ ETF,8,19,4,54,-46,-5,Falling
-10,ET,Energy Transfer Partners,7,8,14,16,-9,4,Rising
-11,VOO,Vanguard S&amp;P 500 ETF,7,4,44,5,2,33,Surging
-12,EU,enCore Energy,7,83,524,1,6,512,Surging
-13,DTE,DTE Energy,6,2011,5,31,-25,-8,Falling
-14,HP,Helmerich &amp; Payne,5,5,400,NA,NA,386,Surging
-15,RKLB,Rocket Lab USA,5,31,46,6,-1,31,Surging
-16,IREN,Iris Energy,5,6,26,7,-2,10,Surging
-17,META,Meta Platforms (Facebook),5,2490,36,5,0,19,Surging
-18,GOOGL,Alphabet (Google),5,20,15,13,-8,-3,Fading
-19,ICE,Intercontinental Exchange,4,45,150,1,3,131,Surging
-20,PANW,Palo Alto Networks,4,7,40,5,-1,20,Surging
-21,YOU,CLEAR Secure,4,24,45,4,0,24,Surging
-22,ASTS,AST SpaceMobile,4,6,52,6,-2,30,Surging
-23,GLP,Global Partners LP,4,19,505,1,3,482,Surging
-24,AMZN,Amazon,3,6,23,8,-5,-1,Steady
-25,IBM,IBM,3,6,21,8,-5,-4,Fading
-26,MU,Micron Technology,3,16,3,86,-83,-23,Falling
-27,BC,Brunswick Corporation,3,15,226,1,2,199,Surging
-28,SCHD,Schwab Strategic Trust - CSIM Schwab US Dividend Equity ETF,3,6,329,NA,NA,301,Surging
-29,MOAT,VanEck Vectors ETF Trust - VanEck Vectors Morningstar Wide Moat ETF,3,-4,365,1,2,336,Surging
-30,SGOV,iShares Trust - iShares 0-3 Month Treasury Bond ETF,3,6,393,1,2,363,Surging
-31,BAC,Bank of America,2,7,0,NA,NA,-31,Falling
-32,TSLA,Tesla,2,4,9,24,-22,-23,Falling
-33,NFLX,Netflix,2,6,107,1,1,74,Surging
-34,ALL,Allstate,2,-5,70,2,0,36,Surging
-35,IP,International Paper,2,4,151,NA,NA,116,Surging
-36,IQ,iQIYI,2,12,49,7,-5,13,Surging
-37,AM,Antero Midstream,2,15,17,12,-10,-20,Falling
-38,SOXL,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share,2,9,19,10,-8,-19,Falling
-39,GCC,WisdomTree Commodity Services LLC - WisdomTree EnhancedContinuous Comm,2,3,385,4,-2,346,Surging
-40,ARKK,ARK Investment Management LLC - ARK Innovation ETF,2,9,386,1,1,346,Surging
-41,RIVN,Rivian,2,8,65,2,0,24,Surging
-42,API,Agora.io,2,3,53,4,-2,11,Surging
-43,OPT,Opthea,2,6,524,3,-1,481,Surging
-44,WAY,Waystar,2,7,550,1,1,506,Surging
-45,SNDK,Sandisk,2,5,12,17,-15,-33,Falling
-46,MSFT,Microsoft,1,1,32,5,-4,-14,Falling
-47,AAPL,Apple,1,1,16,9,-8,-31,Falling
-48,WMT,Walmart,1,1,99,1,0,51,Surging
-49,MA,Mastercard,1,6,100,1,0,51,Surging
-50,TSM,TSMC,1,1,48,6,-5,-2,Fading
+1,SPY,SPDR S&amp;P 500 ETF Trust,24,51,2,25,-1,1,Steady
+2,NVDA,NVIDIA,16,45,1,26,-10,-1,Steady
+3,AGI,Alamos Gold,9,4,4,17,-8,1,Steady
+4,TSLA,Tesla,7,13,21,2,5,17,Surging
+5,DTE,DTE Energy,7,22,9,6,1,4,Rising
+6,QQQ,Invesco QQQ ETF,7,15,13,8,-1,7,Surging
+7,AMD,AMD,6,2,5,13,-7,-2,Fading
+8,SPCX,SpaceX,6,8,11,10,-4,3,Rising
+9,YOU,CLEAR Secure,6,14,44,3,3,35,Surging
+10,META,Meta Platforms (Facebook),6,33,20,5,1,10,Surging
+11,EU,enCore Energy,6,10,17,7,-1,6,Surging
+12,BJ,BJ's Wholesale Club,5,42,250,1,4,238,Surging
+13,MU,Micron Technology,4,11,7,4,0,-6,Falling
+14,IT,Gartner,4,49,3,14,-10,-11,Falling
+15,PANW,Palo Alto Networks,4,11,28,4,0,13,Surging
+16,PLTR,Palantir,4,19,262,1,3,246,Surging
+17,IBM,IBM,3,5,22,2,1,5,Surging
+18,IP,International Paper,3,4,38,2,1,20,Surging
+19,JD,Jingdong Mall,3,25,260,1,2,241,Surging
+20,SCHD,Schwab Strategic Trust - CSIM Schwab US Dividend Equity ETF,3,7,30,3,0,10,Surging
+21,HP,Helmerich &amp; Payne,3,7,33,4,-1,12,Surging
+22,OG,Onion Global,3,9,395,1,2,373,Surging
+23,ASST,Asset Entities,3,7,447,NA,NA,424,Surging
+24,ALL,Allstate,2,7,74,2,0,50,Surging
+25,MO,Altria Group,2,6,75,1,1,50,Surging
+26,JUST,Goldman Sachs ETF Trust - Goldman Sachs Just Us Large Cap Equity ETF,2,4,273,1,1,247,Surging
+27,CIA,Citizens Inc,2,19,359,1,1,332,Surging
+28,GOOGL,Alphabet (Google),2,9,34,5,-3,6,Surging
+29,DC,Dakota Gold,2,1607,441,1,1,412,Surging
+30,DJT,Trump Media &amp; Technology Group,2,7,47,1,1,17,Surging
+31,MSFT,Microsoft,1,1,51,1,0,20,Surging
+32,AAPL,Apple,1,3,52,1,0,20,Surging
+33,AMZN,Amazon,1,3,27,3,-2,-6,Falling
+34,GOOG,Alphabet (Google),1,-41,6,11,-10,-28,Falling
+35,WMT,Walmart,1,1,53,1,0,18,Surging
+36,MA,Mastercard,1,4,54,1,0,18,Surging
+37,PG,Procter & Gamble,1,1,55,NA,NA,18,Surging
+38,BAC,Bank of America,1,3,35,2,-1,-3,Fading
+39,TSM,TSMC,1,4,56,1,0,17,Surging
+40,INTC,Intel,1,1,57,1,0,17,Surging
+41,KO,Coca-Cola,1,1,58,1,0,17,Surging
+42,DIS,Walt Disney,1,2,59,1,0,17,Surging
+43,CSCO,Cisco,1,1,60,1,0,17,Surging
+44,BA,Boeing,1,2,57,NA,NA,13,Surging
+45,ORCL,Oracle,1,1,62,1,0,17,Surging
+46,NFLX,Netflix,1,2,36,2,-1,-10,Falling
+47,SAP,SAP,1,3,63,1,0,16,Surging
+48,MCD,McDonald,1,1,64,1,0,16,Surging
+49,NVO,Novo Nordisk,1,2,65,1,0,16,Surging
+50,COST,Costco,1,1,66,1,0,16,Surging
