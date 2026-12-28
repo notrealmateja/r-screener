@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-SLS,SELLAS Life Sciences Group Inc,65982,1,4.4157400000000004,6,1,0,Very Bullish,2026-12-27T01:08:04Z
-LMT,Lockheed Martin Corp.,37712,2,4.30329,1,0,0,Neutral,2026-12-27T01:08:04Z
-ARM,Arm Holdings Plc.,34491,3,4.11472,0,0,0,Neutral,2026-12-27T01:08:04Z
-ARKK,ARK Innovation ETF,49694,4,4.01138,0,0,0,Neutral,2026-12-27T01:08:04Z
-HPE,Hewlett Packard Enterprise Co,14389,5,3.2307,1,0,0,Neutral,2026-12-27T01:08:04Z
-KLAC,KLA Corp.,6929,6,3.2307,1,0,0,Neutral,2026-12-27T01:08:04Z
-CIEN,CIENA Corp.,7559,7,3.2307,1,0,0,Neutral,2026-12-27T01:08:04Z
-AXON,Axon Enterprise Inc,15722,8,2.8204,1,0,0,Neutral,2026-12-27T01:08:04Z
-KHC,Kraft Heinz Co,16316,9,2.8204,1,0,0,Neutral,2026-12-27T01:08:04Z
-TAO.X,Bittensor,3223,10,2.76189,0,0,0,Neutral,2026-12-27T01:08:04Z
-CMPS,COMPASS Pathways,10569,11,2.68872,2,1,0,Very Bullish,2026-12-27T01:08:04Z
-STX,Seagate Technology Holdings Plc,15388,12,2.53738,1,0,0,Neutral,2026-12-27T01:08:04Z
-INTU,Intuit Inc,13017,13,2.53738,1,0,0,Neutral,2026-12-27T01:08:04Z
-CVNA,Carvana Co.,41299,14,2.53738,1,0,0,Neutral,2026-12-27T01:08:04Z
-FBTC,Fidelity Wise Origin Bitcoin Fund,4249,15,2.44867,0,0,0,Neutral,2026-12-27T01:08:04Z
-AGEN,Agenus Inc,12993,16,2.3249,1,0,0,Neutral,2026-12-27T01:08:04Z
-FIG,Figma,16667,17,2.3249,0,0,0,Neutral,2026-12-27T01:08:04Z
-DASH,DoorDash Inc - Ordinary Shares - Class A,18753,18,2.30488,1,0,0,Neutral,2026-12-27T01:08:04Z
-CHTR,Charter Communications Inc. - Ordinary Shares - Class A,4351,19,2.08572,1,0,0,Neutral,2026-12-27T01:08:04Z
-HD,"Home Depot, Inc.",46432,20,1.95331,0,0,0,Neutral,2026-12-27T01:08:04Z
-WYFI,"WhiteFiber, Inc.",7183,21,1.95331,1,0,0,Neutral,2026-12-27T01:08:04Z
-QCOM,"Qualcomm, Inc.",78146,22,1.84016,0,0,0,Neutral,2026-12-27T01:08:04Z
-HYPE.X,Hyperliquid,5076,23,1.71705,0,0,0,Neutral,2026-12-27T01:08:04Z
-MA,Mastercard Inc,33047,24,1.71705,1,0,0,Neutral,2026-12-27T01:08:04Z
-COIN,Coinbase Global Inc,139424,25,1.62929,1,0,0,Neutral,2026-12-27T01:08:04Z
-AMZN,Amazon.com Inc,717666,26,1.60222,3,0,0,Neutral,2026-12-27T01:08:04Z
-LITE,Lumentum Holdings Inc,17213,27,1.54993,1,0,0,Neutral,2026-12-27T01:08:04Z
-GBTC,Grayscale Bitcoin Trust,45711,28,1.36609,0,0,0,Neutral,2026-12-27T01:08:04Z
-LRCX,Lam Research Corp.,23291,29,1.35161,1,0,0,Neutral,2026-12-27T01:08:04Z
-GOOGL,Alphabet Inc Class A,246353,30,1.27858,1,0,0,Neutral,2026-12-27T01:08:04Z
+ANT,Anthropic,56064,1,11.8755,12,6,2,Very Bullish,2026-12-28T01:38:18Z
+USAR,USA Rare Earth Inc,22171,2,8.08651,0,0,0,Neutral,2026-12-28T01:38:18Z
+INTC,Intel Corp,213729,3,7.16274,2,0,0,Neutral,2026-12-28T01:38:18Z
+UUUU,Energy Fuels Inc,23930,4,6.58089,0,0,0,Neutral,2026-12-28T01:38:18Z
+MP,MP Materials Corporation,37370,5,5.55624,0,0,0,Neutral,2026-12-28T01:38:18Z
+SNDK,Sandisk Corp,45618,6,4.70894,5,0,4,Very Bearish,2026-12-28T01:38:18Z
+SMCI,Super Micro Computer Inc,94627,7,3.93806,3,0,2,Very Bearish,2026-12-28T01:38:18Z
+RGNX,Regenxbio Inc,3435,8,3.93442,0,0,0,Neutral,2026-12-28T01:38:18Z
+GM,General Motors Company,50723,9,3.92582,0,0,0,Neutral,2026-12-28T01:38:18Z
+JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,9877,10,3.6741,0,0,0,Neutral,2026-12-28T01:38:18Z
+INOD,Innodata Inc,11966,11,3.60092,0,0,0,Neutral,2026-12-28T01:38:18Z
+AGNC,AGNC Investment Corp,13145,12,3.2307,0,0,0,Neutral,2026-12-28T01:38:18Z
+COIN,Coinbase Global Inc,139428,13,2.93933,1,0,1,Very Bearish,2026-12-28T01:38:18Z
+AXSM,Axsome Therapeutics Inc,12126,14,2.8204,0,0,0,Neutral,2026-12-28T01:38:18Z
+AMAT,Applied Materials Inc.,36876,15,2.81204,0,0,0,Neutral,2026-12-28T01:38:18Z
+KOLD,ProShares UltraShort Bloomberg Natural Gas,10341,16,2.53738,0,0,0,Neutral,2026-12-28T01:38:18Z
+BOIL,ProShares Ultra Bloomberg Natural Gas,17322,17,2.53738,0,0,0,Neutral,2026-12-28T01:38:18Z
+USO,United States Oil Fund,75839,18,2.50075,0,0,0,Neutral,2026-12-28T01:38:18Z
+LMT,Lockheed Martin Corp.,37715,19,2.49347,0,0,0,Neutral,2026-12-28T01:38:18Z
+SMH,VanEck Semiconductor ETF,20392,20,2.46603,1,0,0,Neutral,2026-12-28T01:38:18Z
+BB,BlackBerry Ltd,152699,21,2.4173,2,2,0,Very Bullish,2026-12-28T01:38:18Z
+LRCX,Lam Research Corp.,23295,22,2.4087,1,1,0,Very Bullish,2026-12-28T01:38:18Z
+RTX,Raytheon Technologies Corporation,24661,23,2.35942,0,0,0,Neutral,2026-12-28T01:38:18Z
+ALAB,Astera Labs Inc,13927,24,2.34194,0,0,0,Neutral,2026-12-28T01:38:18Z
+ANET,Arista Networks Inc,21780,25,2.15595,0,0,0,Neutral,2026-12-28T01:38:18Z
+ARWR,Arrowhead Pharmaceuticals Inc.,12621,26,2.08572,0,0,0,Neutral,2026-12-28T01:38:18Z
+NOK,Nokia Corp,114900,27,1.95331,0,0,0,Neutral,2026-12-28T01:38:18Z
+BA,Boeing Co,198297,28,1.94649,0,0,0,Neutral,2026-12-28T01:38:18Z
+DIS,Walt Disney Co,289945,29,1.85789,0,0,0,Neutral,2026-12-28T01:38:18Z
+IREN,IREN Limited,56918,30,1.84418,1,0,0,Neutral,2026-12-28T01:38:18Z
