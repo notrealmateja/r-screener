@@ -2704,82 +2704,82 @@
       "checksum": "ae505f1f795a2800e1cc49c81a2645b5"
     },
     "backtest_equity_stats.csv": {
-      "checksum": "c8059bd45ca0c70481606c333e620cd7"
+      "checksum": "28602b509b2c4ca1bdb9c6864541d178"
     },
     "backtest_equity.csv": {
-      "checksum": "701da9e69b06ddaf4474f0e7c3b55a6b"
+      "checksum": "65768b9dcce6d8c8222ff65570cc1c09"
     },
     "backtest_headline.csv": {
-      "checksum": "abd2f81443d4b2b7c67e0e9abcd2b21c"
+      "checksum": "422fffd7c6db8213a8aa4cb06cf921f8"
     },
     "backtest_ic.csv": {
       "checksum": "9a16248f8e779c135e8d0bc571ff4ab5"
     },
     "backtest_phase_sweep.csv": {
-      "checksum": "77600b1086943e0b8b9377a51a2e3e43"
+      "checksum": "0dfc20c651ce9747a7bdcbafa344141f"
     },
     "backtest_summary.csv": {
-      "checksum": "f63ef2ddf3d7f8442a8e5e0becb39919"
+      "checksum": "0a4ec8a9a93f780d913b870e35f4d01c"
     },
     "data/batch_tracker.rds": {
       "checksum": "6f1dddc156f656f2d4c4d382e7b64017"
     },
     "data/meta.rds": {
-      "checksum": "1e9ecb6ed665fec8ccef2555ac70faf2"
+      "checksum": "041db5b11bc6b67a30d32647803fd244"
     },
     "data/price_series_cache.rds": {
       "checksum": "266a1b7cfa8bbf9180380a4969dbc886"
     },
     "earnings_calendar.csv": {
-      "checksum": "c888b98a2a340c54b4b5c2d6b46430f1"
+      "checksum": "9619134cc476671970bb7b0c9ea5be9b"
     },
     "global.R": {
       "checksum": "1d0fffb1479609f4c7e7d806c2a889d7"
     },
     "macro_data.csv": {
-      "checksum": "c5347d0905d2e7e3c85dcfb9b380769a"
+      "checksum": "603ff1f767fa559865162d01c139a633"
     },
     "market_news.csv": {
       "checksum": "40b59b1ef18dd32c084b345c018d8bfb"
     },
     "master_scored.csv": {
-      "checksum": "c7aaf8a2ad1b3572749bd40e3b795559"
+      "checksum": "5d76d4331c689b102721dd83d3b83414"
     },
     "meta.rds": {
-      "checksum": "1e9ecb6ed665fec8ccef2555ac70faf2"
+      "checksum": "041db5b11bc6b67a30d32647803fd244"
     },
     "price_history.csv": {
-      "checksum": "0b9d6c8510cfe311a6568cf5d3831050"
+      "checksum": "4f4504174d2e2810bd6d67da65437224"
     },
     "reversal_results.csv": {
-      "checksum": "414e83bb0769eb57306121dcccda1a9a"
+      "checksum": "56de42c56ccc62ca81ccce9f5e00716e"
     },
     "score_history.csv": {
       "checksum": "b9bedea2943fceb7223a2b6453fa1057"
     },
     "sec_filings.csv": {
-      "checksum": "eeb7135c77009a1db56ee0e12a001207"
+      "checksum": "1797c5e61196cf48bfc8f5c7da0dbaa1"
     },
     "sector_performance.csv": {
       "checksum": "ac7375df98be0d5f0ff6a4e213227169"
     },
     "stock_news.csv": {
-      "checksum": "784e47ec625dcbc5150cad551d33e06d"
+      "checksum": "7824ea91a879e76cb4a411e9265c079f"
     },
     "stocktwits_trending.csv": {
-      "checksum": "088943612a35d8d32800de2b27f89181"
+      "checksum": "404c668b05d5e93dcc43b909b81b4bd6"
     },
     "top15_sweetspot.csv": {
-      "checksum": "84f516dd0061adef7d4483691ecbf345"
+      "checksum": "1b58d2d3cc90ddc10be6a833c411b794"
     },
     "top15_unicorns.csv": {
-      "checksum": "d168af91630a2b62a5f31a6bd2b883a8"
+      "checksum": "de4651abdd02ca393cb269ebc52afb17"
     },
     "tv_channels.csv": {
-      "checksum": "7ef5b62648efc3c788eaeb2085ec02eb"
+      "checksum": "a69753a9f6200ba49031333f83578e80"
     },
     "wsb_trending.csv": {
-      "checksum": "6190a6e54eb766f159f677c74140e400"
+      "checksum": "e11d03990cd2e152bbc10b873b1ea235"
     }
   },
   "users": null
