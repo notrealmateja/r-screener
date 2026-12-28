@@ -1,9 +1,54 @@
 # =============================================================================
 # SHARED HELPERS
 # =============================================================================
-# Sourced defensively by the modules that need it:
-#   if (!exists("corporate_action")) source("R/00_utils.R")
-# It defines functions only, so a double source is harmless.
+# Every pipeline module sources this file on load, if repo_file() is not
+# already defined, by walking up from the working directory to the nearest
+# R/00_utils.R (see the stanza at the top of each module). It defines
+# functions only, so a double source is harmless.
+
+# ── Where the repository is ──────────────────────────────────────────────────
+#
+# Every path the pipeline reads or writes means "relative to the repository",
+# and every module used to resolve it against the WORKING DIRECTORY instead.
+# Run one from anywhere but the repo root and nothing failed:
+#
+#   - from R/, it created R/data/ and R/app/ and filled them. That tree was
+#     committed and stayed for six months.
+#   - from app/, which is Shiny's working directory, it would write its CSVs
+#     into the real app/data/, where nothing can tell them from deployed files.
+#   - the reads were worse than the writes. data/fundamentals_scored.csv is
+#     the universe for four modules, so a run from R/ computed on whatever
+#     stale copy R/data/ held. And a cache the module cannot see is a cache
+#     that is empty: with no data/av_cache.csv every ticker looks stale, and
+#     the run spends the day's Alpha Vantage budget re-fetching a universe
+#     that was already cached.
+#
+# The root is the nearest directory, at or above the working directory, that
+# holds R/00_utils.R: this file, so the root is always the checkout whose code
+# is running. README.md, the marker tests/testthat/helper-setup.R uses, is too
+# common to trust for writes. A run from ~/Downloads with a README.md in it
+# would take that as the root and write a parallel book there, which is the
+# bug this exists to stop. Finding no root is an error. It never falls back to
+# the working directory.
+find_repo_root <- function(from = getwd(), marker = file.path("R", "00_utils.R")) {
+  d <- normalizePath(from, winslash = "/", mustWork = FALSE)
+  repeat {
+    if (file.exists(file.path(d, marker))) return(d)
+    up <- dirname(d)
+    if (identical(up, d)) break
+    d <- up
+  }
+  stop("not inside an EdgeScreener checkout: no ", marker, " at or above ",
+       from, ". Every pipeline path is relative to the repository root, so ",
+       "there is nowhere correct to read or write from here. Run it from ",
+       "inside the repository.", call. = FALSE)
+}
+
+# A repo-relative path, anchored: repo_file("data", "x.csv") is the checkout's
+# data/x.csv whatever the working directory is. It resolves on every call and
+# is never cached, so a path built after a setwd() follows it. The tests rely
+# on that to point a module at a scratch checkout.
+repo_file <- function(...) file.path(find_repo_root(), ...)
 
 # Detect a corporate action masquerading as a return.
 #

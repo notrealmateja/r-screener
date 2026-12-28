@@ -269,6 +269,11 @@ export POLY_KEY=your_polygon_key
 Rscript -e 'SOURCED_BY_MASTER <- TRUE; for (f in list.files("R", pattern="[.]R$", full.names=TRUE)) source(f); fund <- run_module1(); run_module2(fund$symbol); run_module_polygon(fund$symbol); run_module3(fund$symbol); run_module4()'
 ```
 
+Run that from the repository root. `Rscript R/05_run_all.R` runs the same five
+modules in the same order, and works from any directory inside the checkout:
+every pipeline path resolves against the repository root, never the working
+directory.
+
 ```bash
 Rscript -e 'shiny::runApp("app")'
 ```
@@ -295,11 +300,13 @@ page rewrites its own conclusion.
 
 ```
 R/                     pipeline modules, run in numeric order
+  00_utils.R           shared helpers; repo_file() anchors paths to the repo root
   01_fundamentals.R    universe definition, Yahoo + Alpha Vantage merge
   02_momentum.R        technicals, alpha vs SPY, history rebuild
   02b_polygon.R        options / SEC enrichment (endpoint-probing)
   03_data.R            macro, news, earnings, social sentiment
   04_master_score.R    composite scoring, ratings, Unicorn screen
+  05_run_all.R         all five modules once, from anywhere in the checkout
 app/                   Shiny dashboard (app.R, global.R) + deployed data
 data/                  pipeline output, committed each run
 tests/testthat/        unit tests for scoring math and parsers

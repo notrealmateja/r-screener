@@ -24,7 +24,6 @@ Thumbs.db
 /files 4/
 /R Master and app patch/
 /files.zip
-/{R,data,output,app}/
 /output/
 
 # Written by the nightly run, never committed. Proves the pipeline executed in

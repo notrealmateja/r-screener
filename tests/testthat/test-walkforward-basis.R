@@ -369,6 +369,16 @@ test_that("the producer actually writes the benchmark series, executed not grepp
   skip_if_not(exists("merge_history"), "00_utils.R not sourced")
 
   dir <- tempfile(); dir.create(file.path(dir, "data"), recursive = TRUE)
+  # The block's path is anchored with repo_file(), which walks up for the
+  # marker R/00_utils.R. A bare tempdir has no such ancestor, so the lifted
+  # block would either abort or resolve to the REAL checkout and overwrite the
+  # published data/spy_history.csv. Give the fixture that marker and the
+  # anchoring resolves here -- which means this test now exercises the
+  # anchoring too, rather than stubbing it out.
+  dir.create(file.path(dir, "R"), recursive = TRUE)
+  file.copy(repo_path("R", "00_utils.R"), file.path(dir, "R", "00_utils.R"))
+  real_spy <- repo_path("data", "spy_history.csv")
+  real_before <- if (file.exists(real_spy)) file.size(real_spy) else NA_real_
   owd <- setwd(dir); on.exit(setwd(owd), add = TRUE)
 
   d <- as.Date("2025-01-01") + 0:99
@@ -380,6 +390,12 @@ test_that("the producer actually writes the benchmark series, executed not grepp
   eval(parse(text = frag), envir = env)
 
   expect_true(file.exists("data/spy_history.csv"))
+  # It wrote HERE, not into the checkout. Without this the assertions above
+  # would pass just as happily against the real published file.
+  expect_true(startsWith(normalizePath("data/spy_history.csv", winslash = "/"),
+                         normalizePath(dir, winslash = "/")))
+  if (!is.na(real_before))
+    expect_equal(file.size(real_spy), real_before)
   got <- readr::read_csv("data/spy_history.csv", show_col_types = FALSE)
   expect_equal(nrow(got), 100L)
   expect_true(all(c("date", "symbol", "spy_ret") %in% names(got)))

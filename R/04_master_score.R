@@ -10,6 +10,20 @@
 #   sector, company, squeeze_candidate, etc.
 # =============================================================================
 
+# Every path in this module resolves against the repository root through
+# repo_file() in R/00_utils.R, never against the working directory. That file
+# has to be found before it can be used, so it is found the way repo_file()
+# finds the root: the nearest R/00_utils.R at or above the working directory.
+# It also supplies merge_history().
+if (!exists("repo_file", mode = "function")) local({
+  d <- normalizePath(".", winslash = "/")
+  while (!file.exists(file.path(d, "R", "00_utils.R")) && dirname(d) != d) d <- dirname(d)
+  if (!file.exists(file.path(d, "R", "00_utils.R")))
+    stop("not inside an EdgeScreener checkout: no R/00_utils.R at or above ",
+         getwd(), call. = FALSE)
+  source(file.path(d, "R", "00_utils.R"))
+})
+
 # Two years of daily score snapshots is about 100k rows and 3MB — enough for
 # any trend the site shows, and bounded so the file cannot grow without limit.
 SCORE_HISTORY_DAYS <- 730
@@ -79,15 +93,15 @@ run_module4 <- function(fund_data = NULL) {
 
   # ── 2. Load data ────────────────────────────────────────────────────────────
   if (is.null(fund_data)) {
-    fund_data <- read_csv("data/fundamentals_scored.csv", show_col_types = FALSE)
-    mom_data  <- read_csv("data/momentum_scored.csv",     show_col_types = FALSE)
+    fund_data <- read_csv(repo_file("data/fundamentals_scored.csv"), show_col_types = FALSE)
+    mom_data  <- read_csv(repo_file("data/momentum_scored.csv"),     show_col_types = FALSE)
     df <- merge(fund_data, mom_data, by = "symbol", all = TRUE)
   } else {
     df <- fund_data
   }
 
   # Merge squeeze scores if available
-  squeeze_path <- "data/squeeze_scored.csv"
+  squeeze_path <- repo_file("data/squeeze_scored.csv")
   if (file.exists(squeeze_path)) {
     sq <- read_csv(squeeze_path, show_col_types = FALSE) %>%
       select(symbol, squeeze_score, squeeze_tier,
@@ -106,7 +120,7 @@ run_module4 <- function(fund_data = NULL) {
   }
 
   # Merge Polygon data (options, SEC financials, VWAP, snapshot)
-  poly_path <- "data/polygon_scored.csv"
+  poly_path <- repo_file("data/polygon_scored.csv")
   if (file.exists(poly_path)) {
     poly <- read_csv(poly_path, show_col_types = FALSE) %>%
       select(symbol,
@@ -132,7 +146,7 @@ run_module4 <- function(fund_data = NULL) {
   # Merge SEC XBRL financials. These are the DCF inputs: Polygon's financials
   # endpoint returned nothing for any ticker, so fcf, debt_equity and gross_margin
   # were empty for all 195 names. SEC values take precedence where both exist.
-  secfin_path <- "data/sec_financials.csv"
+  secfin_path <- repo_file("data/sec_financials.csv")
   if (file.exists(secfin_path)) {
     sf <- read_csv(secfin_path, show_col_types = FALSE) %>%
       select(symbol, any_of(c("fcf_sec", "debt_equity_sec", "gross_margin_sec",
@@ -239,7 +253,7 @@ run_module4 <- function(fund_data = NULL) {
 
   # ── 3. Derive market regime from macro data ──────────────────────────────────
   regime <- "NEUTRAL"
-  macro_path <- "data/macro_data.csv"
+  macro_path <- repo_file("data/macro_data.csv")
   if (file.exists(macro_path)) {
     macro <- tryCatch(read_csv(macro_path, show_col_types = FALSE), error = function(e) NULL)
     if (!is.null(macro) && nrow(macro) > 0) {
@@ -499,8 +513,8 @@ run_module4 <- function(fund_data = NULL) {
 
   # ── 9. Save master_scored.csv ───────────────────────────────────────────────
   message("[Step 5] Saving results...\n")
-  if (!dir.exists("data")) dir.create("data", recursive = TRUE)
-  write_csv(df, "data/master_scored.csv")
+  if (!dir.exists(repo_file("data"))) dir.create(repo_file("data"), recursive = TRUE)
+  write_csv(df, repo_file("data/master_scored.csv"))
   message("Saved: data/master_scored.csv (", n, " stocks)\n")
 
   # ── 9b. Append today's scores to the history ───────────────────────────────
@@ -513,12 +527,8 @@ run_module4 <- function(fund_data = NULL) {
   # n_universe travels with each row because the list grew from 50 names to 195
   # on 2026-08-05. A rank change measured across that boundary reflects the
   # list growing, not the stock moving, so the app skips those comparisons.
-  if (!exists("merge_history")) {
-    .u <- Filter(file.exists, c("R/00_utils.R", "../R/00_utils.R", "../../R/00_utils.R"))
-    if (length(.u)) source(.u[1])
-  }
   if (exists("merge_history")) {
-    sh_path <- "data/score_history.csv"
+    sh_path <- repo_file("data/score_history.csv")
     # Stamp the trading date the scores DESCRIBE, not the date the job happened
     # to run. The two are not the same: the 2026-09-24 run scored a price pull
     # that ends 2026-09-22 and filed the result under 2026-09-24. Worse, the job
@@ -529,7 +539,7 @@ run_module4 <- function(fund_data = NULL) {
     # stamp made it measure "five runs ago" and label the answer "5D".
     as_of <- local({
       if ("date" %in% names(df)) return(max(as.Date(df$date), na.rm = TRUE))
-      ph <- "data/price_history.csv"
+      ph <- repo_file("data/price_history.csv")
       d <- if (file.exists(ph)) tryCatch(suppressWarnings(
         max(as.Date(read_csv(ph, col_select = "date", show_col_types = FALSE,
                              progress = FALSE)$date), na.rm = TRUE)),
@@ -593,7 +603,7 @@ run_module4 <- function(fund_data = NULL) {
       # Alpha Vantage analyst
       analyst_target, analyst_upside, analyst_score
     )
-  write_csv(top15_sweetspot, "data/top15_sweetspot.csv")
+  write_csv(top15_sweetspot, repo_file("data/top15_sweetspot.csv"))
 
   # ── 11. Top 15 Unicorns: small-cap high-growth ─────────────────────────────
   # When market_cap is NA (AV not yet cached), exclude those stocks rather than
@@ -666,7 +676,7 @@ run_module4 <- function(fund_data = NULL) {
       # AV analyst
       analyst_target, analyst_upside
     )
-  write_csv(top15_unicorns, "data/top15_unicorns.csv")
+  write_csv(top15_unicorns, repo_file("data/top15_unicorns.csv"))
 
   message("Saved: top15_sweetspot.csv + top15_unicorns.csv\n")
 
@@ -697,12 +707,12 @@ run_module4 <- function(fund_data = NULL) {
     }),
     regime           = regime
   )
-  if (!dir.exists("data")) dir.create("data", recursive = TRUE)
-  saveRDS(meta_obj, "data/meta.rds")
+  if (!dir.exists(repo_file("data"))) dir.create(repo_file("data"), recursive = TRUE)
+  saveRDS(meta_obj, repo_file("data/meta.rds"))
   # Also write to data/data/ so app.R's "data/meta.rds" path resolves correctly
   # when Shiny sets working directory to app/
-  if (!dir.exists("app/data")) dir.create("app/data", recursive = TRUE)
-  saveRDS(meta_obj, "app/data/meta.rds")
+  if (!dir.exists(repo_file("app/data"))) dir.create(repo_file("app/data"), recursive = TRUE)
+  saveRDS(meta_obj, repo_file("app/data/meta.rds"))
 
   # ── 13. Print leaderboard ─────────────────────────────────────────────────
   lb <- df %>% arrange(desc(final_score)) %>% head(5)
