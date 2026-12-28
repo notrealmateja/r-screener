@@ -145,33 +145,180 @@ floor_bound <- function(o)
 
 # Reproduce the live alpha_score_raw blend (04_master_score.R) on a formation
 # window.  Percentile ranks are computed cross-sectionally, as in production.
-score_formation <- function(fm) {
+# ── One loader for the walk-forward history ─────────────────────────────────
+#
+# Three functions built this frame, with three identical copies of
+#     select(date, symbol, daily_alpha)
+# and that is precisely how the defect below survived. score_formation tests
+# whether it was handed daily_ret and spy_ret and re-estimates beta if so, to
+# mirror the live model, which since 2026-09-23 ranks on the beta-adjusted
+# residual rather than on raw excess. All three callers dropped those two
+# columns, so the test was never true: measured on the 2026-12-03 book, 0 of 3
+# sampled formation windows entered the branch and all 193 symbols were scored
+# on raw excess. Only run_equity_curve, which reads price_history.csv and keeps
+# the columns, ever ran the intended metric.
+#
+# The site meanwhile told readers it ranks "by risk-adjusted excess return
+# against SPY" and that "momentum in risk-adjusted excess return" does not
+# predict forward performance. That conclusion was published about a quantity
+# the walk-forward never measured.
+#
+# So there is now one loader and three callers. daily_ret is reconstructed
+# rather than stored: daily_alpha is defined as daily_ret - spy_ret, so
+# daily_ret == daily_alpha + spy_ret exactly (max deviation 5.6e-17 over
+# 142,779 rows on the 2026-12-03 book).
+# The scored quantity, in one place.
+#
+# The beta-adjusted residual, with the live model's two-case fallback: no
+# usable beta means the symbol is not scored at all (NA), while a single row
+# the price pull never reached falls back to raw excess for that row only.
+# See the long note in score_formation for why those cases must stay distinct.
+#
+# This is a function rather than four copies of a nested ifelse because four
+# copies of `select(date, symbol, daily_alpha)` are exactly how the defect this
+# commit repairs stayed alive: the formation leg, the forward leg, the component
+# leg and the reversal leg must agree on what they measure, and the cheapest way
+# to guarantee that is for there to be one definition of it.
+resid_or_excess <- function(daily_ret, spy_ret, beta, daily_alpha) {
+  ifelse(is.na(beta), NA_real_,
+         ifelse(is.na(daily_ret) | is.na(spy_ret), daily_alpha,
+                daily_ret - beta * spy_ret))
+}
+
+# Beta for one rebalance, fitted on the sessions ENDING THE DAY BEFORE the
+# forward window opens, so it uses only data available on the scoring date.
+#
+# run_backtest gets its betas out of score_formation, fitted on the formation
+# window itself. The reversal leg cannot: it runs 5-, 10-, 21- and 63-day
+# formations and compute_beta needs 20 paired observations, so a 5-day window
+# would yield NA for every symbol and the leg would silently empty out. It uses
+# this fixed trailing window instead. The window is clamped at the start of the
+# series, never extended past ix - 1.
+BETA_DAYS <- 126L
+
+rebalance_betas <- function(hist, dates, ix, beta_days = BETA_DAYS) {
+  lo <- max(1L, ix - beta_days)
+  stopifnot(lo <= ix - 1L)
+  hist %>%
+    filter(date %in% dates[lo:(ix - 1L)]) %>%
+    group_by(symbol) %>%
+    summarize(beta = compute_beta(daily_ret, spy_ret), .groups = "drop")
+}
+
+load_alpha_history <- function(history_path,
+                               spy_path = file.path(dirname(history_path),
+                                                    "spy_history.csv"),
+                               min_date_cover = 0.90) {
+  ah <- read_csv(history_path, show_col_types = FALSE) %>%
+    mutate(date = as.Date(date)) %>%
+    filter(!is.na(daily_alpha)) %>%
+    select(date, symbol, daily_alpha)
+
+  if (!file.exists(spy_path))
+    stop("no benchmark series at ", spy_path, ". The walk-forward re-estimates ",
+         "beta inside each formation window and cannot do that without the SPY ",
+         "leg. Run module 2 first, which writes it. Refusing to fall back to ",
+         "raw excess: that is the metric this project abandoned on 2026-09-23 ",
+         "and scoring it here while the site calls the result risk-adjusted is ",
+         "the exact failure this loader exists to prevent.")
+
+  spy <- read_csv(spy_path, show_col_types = FALSE) %>%
+    mutate(date = as.Date(date)) %>%
+    filter(!is.na(spy_ret)) %>%
+    distinct(date, spy_ret)
+
+  if (anyDuplicated(spy$date))
+    stop(spy_path, " has more than one spy_ret on ",
+         sum(duplicated(spy$date)), " date(s); the join below would duplicate ",
+         "every row that matched and fit beta on repeated observations.")
+
+  # Coverage is checked against the dates the walk-forward will actually use,
+  # and it is FATAL rather than a warning. A thin benchmark series does not
+  # produce a visibly wrong number: it produces NA betas, those symbols drop
+  # out of per_sym, and the backtest reports a clean result computed over
+  # whatever was left. Silence is the whole failure mode here.
+  need  <- unique(ah$date)
+  cover <- mean(need %in% spy$date)
+  if (cover < min_date_cover)
+    stop(sprintf(paste("the benchmark series covers only %.1f%% of the %d dates in %s",
+                       "(need %.0f%%). beta cannot be estimated on the rest, so those",
+                       "symbol-windows would silently leave the sample and the",
+                       "walk-forward would report a result over an unstated subset."),
+                 100 * cover, length(need), basename(history_path),
+                 100 * min_date_cover))
+
+  out <- ah %>%
+    left_join(spy, by = "date") %>%
+    mutate(daily_ret = daily_alpha + spy_ret)
+
+  message(glue("Benchmark leg joined: {sum(!is.na(out$spy_ret))} of {nrow(out)} ",
+               "rows carry spy_ret ({sprintf('%.1f', 100 * cover)}% of dates)."))
+  out
+}
+
+score_formation <- function(fm, require_beta = TRUE) {
   # Mirror the live model, which scores on the part of a return the market does
   # not explain rather than on raw excess (02_momentum.R, changed 2026-09-23).
   # Beta is re-estimated inside THIS formation window, never carried in from
   # outside it: a beta fitted on later data would leak the future into the
   # ranking, which is the one error that would invalidate every number here.
-  # Callers that supply only daily_alpha keep the old behaviour.
-  if (all(c("daily_ret", "spy_ret") %in% names(fm))) {
+  #
+  # This used to be a silent capability test -- if the columns happened to be
+  # present it adjusted, and otherwise it scored raw excess and said nothing.
+  # Every caller that read alpha_history dropped those columns, so the branch
+  # was dead and the entire walk-forward ran on the abandoned metric while the
+  # site described the result as risk-adjusted. A test that cannot fail is not
+  # a test, so it now stops instead.
+  have <- all(c("daily_ret", "spy_ret") %in% names(fm))
+  if (!have && require_beta)
+    stop("score_formation needs daily_ret and spy_ret to re-estimate beta, and ",
+         "was handed only: ", paste(names(fm), collapse = ", "), ". Scoring raw ",
+         "excess instead would rank market exposure as skill -- the metric this ",
+         "project abandoned on 2026-09-23. Use load_alpha_history(), which ",
+         "supplies both. require_beta = FALSE is for demonstrating the old ",
+         "behaviour in tests, not for production paths.")
+
+  if (have) {
     fm <- fm %>%
       group_by(symbol) %>%
       mutate(
-        .beta = if (sum(!is.na(daily_ret) & !is.na(spy_ret)) >= 20 &&
-                    !is.na(var(spy_ret, na.rm = TRUE)) &&
-                    var(spy_ret, na.rm = TRUE) > 0) {
-                  cov(daily_ret, spy_ret, use = "complete.obs") /
-                    var(spy_ret, na.rm = TRUE)
-                } else NA_real_,
-        daily_alpha = ifelse(is.na(.beta), daily_alpha, daily_ret - .beta * spy_ret)
+        # The shared estimator from R/00_utils.R, so this is the SAME formula
+        # the live model scores on rather than a second implementation of the
+        # same idea. The previous inline version divided a complete-observations
+        # covariance by an all-observations variance, taking its two moments
+        # over different row sets.
+        .beta = compute_beta(daily_ret, spy_ret),
+        # The live model's nested fallback, reproduced rather than approximated
+        # (02_momentum.R, daily_resid). The two cases are different in kind and
+        # collapsing them gets one of them wrong:
+        #
+        #   no usable BETA  -> NA. The symbol is not ranked at all. Falling back
+        #     to raw excess here is what the live model refuses to do, because
+        #     once a feed goes thin every date falls through and the whole
+        #     window silently becomes the abandoned metric.
+        #
+        #   a single missing RETURN on an otherwise fine symbol -> raw excess
+        #     for that row only. alpha_history deliberately keeps dates that
+        #     predate the price pull, so those rows have no spy_ret to hedge
+        #     with; 2.2% of its dates on the 2026-12-03 book. Dropping them
+        #     would delete the oldest evidence from the earliest formation
+        #     windows -- scoring them on 110 of 126 observations -- and the gap
+        #     widens every night as the file accumulates past the 1095-day pull.
+        daily_alpha = resid_or_excess(daily_ret, spy_ret, .beta, daily_alpha)
       ) %>%
-      ungroup() %>%
-      select(-.beta)
+      ungroup()
+  } else {
+    fm <- fm %>% mutate(.beta = NA_real_)
   }
 
   per_sym <- fm %>%
     group_by(symbol) %>%
     arrange(date) %>%
     summarize(
+      # The formation beta, carried out so the forward leg can hedge with the
+      # beta that was known on the scoring date rather than re-fitting one on
+      # forward data, which would leak.
+      beta       = dplyr::first(.beta),
       n_obs      = sum(!is.na(daily_alpha)),
       ann_alpha  = mean(daily_alpha, na.rm = TRUE) * 252,
       ir         = {
@@ -221,10 +368,7 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
     message("No alpha history at ", history_path, " — skipping backtest.")
     return(NULL)
   }
-  hist <- read_csv(history_path, show_col_types = FALSE) %>%
-    mutate(date = as.Date(date)) %>%
-    filter(!is.na(daily_alpha)) %>%
-    select(date, symbol, daily_alpha)
+  hist <- load_alpha_history(history_path)
 
   dates <- sort(unique(hist$date))
   message(glue("History: {nrow(hist)} rows, {n_distinct(hist$symbol)} symbols, ",
@@ -258,22 +402,50 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
     scored <- score_formation(hist %>% filter(date %in% fm_dates))
     if (is.null(scored)) next
 
+    # The forward leg, on BOTH bases and named for which is which.
+    #
+    # The formation side ranks on the beta-adjusted residual, so measuring the
+    # outcome in raw excess asked whether a residual-based score predicts a
+    # quantity it was not built to predict -- and a high-beta name carries
+    # positive raw excess in a rising market whatever its skill, which is the
+    # exact confound the residual exists to remove.
+    #
+    # The hedge uses the FORMATION beta, carried out of score_formation. Beta
+    # was known on the scoring date, so applying it forward leaks nothing;
+    # re-fitting it on the forward window would. The two sides do then share
+    # one estimate per symbol, and that shared estimation error contributes
+    # S*M*Var(beta_hat) to the cross-sectional covariance, where S and M are
+    # the formation and forward market returns -- an artifact, not skill.
+    # Measured under a zero-alpha null on the real SPY path (190 symbols,
+    # 348 rebalances, betas 0.6-1.8): mean IC -0.0045 +/- 0.0041, t = -1.10,
+    # against +0.0033 +/- 0.0041 for an independently-estimated beta. Both sit
+    # at zero, so the artifact is bounded near |IC| < 0.01, an order of
+    # magnitude under a working signal. test-forward-basis.R keeps that null in
+    # the suite so the bound is re-checked rather than remembered.
     forward <- hist %>%
       filter(date %in% fw_dates) %>%
+      left_join(scored %>% select(symbol, beta), by = "symbol") %>%
       group_by(symbol) %>%
       summarize(
-        fwd_mean_alpha = mean(daily_alpha, na.rm = TRUE),
-        fwd_cum_alpha  = prod(1 + daily_alpha) - 1,
-        fwd_days       = n(),
+        fwd_mean_resid  = mean(resid_or_excess(daily_ret, spy_ret, beta,
+                                               daily_alpha), na.rm = TRUE),
+        fwd_cum_resid   = prod(1 + resid_or_excess(daily_ret, spy_ret, beta,
+                                                   daily_alpha)) - 1,
+        # Raw excess vs SPY, retained and published because it is what an
+        # unhedged holder of the bucket actually earned. It is reported; it is
+        # NOT what the IC or the bucket ordering is computed on.
+        fwd_mean_excess = mean(daily_alpha, na.rm = TRUE),
+        fwd_cum_excess  = prod(1 + daily_alpha) - 1,
+        fwd_days        = n(),
         .groups = "drop"
       )
 
     joined <- inner_join(scored %>% select(symbol, score), forward, by = "symbol") %>%
-      filter(!is.na(fwd_mean_alpha))
+      filter(!is.na(fwd_mean_resid))
     if (nrow(joined) < N_BUCKETS * 2) next
 
-    # Rank information coefficient for this rebalance
-    ic <- suppressWarnings(cor(joined$score, joined$fwd_mean_alpha,
+    # Rank information coefficient for this rebalance, on the residual.
+    ic <- suppressWarnings(cor(joined$score, joined$fwd_mean_resid,
                                method = "spearman", use = "complete.obs"))
     ic_rows[[length(ic_rows) + 1]] <- tibble(rebalance_date = t_date, rank_ic = ic,
                                              n_stocks = nrow(joined))
@@ -285,9 +457,13 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
       group_by(bucket) %>%
       summarize(
         rebalance_date = t_date,
-        mean_daily_alpha = mean(fwd_mean_alpha, na.rm = TRUE),
-        cum_alpha        = mean(fwd_cum_alpha,  na.rm = TRUE),
-        hit_rate         = mean(fwd_mean_alpha > 0, na.rm = TRUE),
+        mean_daily_alpha = mean(fwd_mean_resid, na.rm = TRUE),
+        cum_alpha        = mean(fwd_cum_resid,  na.rm = TRUE),
+        hit_rate         = mean(fwd_mean_resid > 0, na.rm = TRUE),
+        # The unhedged figure alongside, so the page can say what the bucket
+        # earned as well as what the hedged version of it earned.
+        mean_daily_excess = mean(fwd_mean_excess, na.rm = TRUE),
+        cum_excess        = mean(fwd_cum_excess,  na.rm = TRUE),
         n_stocks         = n(),
         .groups = "drop"
       )
@@ -312,6 +488,11 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
         else (mean(mean_daily_alpha, na.rm = TRUE) / s) * sqrt(252 / HOLD_DAYS)
       },
       hit_rate         = mean(hit_rate, na.rm = TRUE),
+      # The unhedged counterpart of ann_alpha, published so the page can state
+      # what the bucket earned against SPY as well as what it earned after its
+      # market exposure was removed. Before 2026-12-04 ann_alpha WAS this
+      # number while being labelled risk-adjusted.
+      ann_excess       = mean(mean_daily_excess, na.rm = TRUE) * 252,
       avg_cum_alpha    = mean(cum_alpha, na.rm = TRUE),
       worst_period     = min(cum_alpha, na.rm = TRUE),
       avg_n            = round(mean(n_stocks)),
@@ -347,6 +528,17 @@ run_backtest <- function(history_path = "data/alpha_history.csv") {
     q1_ann_alpha   = top,
     q5_ann_alpha   = bottom,
     spread_ann     = spread,
+    # The same two buckets on the UNHEDGED basis, published so the page can
+    # state both. Until 2026-12-04 q1_ann_alpha WAS this number: the formation
+    # side was scored on raw excess, the forward side measured raw excess, and
+    # the page called the result risk-adjusted. Keeping both visible is what
+    # makes the basis checkable by a reader rather than a claim they have to
+    # take on trust.
+    q1_ann_excess  = summary_tbl$ann_excess[summary_tbl$bucket == 1],
+    q5_ann_excess  = summary_tbl$ann_excess[summary_tbl$bucket == N_BUCKETS],
+    # Named explicitly rather than implied by a column name, so a future reader
+    # (or a verifier) can assert which quantity these figures are on.
+    forward_basis  = "beta_adjusted_residual",
     mean_rank_ic   = mean_ic,
     ic_t_stat      = ic_t,
     # Published alongside, never instead of: a reader can see how large the
@@ -426,10 +618,7 @@ run_component_diagnostic <- function(history_path = "data/alpha_history.csv") {
     message("No alpha history — skipping component diagnostic.")
     return(NULL)
   }
-  hist <- read_csv(history_path, show_col_types = FALSE) %>%
-    mutate(date = as.Date(date)) %>%
-    filter(!is.na(daily_alpha)) %>%
-    select(date, symbol, daily_alpha)
+  hist <- load_alpha_history(history_path)
 
   dates  <- sort(unique(hist$date))
   # Before the seq(), for the reason given in run_backtest.
@@ -448,10 +637,16 @@ run_component_diagnostic <- function(history_path = "data/alpha_history.csv") {
     scored <- score_formation(hist %>% filter(date %in% fm_dates))
     if (is.null(scored)) next
 
+    # Forward on the residual, hedged with the formation beta that
+    # score_formation already fitted -- the same quantity the components are
+    # being correlated against in run_backtest, so the two legs agree.
     forward <- hist %>%
       filter(date %in% fw_dates) %>%
+      left_join(scored %>% select(symbol, beta), by = "symbol") %>%
       group_by(symbol) %>%
-      summarize(fwd = mean(daily_alpha, na.rm = TRUE), .groups = "drop")
+      summarize(fwd = mean(resid_or_excess(daily_ret, spy_ret, beta,
+                                           daily_alpha), na.rm = TRUE),
+                .groups = "drop")
 
     j <- inner_join(scored, forward, by = "symbol") %>% filter(!is.na(fwd))
     if (nrow(j) < 20) next
@@ -595,10 +790,7 @@ run_reversal_test <- function(history_path = "data/alpha_history.csv") {
     message("No alpha history — skipping reversal test.")
     return(NULL)
   }
-  hist <- read_csv(history_path, show_col_types = FALSE) %>%
-    mutate(date = as.Date(date)) %>%
-    filter(!is.na(daily_alpha)) %>%
-    select(date, symbol, daily_alpha)
+  hist <- load_alpha_history(history_path)
 
   dates  <- sort(unique(hist$date))
   longest <- max(REVERSAL_FORMATIONS)
@@ -617,17 +809,31 @@ run_reversal_test <- function(history_path = "data/alpha_history.csv") {
       fm_dates <- dates[(ix - fdays):(ix - 1)]
       fw_dates <- dates[ix:min(ix + HOLD_DAYS - 1, length(dates))]
 
+      # Both legs on the residual, hedged with one beta per symbol fitted on
+      # the 126 sessions ending at ix - 1. A 5-day formation cannot produce a
+      # beta of its own, and correlating raw trailing excess with raw forward
+      # excess is a test of the metric this project abandoned -- while the page
+      # reports the outcome as "reversal in risk-adjusted excess return".
+      bt_ <- rebalance_betas(hist, dates, ix)
+
       trailing <- hist %>%
         filter(date %in% fm_dates) %>%
+        left_join(bt_, by = "symbol") %>%
         group_by(symbol) %>%
-        summarize(n_obs = n(),
-                  trail = prod(1 + daily_alpha) - 1, .groups = "drop") %>%
+        summarize(n_obs = sum(!is.na(resid_or_excess(daily_ret, spy_ret, beta,
+                                                     daily_alpha))),
+                  trail = prod(1 + resid_or_excess(daily_ret, spy_ret, beta,
+                                                   daily_alpha)) - 1,
+                  .groups = "drop") %>%
         filter(n_obs >= max(3, floor(fdays * 0.6)))
 
       forward <- hist %>%
         filter(date %in% fw_dates) %>%
+        left_join(bt_, by = "symbol") %>%
         group_by(symbol) %>%
-        summarize(fwd = mean(daily_alpha, na.rm = TRUE), .groups = "drop")
+        summarize(fwd = mean(resid_or_excess(daily_ret, spy_ret, beta,
+                                             daily_alpha), na.rm = TRUE),
+                  .groups = "drop")
 
       j <- inner_join(trailing, forward, by = "symbol") %>%
         filter(!is.na(trail), !is.na(fwd))
@@ -782,7 +988,7 @@ EQ_TEST_BLOCKS <- 8L
 # but this module reads price_history.csv directly and may be run against a
 # file written before that guard existed, so it applies the same test itself.
 # Shared so the two can never drift apart.
-if (!exists("corporate_action")) {
+if (!exists("corporate_action") || !exists("compute_beta")) {
   # Modules run from the repo root in production but from tests/testthat under
   # testthat, so resolve rather than assuming the working directory.
   .utils <- Filter(file.exists,

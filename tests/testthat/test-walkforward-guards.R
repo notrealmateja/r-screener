@@ -36,15 +36,24 @@ if (pkgs_ok) {
   }, error = function(e) conditionMessage(e))
 }
 
-# A synthetic alpha history with exactly n trading days and three symbols.
-# Values are irrelevant: every path under test returns before using them.
+# A synthetic alpha history with exactly n trading days and three symbols,
+# plus the benchmark leg beside it.
+#
+# Values are irrelevant: every path under test returns before using them. The
+# SPY file is not optional any more, though. load_alpha_history refuses to run
+# a walk-forward without it rather than falling back to raw excess, and it
+# looks for it in the history's own directory -- so the two files have to be
+# written into one tempdir, not to two separate tempfile() paths.
 short_history <- function(n) {
   d <- as.Date("2024-01-02") + seq_len(n) - 1
   g <- expand.grid(date = d, symbol = c("AAA", "BBB", "CCC"),
                    stringsAsFactors = FALSE)
   g$daily_alpha <- 0.001
-  p <- tempfile(fileext = ".csv")
+  dir <- tempfile(); dir.create(dir)
+  p <- file.path(dir, "alpha_history.csv")
   readr::write_csv(g[, c("date", "symbol", "daily_alpha")], p)
+  readr::write_csv(data.frame(date = d, symbol = "SPY", spy_ret = 0.0005),
+                   file.path(dir, "spy_history.csv"))
   p
 }
 

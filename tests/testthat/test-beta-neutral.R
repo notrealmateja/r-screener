@@ -39,7 +39,11 @@ test_that("a pure-beta stock loses to a low-beta stock with real edge", {
   skip_if_not(pkgs_ok, pkgs_why)
   skip_if_not(exists("score_formation"), "05_backtest.R not sourced")
   d <- synth()
-  raw  <- score_formation(d %>% select(date, symbol, daily_alpha))
+  # The raw-excess comparison is still the point of this block, but it has
+  # to be requested explicitly now -- the silent version of exactly this
+  # call, made from three production paths, is the defect being fixed.
+  raw  <- score_formation(d %>% select(date, symbol, daily_alpha),
+                          require_beta = FALSE)
   neut <- score_formation(d)          # returns present -> beta-neutral
   skip_if(is.null(raw) || is.null(neut), "scoring returned NULL")
 
@@ -65,7 +69,8 @@ test_that("supplying returns actually changes the ranking", {
   skip_if_not(pkgs_ok, pkgs_why)
   skip_if_not(exists("score_formation"), "05_backtest.R not sourced")
   d <- synth()
-  raw  <- score_formation(d %>% select(date, symbol, daily_alpha)) %>% arrange(symbol)
+  raw  <- score_formation(d %>% select(date, symbol, daily_alpha),
+                          require_beta = FALSE) %>% arrange(symbol)
   neut <- score_formation(d) %>% arrange(symbol)
   expect_false(isTRUE(all.equal(raw$score, neut$score)))
 })
@@ -179,12 +184,37 @@ test_that("leaking later rows into the window would change the ranking", {
   expect_false(isTRUE(all.equal(sa, sl)))
 })
 
-test_that("scoring still works when only daily_alpha is supplied", {
+test_that("a frame with no returns is REFUSED, not scored on raw excess", {
   skip_if_not(pkgs_ok, pkgs_why)
   skip_if_not(exists("score_formation"), "05_backtest.R not sourced")
+
+  # This block used to assert the opposite -- that scoring "still works when
+  # only daily_alpha is supplied" -- and that contract is precisely what let
+  # the defect live. score_formation tested whether it had been handed
+  # daily_ret and spy_ret and silently scored raw excess when it had not; all
+  # three callers that read alpha_history dropped those columns, so the branch
+  # was dead for every published number while this file's other blocks proved
+  # the function COULD adjust when handed them. A capability test that cannot
+  # fail, blessed by a test that required it to pass quietly.
   d <- synth() %>% select(date, symbol, daily_alpha)
-  s <- score_formation(d)
+  expect_error(score_formation(d), "daily_ret and spy_ret")
+
+  # The escape hatch exists, but it has to be asked for by name, so no
+  # production path can take it by accident.
+  s <- score_formation(d, require_beta = FALSE)
   expect_false(is.null(s))
   expect_true(all(c("score", "symbol") %in% names(s)))
   expect_false(any(is.na(s$score)))
+
+  # And the two modes must actually differ on a book with dispersed betas,
+  # otherwise "strict" would be a label rather than a behaviour.
+  full <- synth()
+  strict <- score_formation(full)
+  loose  <- score_formation(full %>% select(date, symbol, daily_alpha),
+                            require_beta = FALSE)
+  common <- intersect(strict$symbol, loose$symbol)
+  expect_gt(length(common), 5L)
+  expect_false(isTRUE(all.equal(
+    strict$score[match(common, strict$symbol)],
+    loose$score[match(common, loose$symbol)])))
 })

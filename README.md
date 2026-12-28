@@ -24,25 +24,43 @@ is involved at any point.
 The interesting result here is a negative one, and it is the point rather than a
 footnote.
 
-The model ranks stocks by trailing risk-adjusted excess return. Validated
-out-of-sample with a walk-forward test — score on a 63-day formation window,
-measure realised alpha over the following 21 days, repeat across 32 rebalances —
-it shows **no statistically significant ability to predict forward returns**:
+The model ranks stocks by trailing risk-adjusted excess return — the
+beta-adjusted residual, not raw excess over the index. It is validated
+out-of-sample with a walk-forward test: score on a 126-day formation window,
+measure realised residual alpha over the following 63 days, step forward 21 days
+and repeat, 28 rebalances.
+
+Figures below are from the book of **2026-12-04**, the first on which the
+walk-forward measured the same quantity the live score ranks on. Until then all
+three walk-forward paths dropped the two columns the beta adjustment needed, so
+they scored raw excess while the page called the result risk-adjusted; the
+numbers this table replaced (IC +0.003, t 0.09) were measurements of a metric
+the screener does not use, and were also from a 63/21 configuration that no
+longer exists.
 
 | Metric | Value | |
 |---|---:|---|
-| Q1 − Q5 spread, annualised | +12.43% | looks encouraging in isolation |
-| Mean rank IC | +0.003 | |
-| t-statistic | **0.09** | needs \|t\| > 2 to be significant |
+| Q1 annualised residual alpha | +16.03% | |
+| Q5 annualised residual alpha | −3.80% | the control stops beating the index |
+| Q1 − Q5 spread, annualised | +19.83% | |
+| Mean rank IC | +0.0756 | |
+| t-statistic, uncorrected | 3.08 | treats overlapping windows as independent |
+| t-statistic, overlap-corrected | **2.21** | the figure the dashboard's verdict uses |
+| Bucket ordering monotonic | no | a weaker result than the t alone suggests |
 
-Two follow-up tests confirm it. Every one of the five alpha components, measured
-separately, also comes in under the bar — so the flat result is not a weighting
-problem. And because one component (`streak`) leaned negative, short-term
-reversal was tested across four formation windows at a Bonferroni-adjusted
-\|t\| > 2.5; nothing cleared it either.
+Read that narrowly. 28 rebalances at a 63-day hold overlap heavily — the
+Newey-West variance ratio is 1.94, so the corrected t is the one that counts —
+the bucket ordering is not monotonic, and unhedged against SPY the bottom
+quintile still returns +2.78% a year. The dashboard states all of this beside
+the result rather than quoting the spread alone.
 
-Three hypotheses, tested honestly, all rejected. The dashboard opens by telling
-visitors exactly that before showing a single ranking.
+Two follow-up tests. Of the five alpha components measured separately, two clear
+\|t\| > 2 on the corrected statistic (`alpha_63d` at 2.88, the blend itself at
+2.21) against a Bonferroni bar of 2.64 for six tests. And short-term reversal was
+tested across four formation windows at a Bonferroni-adjusted \|t\| > 2.5: the
+63-day window clears it at t 3.31 — but with a **positive** mean IC of +0.0856,
+which is the momentum direction, so the hypothesis that section set out to test
+is the one rejected.
 
 ---
 
@@ -216,20 +234,26 @@ Stated plainly because they affect how the output should be read:
   reaches them.
 - **Short interest is a stub.** No free API provides reliable short-float data. The
   field exists and is explicitly `NA` rather than being filled with a proxy.
-- **The model does not demonstrate predictive skill.** This is the honest result
-  of its own validation, not a caveat about it. Over 32 out-of-sample rebalances
-  the score's rank information coefficient is +0.003 (t = 0.09), and testing each
-  of the five alpha components separately finds none clearing |t| > 2 either. So
-  the flat composite is not a weighting problem — trailing daily alpha simply does
-  not predict forward excess return for this universe at a one-month horizon. The
-  dashboard reports this rather than quoting the raw quintile spread.
-- **The opposite hypothesis fails too.** The component diagnostic showed the
-  positive-alpha streak carrying the largest magnitude and a negative sign,
-  pointing against the momentum premise, so short-term reversal was tested across
-  4 formation windows at a Bonferroni-adjusted |t| > 2.5. Nothing clears it; the
-  strongest is the 10-day window at t = -1.53. Every window does carry a negative
-  sign, but the windows overlap and read the same returns, so their agreement is
-  correlated by construction and is not independent confirmation.
+- **The walk-forward measured the wrong quantity until 2026-12-04.** Its three
+  paths each built their frame with `select(date, symbol, daily_alpha)`, and
+  `daily_alpha` is raw excess over SPY. The scorer tested whether it had been
+  handed the returns needed to remove beta and silently scored raw excess when
+  it had not — a test that could not fail, because no caller ever handed them
+  over. So every published IC, quintile spread and significance verdict was a
+  measurement of raw excess while the page described it as risk-adjusted. On the
+  corrected basis the headline IC moves from +0.0488 to +0.0756 and the
+  overlap-corrected t from 1.35 to 2.21.
+- **Significance is marginal, not established.** The corrected t of 2.21 clears
+  the conventional bar by a small margin on 28 heavily overlapping rebalances,
+  and the bucket ordering is not monotonic. Two of six components clear |t| > 2
+  but only one clears the Bonferroni bar for six tests. Treat this as a result
+  worth pursuing, not a demonstration of skill.
+- **The reversal hypothesis is rejected, in the momentum direction.** Short-term
+  reversal was tested across 4 formation windows at a Bonferroni-adjusted
+  |t| > 2.5. The 63-day window clears it at t 3.31, but its mean IC is positive
+  (+0.0856) — winners continuing, not losers recovering. The windows overlap and
+  read the same returns, so agreement across them is correlated by construction
+  and is not independent confirmation.
 
 ---
 
