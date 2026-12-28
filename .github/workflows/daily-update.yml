@@ -2,11 +2,37 @@ name: Daily Stock Screener Update
 
 on:
   schedule:
-    # 21:30 UTC = 5:30pm ET, after the US close, so each run captures the same
-    # day's close.  The previous 06:00 UTC slot ran at 2am ET — before the open —
-    # so every run used the prior trading day, and Sat/Sun/Mon all reused
-    # Friday's close and produced near-identical output.
-    - cron: '30 21 * * *'
+    # TWO slots, because one is not enough: the vendor posts the finalized EOD
+    # bar at an hour that varies, and a single attempt lands or misses on its
+    # luck. Measured over 40 published commits, a run whose price fetch landed
+    # 4.3-5.3 h after the close missed that session every time (2026-12-17,
+    # -18, -23, -24), while runs landing 6 h or later almost always got it.
+    # "Almost": 2026-12-25 still missed at 7.8 h, after the 2026-12-24 half
+    # session, so there is no hour that is safe by construction. Hence a
+    # retry rather than a cleverer single slot.
+    #
+    # The old 21:30 UTC slot sat 30 minutes after the close and was the cause,
+    # not a victim, of the staleness: GitHub defers scheduled runs 3-4 h under
+    # load, which placed the fetch at +3.8 to +5.0 h -- dead centre of the miss
+    # band -- so roughly three nights in five published a book one full session
+    # stale while every gate reported success. That is what "it runs but the
+    # data is old" was.
+    #
+    # 04:23 UTC is +7.4 h after a 21:00 close, and still +3.4 h even if the
+    # vendor is slow; 11:23 UTC is the catch-up. Neither is on :00 or :30,
+    # which attract the worst queue deferral. A catch-up that finds nothing
+    # new is free: the commit step below is guarded on `git diff --staged
+    # --quiet`, so an unchanged run commits nothing and pushes nothing, and
+    # merge_history makes the pull idempotent. The concurrency group below
+    # (cancel-in-progress: false) keeps a deferred primary from overlapping
+    # the catch-up.
+    #
+    # Do NOT move either slot into 20:00-21:15 UTC: last_finished_session()
+    # in R/02_momentum.R cuts over at a fixed 21:15, which is correct under
+    # EST but 1 h 15 min late under EDT, so a slot in that band would withhold
+    # a finished session for the ~8 months of the year that are EDT.
+    - cron: '23 4 * * *'
+    - cron: '23 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -479,9 +505,6 @@ jobs:
             message("Remaining packages: ", length(.packages(all.available=TRUE)))
           '
 
-      # No continue-on-error: a silently failed deploy leaves the live site
-      # stale while the run still reports green.  Transient failures are
-      # retried below; a genuine one must turn the run red so GitHub notifies.
       # Non-fatal on purpose. The primary host is Connect Cloud, which deploys
       # from the repo itself; shinyapps.io is the legacy target and is being
       # retired at the end of 2026. Letting it fail the run meant a healthy
