@@ -1,2 +1,2 @@
-formation_days,hold_days,rebalances,n_buckets,q1_ann_alpha,q5_ann_alpha,spread_ann,mean_rank_ic,ic_t_stat,ic_t_stat_nw,ic_nw_vif,ic_nw_vif_measured,ic_overlap_lag,monotonic,generated_at
-126,63,28,5,0.17419633966404727,0.07627114391867673,0.09792519574537054,0.02176229513745632,0.852097194602791,0.6287865723646102,1.836418897731984,1.836418897731984,2,FALSE,2026-12-28 01:44:57
+formation_days,hold_days,rebalances,n_buckets,q1_ann_alpha,q5_ann_alpha,spread_ann,q1_ann_excess,q5_ann_excess,forward_basis,mean_rank_ic,ic_t_stat,ic_t_stat_nw,ic_nw_vif,ic_nw_vif_measured,ic_overlap_lag,monotonic,generated_at
+126,63,28,5,0.1924240222914554,-0.03867277711297322,0.23109679940442862,0.22496799530762948,0.03787211086142804,beta_adjusted_residual,0.06420102577863167,2.8960116431951164,2.1165785980364205,1.8721119106962216,1.8721119106962216,2,FALSE,2026-12-28 13:35:14

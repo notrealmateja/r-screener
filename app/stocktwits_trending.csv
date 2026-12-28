@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-ANT,Anthropic,56064,1,11.8755,12,6,2,Very Bullish,2026-12-28T01:38:18Z
-USAR,USA Rare Earth Inc,22171,2,8.08651,0,0,0,Neutral,2026-12-28T01:38:18Z
-INTC,Intel Corp,213729,3,7.16274,2,0,0,Neutral,2026-12-28T01:38:18Z
-UUUU,Energy Fuels Inc,23930,4,6.58089,0,0,0,Neutral,2026-12-28T01:38:18Z
-MP,MP Materials Corporation,37370,5,5.55624,0,0,0,Neutral,2026-12-28T01:38:18Z
-SNDK,Sandisk Corp,45618,6,4.70894,5,0,4,Very Bearish,2026-12-28T01:38:18Z
-SMCI,Super Micro Computer Inc,94627,7,3.93806,3,0,2,Very Bearish,2026-12-28T01:38:18Z
-RGNX,Regenxbio Inc,3435,8,3.93442,0,0,0,Neutral,2026-12-28T01:38:18Z
-GM,General Motors Company,50723,9,3.92582,0,0,0,Neutral,2026-12-28T01:38:18Z
-JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,9877,10,3.6741,0,0,0,Neutral,2026-12-28T01:38:18Z
-INOD,Innodata Inc,11966,11,3.60092,0,0,0,Neutral,2026-12-28T01:38:18Z
-AGNC,AGNC Investment Corp,13145,12,3.2307,0,0,0,Neutral,2026-12-28T01:38:18Z
-COIN,Coinbase Global Inc,139428,13,2.93933,1,0,1,Very Bearish,2026-12-28T01:38:18Z
-AXSM,Axsome Therapeutics Inc,12126,14,2.8204,0,0,0,Neutral,2026-12-28T01:38:18Z
-AMAT,Applied Materials Inc.,36876,15,2.81204,0,0,0,Neutral,2026-12-28T01:38:18Z
-KOLD,ProShares UltraShort Bloomberg Natural Gas,10341,16,2.53738,0,0,0,Neutral,2026-12-28T01:38:18Z
-BOIL,ProShares Ultra Bloomberg Natural Gas,17322,17,2.53738,0,0,0,Neutral,2026-12-28T01:38:18Z
-USO,United States Oil Fund,75839,18,2.50075,0,0,0,Neutral,2026-12-28T01:38:18Z
-LMT,Lockheed Martin Corp.,37715,19,2.49347,0,0,0,Neutral,2026-12-28T01:38:18Z
-SMH,VanEck Semiconductor ETF,20392,20,2.46603,1,0,0,Neutral,2026-12-28T01:38:18Z
-BB,BlackBerry Ltd,152699,21,2.4173,2,2,0,Very Bullish,2026-12-28T01:38:18Z
-LRCX,Lam Research Corp.,23295,22,2.4087,1,1,0,Very Bullish,2026-12-28T01:38:18Z
-RTX,Raytheon Technologies Corporation,24661,23,2.35942,0,0,0,Neutral,2026-12-28T01:38:18Z
-ALAB,Astera Labs Inc,13927,24,2.34194,0,0,0,Neutral,2026-12-28T01:38:18Z
-ANET,Arista Networks Inc,21780,25,2.15595,0,0,0,Neutral,2026-12-28T01:38:18Z
-ARWR,Arrowhead Pharmaceuticals Inc.,12621,26,2.08572,0,0,0,Neutral,2026-12-28T01:38:18Z
-NOK,Nokia Corp,114900,27,1.95331,0,0,0,Neutral,2026-12-28T01:38:18Z
-BA,Boeing Co,198297,28,1.94649,0,0,0,Neutral,2026-12-28T01:38:18Z
-DIS,Walt Disney Co,289945,29,1.85789,0,0,0,Neutral,2026-12-28T01:38:18Z
-IREN,IREN Limited,56918,30,1.84418,1,0,0,Neutral,2026-12-28T01:38:18Z
+SMCI,Super Micro Computer Inc,94679,1,10.9809,1,0,0,Neutral,2026-12-28T13:28:10Z
+USAR,USA Rare Earth Inc,22415,2,8.86716,1,0,1,Very Bearish,2026-12-28T13:28:10Z
+EURUSD,Euro / US Dollar,29909,3,7.63048,0,0,0,Neutral,2026-12-28T13:28:10Z
+CRSP,CRISPR Therapeutics AG,41851,4,7.30743,0,0,0,Neutral,2026-12-28T13:28:10Z
+SPY,SPDR S&P 500 ETF Trust,642403,5,7.26597,13,1,5,Very Bearish,2026-12-28T13:28:10Z
+NCLH,Norwegian Cruise Line Holdings Ltd,39611,6,7.06926,2,1,0,Very Bullish,2026-12-28T13:28:10Z
+ALM,Almonty Industries Inc,1545,7,6.79411,0,0,0,Neutral,2026-12-28T13:28:10Z
+QQQ,Invesco QQQ Trust Series 1,285692,8,5.40398,4,0,2,Very Bearish,2026-12-28T13:28:10Z
+XBI,SPDR S&P Biotech ETF,29513,9,5.21656,0,0,0,Neutral,2026-12-28T13:28:10Z
+KOLD,ProShares UltraShort Bloomberg Natural Gas,10341,10,4.89722,0,0,0,Neutral,2026-12-28T13:28:10Z
+ZIM,Zim Integrated Shipping Services Ltd,15372,11,4.75805,1,1,0,Very Bullish,2026-12-28T13:28:10Z
+XAUUSD,Gold U.S. Dollar,18342,12,4.13982,0,0,0,Neutral,2026-12-28T13:28:10Z
+DIA,SPDR Dow Jones Industrial Average ETF,77247,13,4.11215,0,0,0,Neutral,2026-12-28T13:28:10Z
+RDW,Redwire Corp,24154,14,3.83942,0,0,0,Neutral,2026-12-28T13:28:10Z
+DIS,Walt Disney Co,289948,15,3.75394,3,3,0,Very Bullish,2026-12-28T13:28:10Z
+ANET,Arista Networks Inc,21786,16,3.73436,0,0,0,Neutral,2026-12-28T13:28:10Z
+BOIL,ProShares Ultra Bloomberg Natural Gas,17322,17,3.73023,0,0,0,Neutral,2026-12-28T13:28:10Z
+GPCR,Structure Therapeutics Inc - ADR,2413,18,3.63131,0,0,0,Neutral,2026-12-28T13:28:10Z
+JD,JD.com Inc - ADR,65953,19,3.55717,0,0,0,Neutral,2026-12-28T13:28:10Z
+UUUU,Energy Fuels Inc,23971,20,3.35056,0,0,0,Neutral,2026-12-28T13:28:10Z
+GDX,VanEck Gold Miners ETF,30758,21,3.12987,0,0,0,Neutral,2026-12-28T13:28:10Z
+VOO,Vanguard S&P 500 ETF,55302,22,3.07022,0,0,0,Neutral,2026-12-28T13:28:10Z
+ET,Energy Transfer LP Unit,23202,23,2.94138,0,0,0,Neutral,2026-12-28T13:28:10Z
+HBAR.X,Hedera,36390,24,2.76743,0,0,0,Neutral,2026-12-28T13:28:10Z
+RGNX,Regenxbio Inc,3449,25,2.7515,0,0,0,Neutral,2026-12-28T13:28:10Z
+SKHY,SK Hynix Inc - ADR,19333,26,2.7243,0,0,0,Neutral,2026-12-28T13:28:10Z
+FUBO,fuboTV Inc,67416,27,2.69764,0,0,0,Neutral,2026-12-28T13:28:10Z
+ANTZ,Tradr 2X Short Anthropic Daily ETF,895,28,2.66072,0,0,0,Neutral,2026-12-28T13:28:10Z
+WMT,Walmart Inc,139816,29,2.45507,0,0,0,Neutral,2026-12-28T13:28:10Z
+CCL,Carnival Corp,89445,30,2.29706,0,0,0,Neutral,2026-12-28T13:28:10Z
