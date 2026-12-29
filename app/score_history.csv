@@ -4858,7 +4858,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-12-22,DKS,28.4,Very Weak,154,195
 2026-12-23,DKS,23,Very Weak,169,195
 2026-12-24,DKS,21.5,Very Weak,171,195
-2026-12-28,DKS,22.1,Very Weak,171,195
+2026-12-28,DKS,22.1,Very Weak,170,195
 2026-08-05,DOCN,63.2,Hold,46,195
 2026-08-07,DOCN,54.2,Hold,70,195
 2026-08-10,DOCN,55.7,Hold,66,195
@@ -4944,7 +4944,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-12-22,DOCN,22.6,Very Weak,172,195
 2026-12-23,DOCN,24.4,Very Weak,167,195
 2026-12-24,DOCN,24.8,Very Weak,167,195
-2026-12-28,DOCN,22.1,Very Weak,171,195
+2026-12-28,DOCN,22.1,Very Weak,170,195
 2026-08-05,DOCU,48.8,Hold,104,195
 2026-08-07,DOCU,48.6,Hold,98,195
 2026-08-10,DOCU,51.7,Hold,87,195
@@ -7936,7 +7936,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-12-22,IONQ,30.4,Weak,147,195
 2026-12-23,IONQ,27.7,Very Weak,162,195
 2026-12-24,IONQ,27.8,Very Weak,160,195
-2026-12-28,IONQ,22.2,Very Weak,169,195
+2026-12-28,IONQ,22.1,Very Weak,170,195
 2026-08-05,IONS,37.5,Underperform,144,195
 2026-08-07,IONS,28,Avoid,176,195
 2026-08-10,IONS,29.4,Avoid,173,195
@@ -16756,7 +16756,7 @@ date,symbol,master_score,rating,rank,n_universe
 2026-12-22,UPS,67.2,Strong,47,195
 2026-12-23,UPS,67.7,Strong,43,195
 2026-12-24,UPS,71.1,Strong,35,195
-2026-12-28,UPS,72.7,Strong,30,195
+2026-12-28,UPS,72.8,Strong,30,195
 2026-08-05,UPST,28.4,Avoid,171,195
 2026-08-07,UPST,35.5,Underperform,149,195
 2026-08-10,UPST,38,Underperform,142,195

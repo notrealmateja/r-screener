@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-ENPH,Enphase Energy Inc,49628,1,7.04701,3,1,0,Very Bullish,2026-12-29T12:53:14Z
-MTN,Vail Resorts Inc.,2808,2,6.11651,2,1,0,Very Bullish,2026-12-29T12:53:14Z
-FIRY,Firy Inc.,36863,3,0.180411,2,2,0,Very Bullish,2026-12-29T12:53:14Z
-RBLX,Roblox Corp.,66264,4,4.98656,3,1,1,Neutral,2026-12-29T12:53:14Z
-EROC,ERock Inc. - Ordinary Shares - Class A,1150,5,4.91519,0,0,0,Neutral,2026-12-29T12:53:14Z
-GE,GE Aerospace,155051,6,4.68642,1,1,0,Very Bullish,2026-12-29T12:53:14Z
-BHVN,Biohaven Pharmaceutical Holding Company Ltd,3583,7,4.11264,1,0,1,Very Bearish,2026-12-29T12:53:14Z
-XLE,Energy Select Sector SPDR Fund,24945,8,3.62422,0,0,0,Neutral,2026-12-29T12:53:14Z
-QUBT,Quantum Computing Inc,33661,9,3.58555,1,1,0,Very Bullish,2026-12-29T12:53:14Z
-CCL,Carnival Corp,89454,10,3.58024,1,1,0,Very Bullish,2026-12-29T12:53:14Z
-USDCHF,US Dollar / Swiss Franc,5410,11,0.242938,0,0,0,Neutral,2026-12-29T12:53:14Z
-TLT,iShares 20+ Year Treasury Bond ETF,31862,12,3.45201,1,0,0,Neutral,2026-12-29T12:53:14Z
-DRTS,ALPHA TAU MEDICAL LTD,3733,13,3.421,1,0,0,Neutral,2026-12-29T12:53:14Z
-HD,"Home Depot, Inc.",46437,14,3.25585,0,0,0,Neutral,2026-12-29T12:53:14Z
-NCLH,Norwegian Cruise Line Holdings Ltd,39649,15,3.25457,1,1,0,Very Bullish,2026-12-29T12:53:14Z
-MUU,Direxion Daily MU Bull 2X Shares,2566,16,0,0,0,0,Neutral,2026-12-29T12:53:14Z
-UNH,Unitedhealth Group Inc,56041,17,3.1998,0,0,0,Neutral,2026-12-29T12:53:14Z
-GPCR,Structure Therapeutics Inc - ADR,2443,18,3.16704,1,0,1,Very Bearish,2026-12-29T12:53:14Z
-RKLB,Rocket Lab USA Inc,70882,19,3.08547,1,0,0,Neutral,2026-12-29T12:53:14Z
-BLK,Blackrock Inc.,13751,20,2.92861,0,0,0,Neutral,2026-12-29T12:53:14Z
-RUN,Sunrun Inc,23144,21,2.9153,0,0,0,Neutral,2026-12-29T12:53:14Z
-QBTS,D-Wave Quantum Inc,56251,22,2.46413,1,1,0,Very Bullish,2026-12-29T12:53:14Z
-IONQ,IonQ Inc,63251,23,2.39138,1,1,0,Very Bullish,2026-12-29T12:53:14Z
-BB.TSX,BlackBerry Ltd,1199,24,2.1685,0,0,0,Neutral,2026-12-29T12:53:14Z
-PL,Planet Labs PBC,16693,25,2.20806,0,0,0,Neutral,2026-12-29T12:53:14Z
-USAR,USA Rare Earth Inc,22870,26,1.82309,2,2,0,Very Bullish,2026-12-29T12:53:14Z
-FLNC,Fluence Energy Inc - Ordinary Shares - Class A,8511,27,2.16204,0,0,0,Neutral,2026-12-29T12:53:14Z
-XIFR,XPLR Infrastructure LP. - Unit,469,28,2.02089,0,0,0,Neutral,2026-12-29T12:53:14Z
-DAL,"Delta Air Lines, Inc.",83990,29,1.86645,0,0,0,Neutral,2026-12-29T12:53:14Z
-GS,"Goldman Sachs Group, Inc.",34816,30,1.84118,0,0,0,Neutral,2026-12-29T12:53:14Z
+IONQ,IonQ Inc,63408,1,12.1281,0,0,0,Neutral,2026-12-29T19:06:16Z
+ANT,Anthropic,56489,2,10.8754,14,0,5,Very Bearish,2026-12-29T19:06:16Z
+USAR,USA Rare Earth Inc,23077,3,10.1867,0,0,0,Neutral,2026-12-29T19:06:16Z
+MU,Micron Technology Inc,228145,4,9.6108,5,1,1,Neutral,2026-12-29T19:06:16Z
+SPCX,SpaceX,118580,5,8.84464,2,0,0,Neutral,2026-12-29T19:06:16Z
+BIDU,Baidu Inc - ADR,66544,6,7.3944,0,0,0,Neutral,2026-12-29T19:06:16Z
+RGTI,Rigetti Computing Inc,52755,7,7.30527,0,0,0,Neutral,2026-12-29T19:06:16Z
+HYPE.X,Hyperliquid,5101,8,6.19106,0,0,0,Neutral,2026-12-29T19:06:16Z
+SKHY,SK Hynix Inc - ADR,19388,9,6.09034,0,0,0,Neutral,2026-12-29T19:06:16Z
+CDNL,Cardinal Infrastructure Group Inc - Ordinary Shares - Class A,674,10,5.61161,0,0,0,Neutral,2026-12-29T19:06:16Z
+STRK.X,Starknet,1887,11,5.5297,0,0,0,Neutral,2026-12-29T19:06:16Z
+MUU,Direxion Daily MU Bull 2X Shares,2568,12,5.3308,0,0,0,Neutral,2026-12-29T19:06:16Z
+SLV,iShares Silver Trust,62419,13,4.63586,0,0,0,Neutral,2026-12-29T19:06:16Z
+EXK,Endeavour Silver Corp.,5651,14,4.39494,0,0,0,Neutral,2026-12-29T19:06:16Z
+GDXU,Bank of Montreal - MicroSectors Gold Miners 3X Leveraged ETN,2408,15,4.20268,0,0,0,Neutral,2026-12-29T19:06:16Z
+RKLB,Rocket Lab USA Inc,70897,16,4.11255,0,0,0,Neutral,2026-12-29T19:06:16Z
+ZEC.X,Zcash,13493,17,4.0885,0,0,0,Neutral,2026-12-29T19:06:16Z
+CIFR,Cipher Digital Inc.,24848,18,3.94414,0,0,0,Neutral,2026-12-29T19:06:16Z
+ASTS,AST SpaceMobile Inc,73312,19,3.65387,2,2,0,Very Bullish,2026-12-29T19:06:16Z
+TLT,iShares 20+ Year Treasury Bond ETF,31863,20,3.42991,0,0,0,Neutral,2026-12-29T19:06:16Z
+KTOS,Kratos Defense & Security Solutions Inc,22154,21,3.29935,0,0,0,Neutral,2026-12-29T19:06:16Z
+POL.X,Polygon (prev. MATIC),38124,22,3.28179,0,0,0,Neutral,2026-12-29T19:06:16Z
+PURR,Hyperliquid Strategies Inc.,26566,23,3.24732,0,0,0,Neutral,2026-12-29T19:06:16Z
+UPST,Upstart Holdings Inc,47405,24,3.22552,0,0,0,Neutral,2026-12-29T19:06:16Z
+RBRK,Rubrik Inc. - Class A,7090,25,3.1576,0,0,0,Neutral,2026-12-29T19:06:16Z
+BROS,Dutch Bros Inc,12431,26,3.13357,0,0,0,Neutral,2026-12-29T19:06:16Z
+SPY,SPDR S&P 500 ETF Trust,642465,27,3.10139,5,2,0,Very Bullish,2026-12-29T19:06:16Z
+GLD,SPDR Gold Shares ETF,97921,28,3.03116,1,0,0,Neutral,2026-12-29T19:06:16Z
+AVAX.X,Avalanche,18569,29,2.9908,0,0,0,Neutral,2026-12-29T19:06:16Z
+FBTC,Fidelity Wise Origin Bitcoin Fund,4251,30,2.9627,0,0,0,Neutral,2026-12-29T19:06:16Z
