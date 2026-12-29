@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-ANET,Arista Networks Inc,21805,1,7.69138,4,2,0,Very Bullish,2026-12-28T21:45:41Z
-AMD,Advanced Micro Devices Inc,570953,2,7.07622,4,0,1,Very Bearish,2026-12-28T21:45:41Z
-INTC,Intel Corp,213799,3,6.19025,3,2,0,Very Bullish,2026-12-28T21:45:41Z
-GPCR,Structure Therapeutics Inc - ADR,2425,4,6.1136,0,0,0,Neutral,2026-12-28T21:45:41Z
-DRTS,ALPHA TAU MEDICAL LTD,3716,5,5.86888,1,0,0,Neutral,2026-12-28T21:45:41Z
-USAR,USA Rare Earth Inc,22729,6,4.92865,5,2,0,Very Bullish,2026-12-28T21:45:41Z
-VSTM,Verastem Inc,24535,7,4.61718,0,0,0,Neutral,2026-12-28T21:45:41Z
-VOYG,Voyager Technologies Inc. - Ordinary Shares - Class A,14170,8,4.61612,0,0,0,Neutral,2026-12-28T21:45:41Z
-ALOY,REalloys Inc.,21137,9,4.56073,0,0,0,Neutral,2026-12-28T21:45:41Z
-CVX,Chevron Corp.,37483,10,4.52996,1,0,0,Neutral,2026-12-28T21:45:41Z
-FIGR,Figure Technology Solutions Inc,2742,11,4.5166,0,0,0,Neutral,2026-12-28T21:45:41Z
-XOM,Exxon Mobil Corp,99886,12,4.50102,1,0,0,Neutral,2026-12-28T21:45:41Z
-SMH,VanEck Semiconductor ETF,20404,13,4.4827,0,0,0,Neutral,2026-12-28T21:45:41Z
-DAL,"Delta Air Lines, Inc.",83989,14,4.47806,0,0,0,Neutral,2026-12-28T21:45:41Z
-TGT,Target Corp,50222,15,4.22784,1,1,0,Very Bullish,2026-12-28T21:45:41Z
-HOOD,Robinhood Markets Inc,102724,16,3.92051,1,0,0,Neutral,2026-12-28T21:45:41Z
-MELI,MercadoLibre Inc,23070,17,3.88437,0,0,0,Neutral,2026-12-28T21:45:41Z
-ENPH,Enphase Energy Inc,49624,18,3.76268,1,0,0,Neutral,2026-12-28T21:45:41Z
-ELF,e.l.f. Beauty Inc,13393,19,3.73946,0,0,0,Neutral,2026-12-28T21:45:41Z
-LRCX,Lam Research Corp.,23304,20,3.51345,0,0,0,Neutral,2026-12-28T21:45:41Z
-MCD,McDonald's Corp,42957,21,3.2523,0,0,0,Neutral,2026-12-28T21:45:41Z
-XLP,Consumer Staples Select Sector SPDR Fund,4668,22,3.2307,0,0,0,Neutral,2026-12-28T21:45:41Z
-PG,Procter & Gamble Co.,23807,23,3.2307,0,0,0,Neutral,2026-12-28T21:45:41Z
-ARM,Arm Holdings Plc.,34495,24,3.14978,0,0,0,Neutral,2026-12-28T21:45:41Z
-NLST,Netlist Inc,28854,25,3.09629,6,4,0,Very Bullish,2026-12-28T21:45:41Z
-UNH,Unitedhealth Group Inc,56040,26,2.86575,0,0,0,Neutral,2026-12-28T21:45:41Z
-CRO.X,Cronos,37131,27,2.8204,0,0,0,Neutral,2026-12-28T21:45:41Z
-UVXY,ProShares Ultra VIX Short-Term Futures ETF,85170,28,2.79413,0,0,0,Neutral,2026-12-28T21:45:41Z
-TXN,Texas Instruments Inc.,13395,29,2.64116,1,1,0,Very Bullish,2026-12-28T21:45:41Z
-SNAP,Snap Inc,234135,30,2.44095,0,0,0,Neutral,2026-12-28T21:45:41Z
+ENPH,Enphase Energy Inc,49628,1,7.04701,3,1,0,Very Bullish,2026-12-29T12:53:14Z
+MTN,Vail Resorts Inc.,2808,2,6.11651,2,1,0,Very Bullish,2026-12-29T12:53:14Z
+FIRY,Firy Inc.,36863,3,0.180411,2,2,0,Very Bullish,2026-12-29T12:53:14Z
+RBLX,Roblox Corp.,66264,4,4.98656,3,1,1,Neutral,2026-12-29T12:53:14Z
+EROC,ERock Inc. - Ordinary Shares - Class A,1150,5,4.91519,0,0,0,Neutral,2026-12-29T12:53:14Z
+GE,GE Aerospace,155051,6,4.68642,1,1,0,Very Bullish,2026-12-29T12:53:14Z
+BHVN,Biohaven Pharmaceutical Holding Company Ltd,3583,7,4.11264,1,0,1,Very Bearish,2026-12-29T12:53:14Z
+XLE,Energy Select Sector SPDR Fund,24945,8,3.62422,0,0,0,Neutral,2026-12-29T12:53:14Z
+QUBT,Quantum Computing Inc,33661,9,3.58555,1,1,0,Very Bullish,2026-12-29T12:53:14Z
+CCL,Carnival Corp,89454,10,3.58024,1,1,0,Very Bullish,2026-12-29T12:53:14Z
+USDCHF,US Dollar / Swiss Franc,5410,11,0.242938,0,0,0,Neutral,2026-12-29T12:53:14Z
+TLT,iShares 20+ Year Treasury Bond ETF,31862,12,3.45201,1,0,0,Neutral,2026-12-29T12:53:14Z
+DRTS,ALPHA TAU MEDICAL LTD,3733,13,3.421,1,0,0,Neutral,2026-12-29T12:53:14Z
+HD,"Home Depot, Inc.",46437,14,3.25585,0,0,0,Neutral,2026-12-29T12:53:14Z
+NCLH,Norwegian Cruise Line Holdings Ltd,39649,15,3.25457,1,1,0,Very Bullish,2026-12-29T12:53:14Z
+MUU,Direxion Daily MU Bull 2X Shares,2566,16,0,0,0,0,Neutral,2026-12-29T12:53:14Z
+UNH,Unitedhealth Group Inc,56041,17,3.1998,0,0,0,Neutral,2026-12-29T12:53:14Z
+GPCR,Structure Therapeutics Inc - ADR,2443,18,3.16704,1,0,1,Very Bearish,2026-12-29T12:53:14Z
+RKLB,Rocket Lab USA Inc,70882,19,3.08547,1,0,0,Neutral,2026-12-29T12:53:14Z
+BLK,Blackrock Inc.,13751,20,2.92861,0,0,0,Neutral,2026-12-29T12:53:14Z
+RUN,Sunrun Inc,23144,21,2.9153,0,0,0,Neutral,2026-12-29T12:53:14Z
+QBTS,D-Wave Quantum Inc,56251,22,2.46413,1,1,0,Very Bullish,2026-12-29T12:53:14Z
+IONQ,IonQ Inc,63251,23,2.39138,1,1,0,Very Bullish,2026-12-29T12:53:14Z
+BB.TSX,BlackBerry Ltd,1199,24,2.1685,0,0,0,Neutral,2026-12-29T12:53:14Z
+PL,Planet Labs PBC,16693,25,2.20806,0,0,0,Neutral,2026-12-29T12:53:14Z
+USAR,USA Rare Earth Inc,22870,26,1.82309,2,2,0,Very Bullish,2026-12-29T12:53:14Z
+FLNC,Fluence Energy Inc - Ordinary Shares - Class A,8511,27,2.16204,0,0,0,Neutral,2026-12-29T12:53:14Z
+XIFR,XPLR Infrastructure LP. - Unit,469,28,2.02089,0,0,0,Neutral,2026-12-29T12:53:14Z
+DAL,"Delta Air Lines, Inc.",83990,29,1.86645,0,0,0,Neutral,2026-12-29T12:53:14Z
+GS,"Goldman Sachs Group, Inc.",34816,30,1.84118,0,0,0,Neutral,2026-12-29T12:53:14Z
