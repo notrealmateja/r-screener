@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-USAR,USA Rare Earth Inc,23221,1,7.82682,3,3,0,Very Bullish,2026-12-30T12:07:03Z
-NCLH,Norwegian Cruise Line Holdings Ltd,39646,2,7.58257,1,0,0,Neutral,2026-12-30T12:07:03Z
-CCL,Carnival Corp,89456,3,7.31979,2,0,0,Neutral,2026-12-30T12:07:03Z
-RCL,Royal Caribbean Group,30020,4,7.0671,2,0,0,Neutral,2026-12-30T12:07:03Z
-JLHL,Julong Holding Ltd. - Ordinary Shares - Class A,1063,5,6.55445,7,3,0,Very Bullish,2026-12-30T12:07:03Z
-AKAM,Akamai Technologies Inc,7518,6,6.10705,1,1,0,Very Bullish,2026-12-30T12:07:03Z
-CRVS,Corvus Pharmaceuticals Inc,6834,7,5.43931,0,0,0,Neutral,2026-12-30T12:07:03Z
-STRL,"Sterling Construction Company, Inc.",3758,8,5.27174,0,0,0,Neutral,2026-12-30T12:07:03Z
-TOSHI.X,Toshi,5819,9,5.01447,0,0,0,Neutral,2026-12-30T12:07:03Z
-WHR,Whirlpool Corp.,4829,10,4.72219,0,0,0,Neutral,2026-12-30T12:07:03Z
-BUG,Global X Funds - Global X Cybersecurity ETF,2277,11,4.49494,1,1,0,Very Bullish,2026-12-30T12:07:03Z
-RGNX,Regenxbio Inc,3470,12,4.43344,1,0,0,Neutral,2026-12-30T12:07:03Z
-AOMC,American Ocean Minerals Corp.,5980,13,4.24574,2,0,0,Neutral,2026-12-30T12:07:03Z
-CSCO,"Cisco Systems, Inc.",63091,14,4.02213,0,0,0,Neutral,2026-12-30T12:07:03Z
-NTSK,Netskope Inc. - Ordinary Shares - Class A,2416,15,3.43742,1,0,1,Very Bearish,2026-12-30T12:07:03Z
-DAL,"Delta Air Lines, Inc.",83993,16,3.3475,0,0,0,Neutral,2026-12-30T12:07:03Z
-STX,Seagate Technology Holdings Plc,15394,17,3.27197,0,0,0,Neutral,2026-12-30T12:07:03Z
-ADUR,Aduro Clean Technologies Inc,5033,18,3.23998,0,0,0,Neutral,2026-12-30T12:07:03Z
-SES,SES AI Corporation - Ordinary Shares - Class A,9977,19,3.12203,2,2,0,Very Bullish,2026-12-30T12:07:03Z
-FUN,Six Flags Entertainment Corp,7191,20,2.83177,0,0,0,Neutral,2026-12-30T12:07:03Z
-AGLT,Agility Robotics Inc. - Ordinary Shares - Class A,16014,21,2.8204,0,0,0,Neutral,2026-12-30T12:07:03Z
-BABA,Alibaba Group Holding Ltd,425561,22,2.73416,0,0,0,Neutral,2026-12-30T12:07:03Z
-SKHY,SK Hynix Inc - ADR,19422,23,2.69964,2,0,0,Neutral,2026-12-30T12:07:03Z
-META,Meta Platforms Inc,623311,24,2.6317,1,0,1,Very Bearish,2026-12-30T12:07:03Z
-PLTR,Palantir Technologies Inc,326491,25,2.58889,0,0,0,Neutral,2026-12-30T12:07:03Z
-IONQ,IonQ Inc,63472,26,2.57428,0,0,0,Neutral,2026-12-30T12:07:03Z
-TAO.X,Bittensor,3234,27,2.56895,0,0,0,Neutral,2026-12-30T12:07:03Z
-SLV,iShares Silver Trust,62422,28,2.55219,1,1,0,Very Bullish,2026-12-30T12:07:03Z
-HIMS,Hims & Hers Health Inc,58284,29,2.32175,0,0,0,Neutral,2026-12-30T12:07:03Z
-COGT,Cogent Biosciences Inc,3627,30,2.282,1,0,0,Neutral,2026-12-30T12:07:03Z
+SPCX,SpaceX,118738,1,13.9918,2,2,0,Very Bullish,2026-12-30T18:44:28Z
+JLHL,Julong Holding Ltd. - Ordinary Shares - Class A,1159,2,11.077,1,0,0,Neutral,2026-12-30T18:44:28Z
+BB,BlackBerry Ltd,152942,3,9.87208,3,2,0,Very Bullish,2026-12-30T18:44:28Z
+ASTS,AST SpaceMobile Inc,73355,4,9.23112,0,0,0,Neutral,2026-12-30T18:44:28Z
+S,SentinelOne Inc,33236,5,8.97958,1,0,0,Neutral,2026-12-30T18:44:28Z
+PLTR,Palantir Technologies Inc,326548,6,8.4172,1,1,0,Very Bullish,2026-12-30T18:44:28Z
+OKTA,Okta Inc,26096,7,8.09247,0,0,0,Neutral,2026-12-30T18:44:28Z
+XAUUSD,Gold U.S. Dollar,18347,8,7.72827,0,0,0,Neutral,2026-12-30T18:44:28Z
+MU,Micron Technology Inc,228271,9,7.51385,3,1,1,Neutral,2026-12-30T18:44:28Z
+SHAZ,SharonAI Holdings Inc. - Ordinary Shares - Class A,2409,10,7.15043,0,0,0,Neutral,2026-12-30T18:44:28Z
+NLST,Netlist Inc,28976,11,6.60584,1,1,0,Very Bullish,2026-12-30T18:44:28Z
+IWM,iShares Russell 2000 ETF,50431,12,6.05786,0,0,0,Neutral,2026-12-30T18:44:28Z
+GPCR,Structure Therapeutics Inc - ADR,2458,13,5.99628,0,0,0,Neutral,2026-12-30T18:44:28Z
+IONQ,IonQ Inc,63513,14,5.59524,0,0,0,Neutral,2026-12-30T18:44:28Z
+CRWD,Crowdstrike Holdings Inc,66168,15,5.59487,0,0,0,Neutral,2026-12-30T18:44:28Z
+SPY,SPDR S&P 500 ETF Trust,642481,16,5.47204,11,1,1,Neutral,2026-12-30T18:44:28Z
+ANT,Anthropic,56675,17,5.43012,2,1,0,Very Bullish,2026-12-30T18:44:28Z
+QQQ,Invesco QQQ Trust Series 1,285714,18,5.36902,1,0,0,Neutral,2026-12-30T18:44:28Z
+QXO,QXO Inc.,5263,19,5.17427,1,0,0,Neutral,2026-12-30T18:44:28Z
+DIA,SPDR Dow Jones Industrial Average ETF,77261,20,4.94667,0,0,0,Neutral,2026-12-30T18:44:28Z
+NTSK,Netskope Inc. - Ordinary Shares - Class A,2422,21,4.8016,1,0,0,Neutral,2026-12-30T18:44:28Z
+HACK,Amplify Cybersecurity ETF,4890,22,4.75812,0,0,0,Neutral,2026-12-30T18:44:28Z
+PDD,Pinduoduo Inc.,22823,23,4.75376,0,0,0,Neutral,2026-12-30T18:44:28Z
+TLT,iShares 20+ Year Treasury Bond ETF,31861,24,4.75312,0,0,0,Neutral,2026-12-30T18:44:28Z
+PANW,Palo Alto Networks Inc,42420,25,4.72014,0,0,0,Neutral,2026-12-30T18:44:28Z
+AGNC,AGNC Investment Corp,13142,26,4.70073,0,0,0,Neutral,2026-12-30T18:44:28Z
+BYDDY,BYD Co Ltd/ADR,7026,27,4.37552,0,0,0,Neutral,2026-12-30T18:44:28Z
+NCLH,Norwegian Cruise Line Holdings Ltd,39651,28,4.34014,0,0,0,Neutral,2026-12-30T18:44:28Z
+BRK.B,Berkshire Hathaway Inc. - Ordinary Shares - Class B,48616,29,4.16149,0,0,0,Neutral,2026-12-30T18:44:28Z
+BUG,Global X Funds - Global X Cybersecurity ETF,2377,30,4.1433,0,0,0,Neutral,2026-12-30T18:44:28Z
