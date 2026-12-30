@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-IONQ,IonQ Inc,63408,1,12.1281,0,0,0,Neutral,2026-12-29T19:06:16Z
-ANT,Anthropic,56489,2,10.8754,14,0,5,Very Bearish,2026-12-29T19:06:16Z
-USAR,USA Rare Earth Inc,23077,3,10.1867,0,0,0,Neutral,2026-12-29T19:06:16Z
-MU,Micron Technology Inc,228145,4,9.6108,5,1,1,Neutral,2026-12-29T19:06:16Z
-SPCX,SpaceX,118580,5,8.84464,2,0,0,Neutral,2026-12-29T19:06:16Z
-BIDU,Baidu Inc - ADR,66544,6,7.3944,0,0,0,Neutral,2026-12-29T19:06:16Z
-RGTI,Rigetti Computing Inc,52755,7,7.30527,0,0,0,Neutral,2026-12-29T19:06:16Z
-HYPE.X,Hyperliquid,5101,8,6.19106,0,0,0,Neutral,2026-12-29T19:06:16Z
-SKHY,SK Hynix Inc - ADR,19388,9,6.09034,0,0,0,Neutral,2026-12-29T19:06:16Z
-CDNL,Cardinal Infrastructure Group Inc - Ordinary Shares - Class A,674,10,5.61161,0,0,0,Neutral,2026-12-29T19:06:16Z
-STRK.X,Starknet,1887,11,5.5297,0,0,0,Neutral,2026-12-29T19:06:16Z
-MUU,Direxion Daily MU Bull 2X Shares,2568,12,5.3308,0,0,0,Neutral,2026-12-29T19:06:16Z
-SLV,iShares Silver Trust,62419,13,4.63586,0,0,0,Neutral,2026-12-29T19:06:16Z
-EXK,Endeavour Silver Corp.,5651,14,4.39494,0,0,0,Neutral,2026-12-29T19:06:16Z
-GDXU,Bank of Montreal - MicroSectors Gold Miners 3X Leveraged ETN,2408,15,4.20268,0,0,0,Neutral,2026-12-29T19:06:16Z
-RKLB,Rocket Lab USA Inc,70897,16,4.11255,0,0,0,Neutral,2026-12-29T19:06:16Z
-ZEC.X,Zcash,13493,17,4.0885,0,0,0,Neutral,2026-12-29T19:06:16Z
-CIFR,Cipher Digital Inc.,24848,18,3.94414,0,0,0,Neutral,2026-12-29T19:06:16Z
-ASTS,AST SpaceMobile Inc,73312,19,3.65387,2,2,0,Very Bullish,2026-12-29T19:06:16Z
-TLT,iShares 20+ Year Treasury Bond ETF,31863,20,3.42991,0,0,0,Neutral,2026-12-29T19:06:16Z
-KTOS,Kratos Defense & Security Solutions Inc,22154,21,3.29935,0,0,0,Neutral,2026-12-29T19:06:16Z
-POL.X,Polygon (prev. MATIC),38124,22,3.28179,0,0,0,Neutral,2026-12-29T19:06:16Z
-PURR,Hyperliquid Strategies Inc.,26566,23,3.24732,0,0,0,Neutral,2026-12-29T19:06:16Z
-UPST,Upstart Holdings Inc,47405,24,3.22552,0,0,0,Neutral,2026-12-29T19:06:16Z
-RBRK,Rubrik Inc. - Class A,7090,25,3.1576,0,0,0,Neutral,2026-12-29T19:06:16Z
-BROS,Dutch Bros Inc,12431,26,3.13357,0,0,0,Neutral,2026-12-29T19:06:16Z
-SPY,SPDR S&P 500 ETF Trust,642465,27,3.10139,5,2,0,Very Bullish,2026-12-29T19:06:16Z
-GLD,SPDR Gold Shares ETF,97921,28,3.03116,1,0,0,Neutral,2026-12-29T19:06:16Z
-AVAX.X,Avalanche,18569,29,2.9908,0,0,0,Neutral,2026-12-29T19:06:16Z
-FBTC,Fidelity Wise Origin Bitcoin Fund,4251,30,2.9627,0,0,0,Neutral,2026-12-29T19:06:16Z
+USAR,USA Rare Earth Inc,23221,1,7.82682,3,3,0,Very Bullish,2026-12-30T12:07:03Z
+NCLH,Norwegian Cruise Line Holdings Ltd,39646,2,7.58257,1,0,0,Neutral,2026-12-30T12:07:03Z
+CCL,Carnival Corp,89456,3,7.31979,2,0,0,Neutral,2026-12-30T12:07:03Z
+RCL,Royal Caribbean Group,30020,4,7.0671,2,0,0,Neutral,2026-12-30T12:07:03Z
+JLHL,Julong Holding Ltd. - Ordinary Shares - Class A,1063,5,6.55445,7,3,0,Very Bullish,2026-12-30T12:07:03Z
+AKAM,Akamai Technologies Inc,7518,6,6.10705,1,1,0,Very Bullish,2026-12-30T12:07:03Z
+CRVS,Corvus Pharmaceuticals Inc,6834,7,5.43931,0,0,0,Neutral,2026-12-30T12:07:03Z
+STRL,"Sterling Construction Company, Inc.",3758,8,5.27174,0,0,0,Neutral,2026-12-30T12:07:03Z
+TOSHI.X,Toshi,5819,9,5.01447,0,0,0,Neutral,2026-12-30T12:07:03Z
+WHR,Whirlpool Corp.,4829,10,4.72219,0,0,0,Neutral,2026-12-30T12:07:03Z
+BUG,Global X Funds - Global X Cybersecurity ETF,2277,11,4.49494,1,1,0,Very Bullish,2026-12-30T12:07:03Z
+RGNX,Regenxbio Inc,3470,12,4.43344,1,0,0,Neutral,2026-12-30T12:07:03Z
+AOMC,American Ocean Minerals Corp.,5980,13,4.24574,2,0,0,Neutral,2026-12-30T12:07:03Z
+CSCO,"Cisco Systems, Inc.",63091,14,4.02213,0,0,0,Neutral,2026-12-30T12:07:03Z
+NTSK,Netskope Inc. - Ordinary Shares - Class A,2416,15,3.43742,1,0,1,Very Bearish,2026-12-30T12:07:03Z
+DAL,"Delta Air Lines, Inc.",83993,16,3.3475,0,0,0,Neutral,2026-12-30T12:07:03Z
+STX,Seagate Technology Holdings Plc,15394,17,3.27197,0,0,0,Neutral,2026-12-30T12:07:03Z
+ADUR,Aduro Clean Technologies Inc,5033,18,3.23998,0,0,0,Neutral,2026-12-30T12:07:03Z
+SES,SES AI Corporation - Ordinary Shares - Class A,9977,19,3.12203,2,2,0,Very Bullish,2026-12-30T12:07:03Z
+FUN,Six Flags Entertainment Corp,7191,20,2.83177,0,0,0,Neutral,2026-12-30T12:07:03Z
+AGLT,Agility Robotics Inc. - Ordinary Shares - Class A,16014,21,2.8204,0,0,0,Neutral,2026-12-30T12:07:03Z
+BABA,Alibaba Group Holding Ltd,425561,22,2.73416,0,0,0,Neutral,2026-12-30T12:07:03Z
+SKHY,SK Hynix Inc - ADR,19422,23,2.69964,2,0,0,Neutral,2026-12-30T12:07:03Z
+META,Meta Platforms Inc,623311,24,2.6317,1,0,1,Very Bearish,2026-12-30T12:07:03Z
+PLTR,Palantir Technologies Inc,326491,25,2.58889,0,0,0,Neutral,2026-12-30T12:07:03Z
+IONQ,IonQ Inc,63472,26,2.57428,0,0,0,Neutral,2026-12-30T12:07:03Z
+TAO.X,Bittensor,3234,27,2.56895,0,0,0,Neutral,2026-12-30T12:07:03Z
+SLV,iShares Silver Trust,62422,28,2.55219,1,1,0,Very Bullish,2026-12-30T12:07:03Z
+HIMS,Hims & Hers Health Inc,58284,29,2.32175,0,0,0,Neutral,2026-12-30T12:07:03Z
+COGT,Cogent Biosciences Inc,3627,30,2.282,1,0,0,Neutral,2026-12-30T12:07:03Z
