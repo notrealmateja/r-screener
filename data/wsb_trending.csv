@@ -1,51 +1,51 @@
 rank,ticker,name,mentions,upvotes,rank_24h_ago,mentions_24h_ago,mentions_chg,rank_chg,momentum
-1,SPY,SPDR S&amp;P 500 ETF Trust,273,608,1,260,13,0,Steady
-2,NVDA,NVIDIA,155,716,3,105,50,1,Steady
-3,MU,Micron Technology,144,284,2,228,-84,-1,Steady
-4,QQQ,Invesco QQQ ETF,100,238,6,52,48,2,Rising
-5,PANW,Palo Alto Networks,51,200,35,11,40,30,Surging
-6,SPCX,SpaceX,51,356,8,38,13,2,Rising
-7,PLTR,Palantir,45,83,11,27,18,4,Rising
-8,DTE,DTE Energy,42,506,10,20,22,2,Rising
-9,GOOG,Alphabet (Google),33,79,5,55,-22,-4,Fading
-10,GOOGL,Alphabet (Google),26,84,4,65,-39,-6,Falling
-11,ON,ON Semiconductor,25,233,81,3,22,70,Surging
-12,GLP,Global Partners LP,25,1210,441,1,24,429,Surging
-13,TSLA,Tesla,24,45,33,8,16,20,Surging
-14,BB,BlackBerry,24,41,281,1,23,267,Surging
-15,ET,Energy Transfer Partners,23,35,19,12,11,4,Rising
-16,SNDK,Sandisk,23,51,12,20,3,-4,Fading
-17,AMD,AMD,21,73,16,11,10,-1,Steady
-18,CRWD,CrowdStrike,18,79,37,9,9,19,Surging
-19,TLT,BlackRock Institutional Trust Company N.A. - BTC iShares 20+ Year Trea,16,24,68,2,14,49,Surging
-20,META,Meta Platforms (Facebook),16,58,14,18,-2,-6,Falling
-21,SOXL,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share,15,22,20,10,5,-1,Steady
-22,MSFT,Microsoft,14,42,22,10,4,0,Steady
-23,XRX,Xerox,14,15,7,38,-24,-16,Falling
-24,IT,Gartner,14,40,9,23,-9,-15,Falling
-25,AAPL,Apple,13,23,45,6,7,20,Surging
-26,MRNA,Moderna,13,12,64,3,10,38,Surging
-27,NYT,New York Times,12,50,26,10,2,-1,Steady
-28,DJT,Trump Media &amp; Technology Group,11,18,21,10,1,-7,Falling
-29,ASTS,AST SpaceMobile,10,21,18,8,2,-11,Falling
-30,IP,International Paper,9,162,41,6,3,11,Surging
-31,DTC,Solo Brands,9,164,415,1,8,384,Surging
-32,API,Agora.io,9,35,98,2,7,66,Surging
-33,JPM,JPMorgan Chase,8,15,162,1,7,129,Surging
-34,NET,Cloudflare,8,11,86,2,6,52,Surging
-35,UP,Wheels Up,8,48,397,1,7,362,Surging
-36,EU,enCore Energy,8,10,99,1,7,63,Surging
-37,PSA,Public Storage,7,42,153,1,6,116,Surging
-38,CVNA,Carvana,7,38,36,10,-3,-2,Fading
-39,MSTR,MicroStrategy,7,10,49,5,2,10,Surging
-40,NOW,ServiceNow,6,13,24,8,-2,-16,Falling
-41,AM,Antero Midstream,6,16,27,11,-5,-14,Falling
-42,VOO,Vanguard S&amp;P 500 ETF,6,56,29,9,-3,-13,Falling
-43,SOXS,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bear 3X Share,6,10,93,2,4,50,Surging
-44,YOU,CLEAR Secure,6,13,31,10,-4,-13,Falling
-45,RDDT,Reddit,6,18,15,12,-6,-30,Falling
-46,WAY,Waystar,6,14,101,2,4,55,Surging
-47,AMZN,Amazon,5,13,23,8,-3,-24,Falling
-48,INTC,Intel,5,12,104,2,3,56,Surging
-49,ALL,Allstate,5,16,53,4,1,4,Rising
-50,DOW,Dow,5,16,132,1,4,82,Surging
+1,SPY,SPDR S&amp;P 500 ETF Trust,316,710,1,259,57,0,Steady
+2,NVDA,NVIDIA,125,660,3,115,10,1,Steady
+3,MU,Micron Technology,119,319,2,203,-84,-1,Steady
+4,QQQ,Invesco QQQ ETF,101,250,6,68,33,2,Rising
+5,TSLA,Tesla,38,67,17,14,24,12,Surging
+6,ON,ON Semiconductor,38,342,65,4,34,59,Surging
+7,DTE,DTE Energy,37,199,11,34,3,4,Rising
+8,PANW,Palo Alto Networks,36,82,14,28,8,6,Surging
+9,GOOG,Alphabet (Google),32,51,5,38,-6,-4,Fading
+10,PLTR,Palantir,29,51,8,39,-10,-2,Fading
+11,SPCX,SpaceX,23,38,7,47,-24,-4,Fading
+12,SNDK,Sandisk,23,98,13,18,5,1,Steady
+13,TLT,BlackRock Institutional Trust Company N.A. - BTC iShares 20+ Year Trea,22,38,84,4,18,71,Surging
+14,GOOGL,Alphabet (Google),19,59,4,42,-23,-10,Falling
+15,ET,Energy Transfer Partners,17,24,32,13,4,17,Surging
+16,GLP,Global Partners LP,17,47,443,6,11,427,Surging
+17,CRWD,CrowdStrike,15,38,18,13,2,1,Steady
+18,SOXL,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share,14,23,16,9,5,-2,Fading
+19,VOO,Vanguard S&amp;P 500 ETF,14,50,24,8,6,5,Surging
+20,DTC,Solo Brands,13,291,415,1,12,395,Surging
+21,NKE,Nike,12,35,151,NA,NA,130,Surging
+22,IT,Gartner,12,41,9,19,-7,-13,Falling
+23,BB,BlackBerry,12,19,37,18,-6,14,Surging
+24,MRNA,Moderna,11,15,66,8,3,42,Surging
+25,MSFT,Microsoft,10,16,29,10,0,4,Rising
+26,AMD,AMD,10,17,15,20,-10,-11,Falling
+27,AM,Antero Midstream,10,24,33,8,2,6,Surging
+28,MSTR,MicroStrategy,10,13,55,5,5,27,Surging
+29,PSA,Public Storage,9,50,153,1,8,124,Surging
+30,WEN,Wendy’s Company,9,12,184,1,8,154,Surging
+31,META,Meta Platforms (Facebook),9,37,12,25,-16,-19,Falling
+32,AAPL,Apple,8,15,40,9,-1,8,Surging
+33,ALL,Allstate,8,23,41,6,2,8,Surging
+34,FCX,Freeport-McMoRan,8,16,0,NA,NA,-34,Falling
+35,IP,International Paper,8,176,42,10,-2,7,Surging
+36,YOU,CLEAR Secure,8,12,25,11,-3,-11,Falling
+37,ASTS,AST SpaceMobile,8,15,34,10,-2,-3,Fading
+38,DJT,Trump Media &amp; Technology Group,8,22,28,12,-4,-10,Falling
+39,NOW,ServiceNow,7,31,43,6,1,4,Rising
+40,JPM,JPMorgan Chase,7,11,162,3,4,122,Surging
+41,GLD,SSgA SPDR Gold Shares,7,10,52,6,1,11,Surging
+42,NB,NioCorp Developments,7,18,0,NA,NA,-42,Falling
+43,RDDT,Reddit,7,18,27,7,0,-16,Falling
+44,SO,Southern Company,6,12,56,2,4,12,Surging
+45,DDOG,Datadog,6,16,206,3,3,161,Surging
+46,NYT,New York Times,6,39,23,13,-7,-23,Falling
+47,AGI,Alamos Gold,6,3,20,12,-6,-27,Falling
+48,API,Agora.io,6,17,92,4,2,44,Surging
+49,NBIS,Nebius Group,6,14,46,5,1,-3,Fading
+50,INTC,Intel,5,11,102,1,4,52,Surging

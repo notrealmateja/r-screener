@@ -1,31 +1,31 @@
 symbol,title,watchlist_count,st_rank,trending_score,messages,bullish,bearish,sentiment_label,fetched_at
-RBRK,Rubrik Inc. - Class A,7227,1,7.3913,2,0,0,Neutral,2026-12-31T12:36:06Z
-LPTH,"Lightpath Technologies, Inc. - Ordinary Shares - Class A",8845,2,6.19142,1,0,0,Neutral,2026-12-31T12:36:06Z
-AXSM,Axsome Therapeutics Inc,12130,3,5.93321,0,0,0,Neutral,2026-12-31T12:36:06Z
-PLTR,Palantir Technologies Inc,326650,4,5.55431,1,0,0,Neutral,2026-12-31T12:36:06Z
-UNG,"United States Natural Gas Fund, LP",17792,5,4.98328,0,0,0,Neutral,2026-12-31T12:36:06Z
-MSTZ,T-Rex 2X Inverse MSTR Daily Target ETF,2097,6,4.77879,0,0,0,Neutral,2026-12-31T12:36:06Z
-STRL,"Sterling Construction Company, Inc.",3774,7,4.5593,1,0,0,Neutral,2026-12-31T12:36:06Z
-VOO,Vanguard S&P 500 ETF,55347,8,4.37652,0,0,0,Neutral,2026-12-31T12:36:06Z
-TLT,iShares 20+ Year Treasury Bond ETF,31867,9,4.30045,1,0,0,Neutral,2026-12-31T12:36:06Z
-GM,General Motors Company,50715,10,4.24774,1,0,0,Neutral,2026-12-31T12:36:06Z
-IREN,IREN Limited,57067,11,4.21457,2,0,0,Neutral,2026-12-31T12:36:06Z
-BAC,Bank of America Corp,147539,12,4.13268,0,0,0,Neutral,2026-12-31T12:36:06Z
-USAR,USA Rare Earth Inc,23336,13,3.99915,6,5,1,Very Bullish,2026-12-31T12:36:06Z
-ONCY,"Oncolytics Biotech, Inc.",7769,14,3.8427,1,0,0,Neutral,2026-12-31T12:36:06Z
-SKHY,SK Hynix Inc - ADR,19464,15,3.79013,0,0,0,Neutral,2026-12-31T12:36:06Z
-BB,BlackBerry Ltd,153108,16,3.44589,2,1,0,Very Bullish,2026-12-31T12:36:06Z
-NBIS,Nebius Group N.V. ,59623,17,3.30958,2,0,0,Neutral,2026-12-31T12:36:06Z
-RDDT,Reddit Inc,37886,18,3.24575,1,0,1,Very Bearish,2026-12-31T12:36:06Z
-MAGS,Roundhill Magnificent Seven ETF,3956,19,3.23277,0,0,0,Neutral,2026-12-31T12:36:06Z
-UVIX,Volatility Shares 2x Long VIX Futures ETF,7289,20,3.2307,1,1,0,Very Bullish,2026-12-31T12:36:06Z
-JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,9907,21,3.13186,0,0,0,Neutral,2026-12-31T12:36:06Z
-AGNC,AGNC Investment Corp,13141,22,3.07748,0,0,0,Neutral,2026-12-31T12:36:06Z
-SOXL,Direxion Daily Semiconductor Bull 3X Shares,45121,23,3.07317,2,0,1,Very Bearish,2026-12-31T12:36:06Z
-BLK,Blackrock Inc.,13748,24,2.92342,0,0,0,Neutral,2026-12-31T12:36:06Z
-CRWD,Crowdstrike Holdings Inc,66231,25,2.91387,1,0,0,Neutral,2026-12-31T12:36:06Z
-SDGR,Schrodinger Inc,6517,26,2.85911,0,0,0,Neutral,2026-12-31T12:36:06Z
-BOIL,ProShares Ultra Bloomberg Natural Gas,17370,27,2.78564,0,0,0,Neutral,2026-12-31T12:36:06Z
-ICP.X,Internet Computer,12396,28,2.75332,0,0,0,Neutral,2026-12-31T12:36:06Z
-XLE,Energy Select Sector SPDR Fund,24955,29,2.71177,0,0,0,Neutral,2026-12-31T12:36:06Z
-S,SentinelOne Inc,33300,30,2.68979,2,1,0,Very Bullish,2026-12-31T12:36:06Z
+QXO,QXO Inc.,5301,1,9.53642,0,0,0,Neutral,2026-12-31T19:04:57Z
+TLT,iShares 20+ Year Treasury Bond ETF,31885,2,9.21319,0,0,0,Neutral,2026-12-31T19:04:57Z
+WEN,Wendy's Co,15885,3,8.92505,1,0,0,Neutral,2026-12-31T19:04:57Z
+FIG,Figma,16652,4,8.14301,1,0,1,Very Bearish,2026-12-31T19:04:57Z
+FCX,Freeport-McMoRan Inc,28652,5,7.82993,0,0,0,Neutral,2026-12-31T19:04:57Z
+DDOG,Datadog Inc,26072,6,7.4574,0,0,0,Neutral,2026-12-31T19:04:57Z
+JLHL,Julong Holding Ltd. - Ordinary Shares - Class A,1237,7,6.31888,0,0,0,Neutral,2026-12-31T19:04:57Z
+SPY,SPDR S&P 500 ETF Trust,642526,8,6.15666,16,5,1,Very Bullish,2026-12-31T19:04:57Z
+HOOD,Robinhood Markets Inc,102730,9,6.10494,0,0,0,Neutral,2026-12-31T19:04:57Z
+QQQ,Invesco QQQ Trust Series 1,285777,10,5.74087,4,2,0,Very Bullish,2026-12-31T19:04:57Z
+BROS,Dutch Bros Inc,12450,11,5.6715,0,0,0,Neutral,2026-12-31T19:04:57Z
+ANT,Anthropic,56864,12,4.66308,3,2,0,Very Bullish,2026-12-31T19:04:57Z
+HD,"Home Depot, Inc.",46429,13,4.559,0,0,0,Neutral,2026-12-31T19:04:57Z
+DIA,SPDR Dow Jones Industrial Average ETF,77281,14,4.3475,0,0,0,Neutral,2026-12-31T19:04:57Z
+IWM,iShares Russell 2000 ETF,50452,15,4.23037,0,0,0,Neutral,2026-12-31T19:04:57Z
+JPM,JPMorgan Chase & Co,98993,16,4.12725,0,0,0,Neutral,2026-12-31T19:04:57Z
+V,Visa Inc,97371,17,4.02277,0,0,0,Neutral,2026-12-31T19:04:57Z
+USAR,USA Rare Earth Inc,23380,18,3.93685,0,0,0,Neutral,2026-12-31T19:04:57Z
+PLTR,Palantir Technologies Inc,326666,19,3.82055,1,1,0,Very Bullish,2026-12-31T19:04:57Z
+RCL,Royal Caribbean Group,30023,20,3.80861,0,0,0,Neutral,2026-12-31T19:04:57Z
+SOXX,iShares Semiconductor ETF,12821,21,3.80139,0,0,0,Neutral,2026-12-31T19:04:57Z
+TGTX,TG Therapeutics Inc,22029,22,3.72213,0,0,0,Neutral,2026-12-31T19:04:57Z
+ENPH,Enphase Energy Inc,49629,23,3.52506,0,0,0,Neutral,2026-12-31T19:04:57Z
+SYM,Symbotic Inc ,11524,24,3.35713,0,0,0,Neutral,2026-12-31T19:04:57Z
+USO,United States Oil Fund,75855,25,3.3163,0,0,0,Neutral,2026-12-31T19:04:57Z
+STRL,"Sterling Construction Company, Inc.",3780,26,3.29748,0,0,0,Neutral,2026-12-31T19:04:57Z
+KWEB,KraneShares CSI China Internet ETF,9014,27,3.2572,0,0,0,Neutral,2026-12-31T19:04:57Z
+LUNR,Intuitive Machines Inc,39363,28,3.24736,1,1,0,Very Bullish,2026-12-31T19:04:57Z
+PLAY,Dave & Buster's Entertainment,15367,29,3.12615,1,0,0,Neutral,2026-12-31T19:04:57Z
+IREN,IREN Limited,57081,30,3.11172,1,0,0,Neutral,2026-12-31T19:04:57Z
